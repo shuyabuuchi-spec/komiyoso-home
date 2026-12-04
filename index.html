@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>コミヨソ｜展覧会の混雑予想・待ち時間カレンダー＆館内ガイド</title>
-  <meta name="description" content="コミヨソは東京都美術館や東京国立博物館などで開催される展覧会の待ち時間・混雑予想カレンダー、館内案内図・作品解説、グッズ完売情報を整理する無料Webサービスです。">
+  <title>コミヨソ｜展覧会・施設の混雑予想・待ち時間カレンダー＆館内ガイド</title>
+  <meta name="description" content="コミヨソはオルセー美術館展などの展覧会や、サンリオピューロランド・よみうりランドのリアルタイム待ち時間、混雑予想カレンダー、館内案内図を整理する無料Webサービスです。">
   <link rel="canonical" href="https://komiyoso.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://komiyoso.com/">
-  <meta property="og:title" content="コミヨソ｜展覧会の混雑予想・待ち時間カレンダー＆館内ガイド">
-  <meta property="og:description" content="展覧会のリアルタイム待ち時間目安、14日間混雑予想カレンダー、館内案内図、グッズ品切れ情報をひとまとめに。">
+  <meta property="og:title" content="コミヨソ｜展覧会・施設の混雑予想・待ち時間カレンダー＆館内ガイド">
+  <meta property="og:description" content="展覧会やサンリオピューロランド・よみうりランドのリアルタイム待ち時間目安、14日間混雑予想カレンダー、館内案内図をひとまとめに。">
   <meta property="og:site_name" content="コミヨソ">
   <meta name="google-adsense-account" content="ca-pub-1386705825630450">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1386705825630450"
@@ -21,7 +21,7 @@
     "@type": "WebSite",
     "name": "コミヨソ",
     "url": "https://komiyoso.com/",
-    "description": "展覧会の待ち時間・混雑予想カレンダー、館内案内図・作品解説、グッズ品切れ情報を整理する個人運営の非公式ポータルサイト。"
+    "description": "展覧会やサンリオピューロランド・よみうりランドの待ち時間・混雑予想カレンダー、館内案内図・作品解説を整理する個人運営の非公式ポータルサイト。"
   }
   </script>
   <style>
@@ -182,6 +182,14 @@
       background: linear-gradient(135deg, #184e59 0%, #24727d 60%, #349199 100%);
     }
 
+    .banner-card.theme-puroland {
+      background: linear-gradient(135deg, #9b2657 0%, #c44075 60%, #dc6394 100%);
+    }
+
+    .banner-card.theme-yomiuriland {
+      background: linear-gradient(135deg, #1d2b64 0%, #314896 58%, #4c5cb8 100%);
+    }
+
     .banner-card::after {
       content: "";
       position: absolute;
@@ -219,7 +227,7 @@
 
     .banner-title {
       margin: 0 0 6px;
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.38;
       font-weight: bold;
       color: #ffffff;
@@ -449,6 +457,14 @@
       background: #4b2c71;
     }
 
+    .button-puroland {
+      background: #be3b70;
+    }
+
+    .button-yomiuriland {
+      background: #2d4696;
+    }
+
     /* ブロック③：お知らせ・ガイド（コンパクト一覧） */
     .news-list {
       list-style: none;
@@ -644,7 +660,7 @@
           <a class="banner-card theme-map" href="https://orsay.komiyoso.com/map.html">
             <div>
               <div class="banner-badges">
-                <span class="banner-badge is-highlight">NEW</span>
+                <span class="banner-badge is-highlight">稼働中</span>
                 <span class="banner-badge">館内ガイド</span>
               </div>
               <h3 class="banner-title">オルセー美術館展<br>館内案内図・作品解説</h3>
@@ -655,29 +671,61 @@
             </div>
             <span class="banner-cta">館内図・解説を見る →</span>
           </a>
+
+          <a class="banner-card theme-puroland" href="https://puroland.komiyoso.com/">
+            <div>
+              <div class="banner-badges">
+                <span class="banner-badge is-highlight">NEW</span>
+                <span class="banner-badge">完全屋内・雨天連動</span>
+              </div>
+              <h3 class="banner-title">サンリオピューロランド<br>混雑予想・リアルタイム待ち時間</h3>
+              <p class="banner-meta">東京都多摩市 ｜ 完全屋内型施設</p>
+              <p class="banner-desc">
+                キャラグリ・アトラクションのリアルタイム待ち時間と、雨の日の来場増も踏まえた雨天連動の14日間混雑予想を自動更新。
+              </p>
+            </div>
+            <span class="banner-cta">混雑予想を見る →</span>
+          </a>
+
+          <a class="banner-card theme-yomiuriland" href="https://yomiuriland.komiyoso.com/">
+            <div>
+              <div class="banner-badges">
+                <span class="banner-badge is-highlight">NEW</span>
+                <span class="banner-badge">ジュエルミネーション対応</span>
+              </div>
+              <h3 class="banner-title">よみうりランド 待ち時間<br>ジュエルミネーション混雑予想</h3>
+              <p class="banner-meta">東京都稲城市・川崎市 ｜ 夜間営業対応</p>
+              <p class="banner-desc">
+                リアルタイム待ち時間、今すぐ乗れる「15分未満アトラクション一覧」、夕方以降のジュエルミネーション混雑予想に対応。
+              </p>
+            </div>
+            <span class="banner-cta">混雑予想を見る →</span>
+          </a>
         </div>
       </div>
 
       <div class="carousel-dots" id="featured-dots" role="tablist" aria-label="注目サービスのページ切り替え">
         <button type="button" class="carousel-dot is-active" data-index="0" aria-label="1枚目のバナーを表示" aria-selected="true"></button>
         <button type="button" class="carousel-dot" data-index="1" aria-label="2枚目のバナーを表示" aria-selected="false"></button>
+        <button type="button" class="carousel-dot" data-index="2" aria-label="3枚目のバナーを表示" aria-selected="false"></button>
+        <button type="button" class="carousel-dot" data-index="3" aria-label="4枚目のバナーを表示" aria-selected="false"></button>
       </div>
     </section>
 
     <!-- ブロック②：「稼働中 / 準備中」タブ切り替え -->
     <section class="card section-block" aria-labelledby="exhibitions-heading">
       <div class="block-header">
-        <h2 class="block-title" id="exhibitions-heading">対応している展覧会</h2>
+        <h2 class="block-title" id="exhibitions-heading">対応している施設・展覧会</h2>
       </div>
 
-      <div class="tab-bar" role="tablist" aria-label="展覧会のステータス切り替え">
+      <div class="tab-bar" role="tablist" aria-label="施設・展覧会のステータス切り替え">
         <button type="button"
                 class="tab-btn"
                 id="tab-active"
                 role="tab"
                 aria-selected="true"
                 aria-controls="panel-active">
-          稼働中 <span class="tab-count" id="count-active">1</span>
+          稼働中 <span class="tab-count" id="count-active">3</span>
         </button>
         <button type="button"
                 class="tab-btn"
@@ -710,6 +758,46 @@
           <div class="action-row">
             <a class="button" href="https://orsay.komiyoso.com/">オルセー展の混雑予想を見る</a>
             <a class="button button-secondary" href="https://orsay.komiyoso.com/map.html">館内案内図・作品解説を見る</a>
+          </div>
+        </article>
+
+        <article class="exhibition-card" id="card-puroland">
+          <div class="exhibition-header">
+            <h3 class="exhibition-name">サンリオピューロランド</h3>
+            <span class="status-badge is-live">稼働中</span>
+          </div>
+          <p class="exhibition-meta">場所：東京都多摩市（完全屋内型施設）</p>
+          <p class="exhibition-desc">
+            天候に左右されず楽しめる完全屋内型施設「サンリオピューロランド」の混雑予想・待ち時間ページです。雨の日は屋内スポットへ来場が集中しやすい傾向を踏まえた雨天連動予想に対応し、アトラクションやキャラクターグリーティング（キャラグリ）のリアルタイム待ち時間、14日間混雑予想カレンダー、時間帯別推移グラフを確認できます。
+          </p>
+          <ul class="feature-chips" aria-label="提供機能">
+            <li>完全屋内・雨天連動予想</li>
+            <li>キャラグリ待ち時間</li>
+            <li>アトラクション待ち時間</li>
+            <li>14日間混雑予想カレンダー</li>
+          </ul>
+          <div class="action-row">
+            <a class="button button-puroland" href="https://puroland.komiyoso.com/">サンリオピューロランドの混雑予想を見る</a>
+          </div>
+        </article>
+
+        <article class="exhibition-card" id="card-yomiuriland">
+          <div class="exhibition-header">
+            <h3 class="exhibition-name">よみうりランド</h3>
+            <span class="status-badge is-live">稼働中</span>
+          </div>
+          <p class="exhibition-meta">場所：東京都稲城市・神奈川県川崎市</p>
+          <p class="exhibition-desc">
+            日中の遊園地アトラクションから夕方以降のジュエルミネーション（夜間営業）まで対応した「よみうりランド」の待ち時間・混雑予想ページです。今すぐ乗りやすい「15分未満アトラクション一覧」をはじめ、リアルタイム待ち時間、天気予報と連動した14日間混雑予想カレンダー、時間帯別グラフを自動更新しています。
+          </p>
+          <ul class="feature-chips" aria-label="提供機能">
+            <li>ジュエルミネーション夜間対応</li>
+            <li>15分未満アトラクション一覧</li>
+            <li>リアルタイム待ち時間</li>
+            <li>14日間混雑予想カレンダー</li>
+          </ul>
+          <div class="action-row">
+            <a class="button button-yomiuriland" href="https://yomiuriland.komiyoso.com/">よみうりランドの混雑予想を見る</a>
           </div>
         </article>
       </div>
@@ -764,6 +852,19 @@
 
       <ul class="news-list">
         <li class="news-item">
+          <a class="news-link" href="#card-puroland" data-open-active-tab>
+            <div class="news-main">
+              <div class="news-meta">
+                <time datetime="2026-12-04">2026.12.04</time>
+                <span class="news-badge is-news">お知らせ</span>
+              </div>
+              <span class="news-title">サンリオピューロランド・よみうりランドの混雑予想サイトを公開しました</span>
+            </div>
+            <span class="news-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+
+        <li class="news-item">
           <a class="news-link" href="/guides/news-202612-map.html">
             <div class="news-main">
               <div class="news-meta">
@@ -807,8 +908,8 @@
 
   <footer>
     <p class="footer-note">
-      コミヨソは個人運営の非公式混雑予想サービスです。展覧会主催者・美術館とは関係ありません。<br>
-      最新の開館状況・チケット・展示内容は各展覧会の公式サイトをご確認ください。
+      コミヨソは個人運営の非公式混雑予想サービスです。展覧会主催者・美術館・各施設とは関係ありません。<br>
+      最新の開館・営業状況やチケット情報は各公式サイトをご確認ください。
     </p>
     <p class="footer-nav">
       <a href="/about.html">予測の仕組み</a> ｜
@@ -843,6 +944,11 @@
     tabs.forEach((item, idx) => {
       if (!item.btn) return;
       item.btn.addEventListener("click", () => selectTab(idx));
+    });
+
+    // お知らせから稼働中カードへのリンククリック時に「稼働中」タブを確実に開く
+    document.querySelectorAll("[data-open-active-tab]").forEach((link) => {
+      link.addEventListener("click", () => selectTab(0));
     });
 
     // 2. 横スクロール・バナー（左右ボタン＆ドット連動）
