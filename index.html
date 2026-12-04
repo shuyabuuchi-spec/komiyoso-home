@@ -2,107 +2,361 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-  <title>コミヨソ｜混雑予想サービス</title>
-  <meta name="description"
-        content="コミヨソは美術展や施設の混雑・待ち時間・グッズ完売情報を予測・整理する無料Webサービスです。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コミヨソ｜展覧会の混雑予想・待ち時間カレンダー＆館内ガイド</title>
+  <meta name="description" content="コミヨソは東京都美術館や東京国立博物館などで開催される展覧会の待ち時間・混雑予想カレンダー、館内案内図・作品解説、グッズ完売情報を整理する無料Webサービスです。">
   <link rel="canonical" href="https://komiyoso.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://komiyoso.com/">
+  <meta property="og:title" content="コミヨソ｜展覧会の混雑予想・待ち時間カレンダー＆館内ガイド">
+  <meta property="og:description" content="展覧会のリアルタイム待ち時間目安、14日間混雑予想カレンダー、館内案内図、グッズ品切れ情報をひとまとめに。">
+  <meta property="og:site_name" content="コミヨソ">
   <meta name="google-adsense-account" content="ca-pub-1386705825630450">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1386705825630450"
        crossorigin="anonymous"></script>
+  <script>document.documentElement.classList.add("js-ready");</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "コミヨソ",
+    "url": "https://komiyoso.com/",
+    "description": "展覧会の待ち時間・混雑予想カレンダー、館内案内図・作品解説、グッズ品切れ情報を整理する個人運営の非公式ポータルサイト。"
+  }
+  </script>
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       color: #27394d;
       background: #f4f8fb;
-      line-height: 1.8;
+      line-height: 1.75;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    a {
+      color: #2367a0;
     }
 
     .container {
       max-width: 800px;
-      margin: auto;
-      padding: 20px 16px;
+      margin: 0 auto;
+      padding: 16px 16px 28px;
     }
 
+    /* ヘッダー */
     header {
       text-align: center;
-      padding: 38px 12px;
+      padding: 24px 8px 20px;
     }
 
-    h1 { font-size: 32px; margin: 0; }
-    h2 { font-size: 21px; margin-top: 0; }
+    .site-title {
+      font-size: 30px;
+      line-height: 1.25;
+      margin: 0;
+      letter-spacing: 0.04em;
+      color: #1c3147;
+    }
+
+    .site-tagline {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #54687d;
+    }
+
+    /* 共通セクション */
+    .section-block {
+      margin-bottom: 22px;
+    }
 
     .card {
-      background: white;
-      padding: 24px;
-      margin-bottom: 20px;
+      background: #ffffff;
+      padding: 22px 20px;
       border-radius: 18px;
-      box-shadow: 0 2px 10px #1734540c;
+      box-shadow: 0 2px 10px rgba(23, 52, 84, 0.05);
     }
 
-    .section-heading {
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .block-title {
+      font-size: 18px;
+      line-height: 1.4;
+      margin: 0;
+      color: #1c3147;
+    }
+
+    /* ブロック①：横スクロール・バナー（注目サービス） */
+    .carousel-controls {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .carousel-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #d5e2ee;
+      background: #ffffff;
+      color: #27394d;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .carousel-btn:hover {
+      background: #edf4fb;
+      border-color: #9abce0;
+    }
+
+    .carousel-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .carousel-swipe-hint {
+      font-size: 12px;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      min-height: 218px;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .banner-card {
+      flex: 0 0 86%;
+      min-height: 214px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 18px 18px;
+      border-radius: 18px;
+      color: #ffffff;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(23, 52, 84, 0.14);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .banner-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(23, 52, 84, 0.2);
+    }
+
+    .banner-card.theme-calendar {
+      background: linear-gradient(135deg, #1b3b66 0%, #2d6ca2 62%, #3a86be 100%);
+    }
+
+    .banner-card.theme-map {
+      background: linear-gradient(135deg, #184e59 0%, #24727d 60%, #349199 100%);
+    }
+
+    .banner-card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -36px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .banner-badges {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 14px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    .count-pill {
+    .banner-badge {
       display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .banner-badge.is-highlight {
+      background: #f59e0b;
+      color: #1c2430;
+    }
+
+    .banner-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.38;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .banner-meta {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .banner-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .banner-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: #cbd8e6;
+      cursor: pointer;
+      transition: width 0.2s, background 0.2s;
+    }
+
+    .carousel-dot.is-active {
+      width: 22px;
+      background: #3279b7;
+    }
+
+    /* ブロック②：稼働中 / 準備中 タブ切り替え */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #edf3f8;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #4b6178;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: #ffffff;
+      color: #1f5c94;
+      box-shadow: 0 2px 6px rgba(23, 52, 84, 0.1);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: bold;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: #eaf3fb;
-      color: #2367a0;
+      background: #dce8f3;
+      color: #274868;
     }
 
-    .count-pill.is-upcoming {
-      background: #f3e8ff;
-      color: #5b21b6;
-    }
-
-    .button {
-      display: block;
-      text-align: center;
-      padding: 14px;
+    .tab-btn[aria-selected="true"] .tab-count {
       background: #3279b7;
-      color: white;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: opacity 0.15s;
+      color: #ffffff;
     }
 
-    .button:hover {
-      opacity: 0.92;
+    /* JS有効時のみ非選択タブを隠す（JS無効クローラーには両方露出） */
+    html.js-ready .tab-panel.is-hidden {
+      display: none;
     }
 
-    .button-genji {
-      background: #4b2c71;
+    .exhibition-card {
+      padding: 2px 0;
     }
 
-    .button-ff40th {
-      background: #1b4d89;
-    }
-
-    .exhibition-item + .exhibition-item {
-      margin-top: 24px;
-      padding-top: 20px;
+    .exhibition-card + .exhibition-card {
+      margin-top: 22px;
+      padding-top: 22px;
       border-top: 1px solid #e5edf4;
     }
 
-    .exhibition-title {
+    .exhibition-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin: 0 0 8px;
+      margin-bottom: 6px;
+    }
+
+    .exhibition-name {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.4;
+      color: #1c3147;
     }
 
     .status-badge {
@@ -114,6 +368,7 @@
       background: #f3e8ff;
       color: #5b21b6;
       border: 1px solid #d8b4fe;
+      white-space: nowrap;
     }
 
     .status-badge.is-live {
@@ -122,119 +377,230 @@
       border-color: #bbf7d0;
     }
 
-    .empty-note {
-      margin: 4px 0 0;
+    .exhibition-meta {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: #566b80;
+    }
+
+    .exhibition-desc {
+      margin: 0 0 12px;
       font-size: 14px;
-      color: #64748b;
+      color: #2c4054;
     }
 
-    /* 公開終了アーカイブ（デフォルト閉じ） */
-    .archive-card {
-      background: #f9fbfd;
-      border: 1px solid #e2eaf2;
-      padding: 18px 22px;
-      margin-bottom: 20px;
-      border-radius: 18px;
-    }
-
-    .archive-details summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 17px;
-      font-weight: bold;
-      color: #475569;
-    }
-
-    .archive-details summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .archive-summary-left {
+    .feature-chips {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      gap: 6px;
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
     }
 
-    .archive-toggle-icon {
-      font-size: 14px;
-      font-weight: bold;
-      color: #64748b;
-      white-space: nowrap;
-    }
-
-    .archive-details summary::after {
-      content: "開く ＋";
-      font-size: 13px;
-      font-weight: bold;
-      color: #475569;
-      background: #edf2f7;
+    .feature-chips li {
+      font-size: 12px;
+      color: #2d557a;
+      background: #eef5fb;
+      border: 1px solid #d8e7f4;
       padding: 3px 10px;
       border-radius: 999px;
-      flex-shrink: 0;
     }
 
-    .archive-details[open] summary::after {
-      content: "閉じる －";
+    .action-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .archive-body {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #e2eaf2;
+    .button {
+      display: block;
+      text-align: center;
+      padding: 13px 16px;
+      background: #3279b7;
+      color: #ffffff;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      transition: opacity 0.15s;
     }
 
-    .ended-list {
+    .button:hover {
+      opacity: 0.92;
+    }
+
+    .button-secondary {
+      background: #ffffff;
+      color: #2367a0;
+      border: 1.5px solid #3279b7;
+    }
+
+    .button-secondary:hover {
+      background: #f0f6fc;
+      opacity: 1;
+    }
+
+    .button-ff40th {
+      background: #1b4d89;
+    }
+
+    .button-genji {
+      background: #4b2c71;
+    }
+
+    /* ブロック③：お知らせ・ガイド（コンパクト一覧） */
+    .news-list {
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    .ended-list li {
+    .news-item {
+      border-top: 1px solid #e7eff6;
+    }
+
+    .news-item:first-child {
+      border-top: none;
+    }
+
+    .news-link {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid #e9eff5;
-      font-size: 15px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 4px;
+      text-decoration: none;
+      color: #27394d;
+      transition: background 0.15s;
+      border-radius: 10px;
     }
 
-    .ended-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+    .news-link:hover {
+      background: #f5f9fd;
     }
 
-    .ended-meta {
-      font-size: 13px;
+    .news-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
       color: #64748b;
     }
 
-    .ended-link {
-      font-size: 13px;
+    .news-badge {
+      display: inline-block;
+      font-size: 11px;
       font-weight: bold;
-      text-decoration: none;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: #eef4fa;
-      color: #2367a0;
+      padding: 1px 8px;
+      border-radius: 6px;
+      line-height: 1.6;
     }
 
-    .ended-link:hover {
-      text-decoration: underline;
+    .news-badge.is-news {
+      background: #e6f0fb;
+      color: #1f5c94;
     }
 
-    a { color: #2367a0; }
+    .news-badge.is-guide {
+      background: #e6f5ee;
+      color: #166534;
+    }
 
+    .news-title {
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.45;
+      color: #1f344a;
+      word-break: break-word;
+    }
+
+    .news-arrow {
+      flex-shrink: 0;
+      font-size: 18px;
+      color: #8ba0b5;
+      line-height: 1;
+    }
+
+    /* フッター */
     footer {
       text-align: center;
-      padding: 24px 8px;
+      padding: 20px 8px 12px;
       font-size: 13px;
+      color: #54687d;
+    }
+
+    .footer-note {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.65;
+    }
+
+    .footer-nav {
+      margin: 0 0 8px;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* PC・タブレット幅向け調整 */
+    @media (min-width: 640px) {
+      .container {
+        padding: 24px 20px 36px;
+      }
+
+      header {
+        padding: 30px 12px 24px;
+      }
+
+      .site-title {
+        font-size: 34px;
+      }
+
+      .card {
+        padding: 26px 24px;
+      }
+
+      .carousel-controls {
+        display: inline-flex;
+      }
+
+      .carousel-swipe-hint {
+        display: none;
+      }
+
+      .banner-card {
+        flex: 0 0 calc(50% - 6px);
+      }
+
+      .action-row {
+        flex-direction: row;
+      }
+
+      .action-row .button {
+        flex: 1;
+      }
+
+      .news-main {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .news-meta {
+        flex-shrink: 0;
+      }
     }
   </style>
 </head>
@@ -242,251 +608,303 @@
 <div class="container">
 
   <header>
-    <h1>コミヨソ</h1>
-    <p>混雑を予想して、快適なお出かけを。</p>
+    <h1 class="site-title">コミヨソ</h1>
+    <p class="site-tagline">混雑を予想して、快適なお出かけを。</p>
   </header>
 
   <main>
-    <section class="card">
-      <h2>コミヨソとは？</h2>
-      <p>
-        コミヨソは、公開されている待ち時間情報や
-        過去のデータをもとに、展覧会や施設の混雑・
-        グッズ完売／再入荷情報を整理・予想する無料のWebサービスです。
-      </p>
-      <p>
-        来館する日や時間帯を選ぶ際の
-        参考情報を提供します。
-      </p>
+    <!-- ブロック①：横スクロール・バナー（注目サービス） -->
+    <section class="section-block" aria-labelledby="featured-heading">
+      <div class="block-header">
+        <h2 class="block-title" id="featured-heading">注目サービス</h2>
+        <span class="carousel-swipe-hint">横にスワイプ →</span>
+        <div class="carousel-controls" aria-label="注目サービスのスライド操作">
+          <button type="button" class="carousel-btn" id="carousel-prev" aria-label="前のバナーへ">‹</button>
+          <button type="button" class="carousel-btn" id="carousel-next" aria-label="次のバナーへ">›</button>
+        </div>
+      </div>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="featured-track">
+          <a class="banner-card theme-calendar" href="https://orsay.komiyoso.com/">
+            <div>
+              <div class="banner-badges">
+                <span class="banner-badge is-highlight">稼働中</span>
+                <span class="banner-badge">混雑予想</span>
+              </div>
+              <h3 class="banner-title">オルセー美術館展<br>混雑予想カレンダー</h3>
+              <p class="banner-meta">東京都美術館 ｜ 〜2027年3月28日</p>
+              <p class="banner-desc">
+                リアルタイムの待ち時間目安、天気連動の14日間混雑予想カレンダー、時間帯別グラフとグッズ品切れ状況を自動更新。
+              </p>
+            </div>
+            <span class="banner-cta">カレンダーを見る →</span>
+          </a>
+
+          <a class="banner-card theme-map" href="https://orsay.komiyoso.com/map.html">
+            <div>
+              <div class="banner-badges">
+                <span class="banner-badge is-highlight">NEW</span>
+                <span class="banner-badge">館内ガイド</span>
+              </div>
+              <h3 class="banner-title">オルセー美術館展<br>館内案内図・作品解説</h3>
+              <p class="banner-meta">東京都美術館（LBF・1F・2F） ｜ 〜2027年3月28日</p>
+              <p class="banner-desc">
+                フロアごとの展示順路や特設ショップの位置、章ごとの見どころ作品解説・キーワード検索をスマホで見やすく整理。
+              </p>
+            </div>
+            <span class="banner-cta">館内図・解説を見る →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="carousel-dots" id="featured-dots" role="tablist" aria-label="注目サービスのページ切り替え">
+        <button type="button" class="carousel-dot is-active" data-index="0" aria-label="1枚目のバナーを表示" aria-selected="true"></button>
+        <button type="button" class="carousel-dot" data-index="1" aria-label="2枚目のバナーを表示" aria-selected="false"></button>
+      </div>
     </section>
 
-    <!-- 1. 公開中の混雑予想 -->
-    <section class="card" id="active-section">
-      <h2 class="section-heading">
-        公開中の混雑予想
-        <span class="count-pill" id="active-count">1件</span>
-      </h2>
+    <!-- ブロック②：「稼働中 / 準備中」タブ切り替え -->
+    <section class="card section-block" aria-labelledby="exhibitions-heading">
+      <div class="block-header">
+        <h2 class="block-title" id="exhibitions-heading">対応している展覧会</h2>
+      </div>
 
-      <div id="active-list">
-        <div class="exhibition-item"
-             data-exhibition
-             data-start="2026-11-14"
-             data-end="2027-03-28"
-             data-title="オルセー美術館展"
-             data-period="2026年11月14日〜2027年3月28日（東京都美術館）"
-             data-url="https://orsay.komiyoso.com/">
-          <h3 class="exhibition-title">
-            オルセー美術館展
+      <div class="tab-bar" role="tablist" aria-label="展覧会のステータス切り替え">
+        <button type="button"
+                class="tab-btn"
+                id="tab-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-active">
+          稼働中 <span class="tab-count" id="count-active">1</span>
+        </button>
+        <button type="button"
+                class="tab-btn"
+                id="tab-upcoming"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-upcoming">
+          準備中 <span class="tab-count" id="count-upcoming">2</span>
+        </button>
+      </div>
+
+      <!-- 稼働中タブ -->
+      <div class="tab-panel" id="panel-active" role="tabpanel" aria-labelledby="tab-active">
+        <article class="exhibition-card">
+          <div class="exhibition-header">
+            <h3 class="exhibition-name">オルセー美術館展</h3>
             <span class="status-badge is-live">開催中</span>
-          </h3>
-          <p>
-            東京都美術館で開催中の展覧会（〜2027年3月28日）の
-            入場待ち時間と混雑傾向、グッズ品切れ情報を確認できます。
+          </div>
+          <p class="exhibition-meta">会場：東京都美術館（上野公園） ｜ 会期：2026年11月14日〜2027年3月28日</p>
+          <p class="exhibition-desc">
+            東京都美術館で開催中の「オルセー美術館展」の混雑傾向と館内情報をまとめた専用ページです。公式混雑案内の実測データと気象庁の天気予報を組み合わせ、当日の待ち時間目安から14日先までの混雑予想を自動更新しています。鑑賞前の予習や当日の順路確認に使える館内案内図・作品解説もあわせて利用できます。
           </p>
-          <p>
-            実測待ち時間・日別カレンダー・
-            時間帯別の予測グラフを自動更新しています。
-          </p>
-          <a class="button"
-             href="https://orsay.komiyoso.com/">
-            オルセー展の混雑予想を見る
-          </a>
-        </div>
-      </div>
-      <p class="empty-note" id="active-empty" hidden>現在、公開中の混雑予想はありません。</p>
-    </section>
-
-    <!-- 2. 公開予定の混雑予想 -->
-    <section class="card" id="upcoming-section">
-      <h2 class="section-heading">
-        公開予定の混雑予想
-        <span class="count-pill is-upcoming" id="upcoming-count">2件</span>
-      </h2>
-
-      <div id="upcoming-list">
-        <div class="exhibition-item"
-             data-exhibition
-             data-start="2027-01-08"
-             data-end="2027-04-04"
-             data-title="FF40周年記念展「終わりなきファンタジーの世界」"
-             data-period="2027年1月8日〜4月4日（東京国立博物館 表慶館）"
-             data-url="https://ff40th.komiyoso.com/">
-          <h3 class="exhibition-title">
-            FF40周年記念展「終わりなきファンタジーの世界」
-            <span class="status-badge">2027/1/8〜 準備中</span>
-          </h3>
-          <p>
-            東京国立博物館 表慶館で開催されるファイナルファンタジー40周年記念展
-            （2027年1月8日〜4月4日）のグッズ完売・再入荷監視と入場・物販エリア混雑予想ページです。
-          </p>
-          <p>
-            ※全日程「日付・時間帯指定制」。開館前からグッズ監視ダッシュボード・特典第1〜3弾カレンダーを公開中（開館後に実測を自動反映）。
-          </p>
-          <a class="button button-ff40th"
-             href="https://ff40th.komiyoso.com/">
-            FF40周年記念展のグッズ・入場状況を見る
-          </a>
-        </div>
-
-        <div class="exhibition-item"
-             data-exhibition
-             data-start="2027-01-19"
-             data-end="2027-03-14"
-             data-title="特別展「源氏物語 王朝のかがやき」"
-             data-period="2027年1月19日〜3月14日（東京国立博物館 平成館）"
-             data-url="https://genji-kokuritsu.komiyoso.com/">
-          <h3 class="exhibition-title">
-            特別展「源氏物語 王朝のかがやき」
-            <span class="status-badge">2027/1/19〜 準備中</span>
-          </h3>
-          <p>
-            東京国立博物館 平成館で開催される特別展（2027年1月19日〜3月14日）の
-            入場待ち時間と混雑傾向、グッズ品切れ情報を予想するページです。
-          </p>
-          <p>
-            ※現在、開館に向けて初期予想カレンダーを公開中です（開館後に実測を自動反映）。
-          </p>
-          <a class="button button-genji"
-             href="https://genji-kokuritsu.komiyoso.com/">
-            源氏物語展の混雑予想を見る
-          </a>
-        </div>
-      </div>
-      <p class="empty-note" id="upcoming-empty" hidden>現在、公開予定の混雑予想はありません。</p>
-    </section>
-
-    <!-- 3. 公開終了した混雑予想（デフォルト閉じた状態・開くと一覧表示） -->
-    <section class="archive-card" id="ended-section">
-      <details class="archive-details">
-        <summary>
-          <span class="archive-summary-left">
-            公開終了した混雑予想
-            <span class="count-pill" id="ended-count">0件</span>
-          </span>
-        </summary>
-        <div class="archive-body">
-          <ul class="ended-list" id="ended-list">
-            <!-- 会期終了した展覧会はここに自動（または手動）でリスト化されます -->
+          <ul class="feature-chips" aria-label="提供機能">
+            <li>リアルタイム待ち時間目安</li>
+            <li>14日間混雑予想カレンダー</li>
+            <li>時間帯別グラフ</li>
+            <li>館内案内図＆作品解説</li>
+            <li>グッズ完売・再入荷情報</li>
           </ul>
-          <p class="empty-note" id="ended-empty">
-            現在、公開終了した展覧会はありません。会期終了後はこちらに過去実績としてまとめられます。
+          <div class="action-row">
+            <a class="button" href="https://orsay.komiyoso.com/">オルセー展の混雑予想を見る</a>
+            <a class="button button-secondary" href="https://orsay.komiyoso.com/map.html">館内案内図・作品解説を見る</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 準備中タブ（クローラー可読のためDOM内に常時記述） -->
+      <div class="tab-panel is-hidden" id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming">
+        <article class="exhibition-card">
+          <div class="exhibition-header">
+            <h3 class="exhibition-name">FF40周年記念展「終わりなきファンタジーの世界」</h3>
+            <span class="status-badge">2027/1/8 開幕予定</span>
+          </div>
+          <p class="exhibition-meta">会場：東京国立博物館 表慶館 ｜ 会期：2027年1月8日（金）〜4月4日（日）</p>
+          <p class="exhibition-desc">
+            ファイナルファンタジーシリーズ40周年を記念した大規模展覧会です。全日程「日付・時間帯指定制（午前枠・午後枠）」が採用されており、展示室の入場だけでなく観覧後に利用できる物販エリアの混雑や、人気限定グッズの品切れ・再入荷動向が大きな注目ポイントになります。特に開幕直後や入場特典（第1〜3弾）の切り替わり時期、土日祝および金・土曜の夜間開館時間帯は来場者が集中する見込みです。コミヨソでは公式Xの告知をもとに、グッズ完売・再入荷監視ダッシュボード、特典スケジュール付きカレンダー、時間帯別の入場・物販エリア混雑予想機能を提供予定です。
           </p>
-        </div>
-      </details>
+          <ul class="feature-chips" aria-label="提供予定機能">
+            <li>グッズ完売・再入荷監視</li>
+            <li>午前／午後枠の混雑予想</li>
+            <li>入場特典スケジュール</li>
+          </ul>
+          <div class="action-row">
+            <a class="button button-ff40th" href="https://ff40th.komiyoso.com/">FF40周年記念展の準備ページを見る</a>
+          </div>
+        </article>
+
+        <article class="exhibition-card">
+          <div class="exhibition-header">
+            <h3 class="exhibition-name">特別展「源氏物語 王朝のかがやき」</h3>
+            <span class="status-badge">2027/1/19 開幕予定</span>
+          </div>
+          <p class="exhibition-meta">会場：東京国立博物館 平成館 ｜ 会期：2027年1月19日（火）〜3月14日（日）</p>
+          <p class="exhibition-desc">
+            平安文学の最高峰『源氏物語』にまつわる絵画・工芸・典籍が一堂に会する特別展です。東京国立博物館 平成館での人気特別展は、開館直後の9時30分〜11時頃に入館待機列が伸びやすく、さらに国宝・重要文化財の展示替え前後や会期終盤の週末には来場者が集中して待ち時間が長引く傾向があります。コミヨソでは開幕に合わせて、公式Xから発信されるリアルタイム待ち時間の自動記録をはじめ、曜日・天候・直近の実績を加味した14日間混雑予想カレンダー、時間帯別推移グラフ、特設ショップのグッズ品切れ整理機能を提供予定です。
+          </p>
+          <ul class="feature-chips" aria-label="提供予定機能">
+            <li>リアルタイム待ち時間目安</li>
+            <li>14日間混雑予想カレンダー</li>
+            <li>時間帯別グラフ＆グッズ情報</li>
+          </ul>
+          <div class="action-row">
+            <a class="button button-genji" href="https://genji-kokuritsu.komiyoso.com/">源氏物語展の事前予想を見る</a>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>コミヨソの特徴</h2>
-      <p>・公式Xの実測データをもとに自動予測</p>
-      <p>・曜日や時間帯ごとの混雑・夜間開館を分析</p>
-      <p>・気象庁の天気予報や直近の傾向も考慮</p>
-      <p>・展覧会ショップのグッズ完売・一時品切れ・再入荷情報も整理</p>
-      <p>
-        予測には誤差があります。
-        実際の待ち時間や店頭在庫とは異なる場合があります。
-      </p>
-    </section>
+    <!-- ブロック③：お知らせ・ガイド（コンパクト一覧） -->
+    <section class="card section-block" aria-labelledby="guides-heading">
+      <div class="block-header">
+        <h2 class="block-title" id="guides-heading">お知らせ・ガイド</h2>
+      </div>
 
-    <section class="card">
-      <h2>運営について</h2>
-      <p>
-        コミヨソは個人開発の非公式サービスです。
-        展覧会主催者や美術館とは関係ありません。
-      </p>
-      <p>
-        今後、他の施設やイベントの
-        混雑予想にも対応する予定です。
-      </p>
+      <ul class="news-list">
+        <li class="news-item">
+          <a class="news-link" href="/guides/news-202612-map.html">
+            <div class="news-main">
+              <div class="news-meta">
+                <time datetime="2026-12-04">2026.12.04</time>
+                <span class="news-badge is-news">お知らせ</span>
+              </div>
+              <span class="news-title">【アップデート】館内案内図・作品解説の追加とポータルサイト刷新のお知らせ</span>
+            </div>
+            <span class="news-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+
+        <li class="news-item">
+          <a class="news-link" href="/guides/orsay-guide.html">
+            <div class="news-main">
+              <div class="news-meta">
+                <time datetime="2026-12-04">2026.12.04</time>
+                <span class="news-badge is-guide">ガイド</span>
+              </div>
+              <span class="news-title">東京都美術館「オルセー美術館展」待ち時間対策ガイド</span>
+            </div>
+            <span class="news-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+
+        <li class="news-item">
+          <a class="news-link" href="/guides/museum-crowd-tips.html">
+            <div class="news-main">
+              <div class="news-meta">
+                <time datetime="2026-12-04">2026.12.04</time>
+                <span class="news-badge is-guide">ガイド</span>
+              </div>
+              <span class="news-title">美術展の混雑を避ける時間帯・曜日の選び方</span>
+            </div>
+            <span class="news-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    <p>
+    <p class="footer-note">
+      コミヨソは個人運営の非公式混雑予想サービスです。展覧会主催者・美術館とは関係ありません。<br>
+      最新の開館状況・チケット・展示内容は各展覧会の公式サイトをご確認ください。
+    </p>
+    <p class="footer-nav">
       <a href="/about.html">予測の仕組み</a> ｜
-      <a href="/privacy.html">プライバシー</a> ｜
+      <a href="/privacy.html">プライバシーポリシー</a> ｜
       <a href="/contact.html">お問い合わせ</a>
     </p>
-    <p>© KOMIYOSO</p>
+    <p class="footer-copy">© KOMIYOSO</p>
   </footer>
 
 </div>
 
 <script>
-  // 日本時間（JST）の現在日付をもとに「公開中」「公開予定」「公開終了」を自動整理する
   (function () {
-    const now = new Date();
-    const jst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
-    const todayStr =
-      jst.getFullYear() +
-      "-" +
-      String(jst.getMonth() + 1).padStart(2, "0") +
-      "-" +
-      String(jst.getDate()).padStart(2, "0");
+    // 1. 「稼働中 / 準備中」タブ切り替え
+    const tabs = [
+      { btn: document.getElementById("tab-active"), panel: document.getElementById("panel-active") },
+      { btn: document.getElementById("tab-upcoming"), panel: document.getElementById("panel-upcoming") }
+    ];
 
-    const activeList = document.getElementById("active-list");
-    const upcomingList = document.getElementById("upcoming-list");
-    const endedList = document.getElementById("ended-list");
-    if (!activeList || !upcomingList || !endedList) return;
-
-    const items = Array.from(document.querySelectorAll("[data-exhibition]"));
-    items.forEach((el) => {
-      const start = el.getAttribute("data-start") || "";
-      const end = el.getAttribute("data-end") || "";
-      const badge = el.querySelector(".status-badge");
-
-      if (end && todayStr > end) {
-        // 会期終了：公開終了リスト（デフォルト閉じたアコーディオン内）へコンパクト表示で移動
-        const li = document.createElement("li");
-        const title = el.getAttribute("data-title") || "";
-        const period = el.getAttribute("data-period") || "";
-        const url = el.getAttribute("data-url") || "#";
-
-        const info = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = title;
-        const meta = document.createElement("div");
-        meta.className = "ended-meta";
-        meta.textContent = "会期：" + period;
-        info.appendChild(strong);
-        info.appendChild(meta);
-
-        const link = document.createElement("a");
-        link.className = "ended-link";
-        link.href = url;
-        link.textContent = "過去実績を見る";
-
-        li.appendChild(info);
-        li.appendChild(link);
-        endedList.appendChild(li);
-        el.remove();
-      } else if (start && todayStr >= start) {
-        // 開催期間中：公開中セクションへ配置しバッジを「開催中」に切替
-        if (badge) {
-          badge.textContent = "開催中";
-          badge.classList.add("is-live");
+    function selectTab(targetIndex) {
+      tabs.forEach((item, idx) => {
+        const active = idx === targetIndex;
+        if (item.btn) {
+          item.btn.setAttribute("aria-selected", active ? "true" : "false");
         }
-        activeList.appendChild(el);
-      } else {
-        // 開幕前：公開予定セクションへ配置
-        upcomingList.appendChild(el);
-      }
+        if (item.panel) {
+          item.panel.classList.toggle("is-hidden", !active);
+        }
+      });
+    }
+
+    tabs.forEach((item, idx) => {
+      if (!item.btn) return;
+      item.btn.addEventListener("click", () => selectTab(idx));
     });
 
-    const activeCount = activeList.children.length;
-    const upcomingCount = upcomingList.children.length;
-    const endedCount = endedList.children.length;
+    // 2. 横スクロール・バナー（左右ボタン＆ドット連動）
+    const track = document.getElementById("featured-track");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    const dots = Array.from(document.querySelectorAll("#featured-dots .carousel-dot"));
 
-    const setCount = (id, count) => {
-      const target = document.getElementById(id);
-      if (target) target.textContent = count + "件";
-    };
-    setCount("active-count", activeCount);
-    setCount("upcoming-count", upcomingCount);
-    setCount("ended-count", endedCount);
+    if (track) {
+      const cards = Array.from(track.querySelectorAll(".banner-card"));
 
-    document.getElementById("active-empty").hidden = activeCount > 0;
-    document.getElementById("upcoming-empty").hidden = upcomingCount > 0;
-    document.getElementById("ended-empty").hidden = endedCount > 0;
+      function getStepWidth() {
+        if (!cards.length) return track.clientWidth;
+        const gap = parseFloat(getComputedStyle(track).gap || "12");
+        return cards[0].getBoundingClientRect().width + gap;
+      }
+
+      function updateCarouselUI() {
+        const step = getStepWidth();
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const currentIndex = maxScroll <= 2
+          ? 0
+          : Math.min(cards.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+
+        dots.forEach((dot, idx) => {
+          const isActive = idx === currentIndex;
+          dot.classList.toggle("is-active", isActive);
+          dot.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+
+        if (prevBtn) prevBtn.disabled = track.scrollLeft <= 2;
+        if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          track.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          track.scrollBy({ left: getStepWidth(), behavior: "smooth" });
+        });
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const index = Number(dot.getAttribute("data-index") || "0");
+          track.scrollTo({ left: index * getStepWidth(), behavior: "smooth" });
+        });
+      });
+
+      let scrollTimer = null;
+      track.addEventListener("scroll", () => {
+        if (scrollTimer) window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(updateCarouselUI, 60);
+      }, { passive: true });
+
+      window.addEventListener("resize", updateCarouselUI);
+      updateCarouselUI();
+    }
   })();
 </script>
 </body>
