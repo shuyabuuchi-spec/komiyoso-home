@@ -1223,15 +1223,17 @@
           };
         }
 
-        const prefix = jst.minutes < openMin ? "開室前" : "閉室中";
+        const prefix = jst.minutes < openMin
+          ? "開室前｜"
+          : (jst.minutes > closeMin ? "閉室中｜" : "");
         if (todayForecast && !todayForecast.is_closed && todayForecast.level >= 1) {
           const maxPart = todayForecast.max_wait ? `・最大${todayForecast.max_wait}分目安` : "";
           return {
             level: Number(todayForecast.level),
-            text: `${prefix}｜本日予想 ${todayForecast.crowd_label || ""}${maxPart}`
+            text: `${prefix}本日予想 ${todayForecast.crowd_label || ""}${maxPart}`
           };
         }
-        return { level: 0, text: prefix };
+        return { level: 0, text: jst.minutes < openMin ? "開室前" : (jst.minutes > closeMin ? "閉室中" : "開室中") };
       }
 
       // 公開オリジン（*.komiyoso.com）以外では不要なCORSコンソールエラーを防ぎ即座に安全フォールバック
