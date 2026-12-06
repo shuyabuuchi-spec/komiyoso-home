@@ -958,6 +958,19 @@
           <h2 class="section-heading">お知らせ・ガイド</h2>
           <ul class="guide-list">
             <li class="guide-item">
+              <a class="guide-link" href="#card-puroland" data-reset-filter>
+                <span class="guide-main">
+                  <span class="guide-meta">
+                    <time class="tabular" datetime="2026-12-07">2026.12.07</time>
+                    <span class="guide-kind">お知らせ</span>
+                  </span>
+                  <span class="guide-title">施設ページのUI刷新・サンリオピューロランド館内マップ公開とカレンダー改善を行いました</span>
+                </span>
+                <span class="guide-arrow" aria-hidden="true">›</span>
+              </a>
+            </li>
+
+            <li class="guide-item">
               <a class="guide-link" href="#facility-list" data-reset-filter>
                 <span class="guide-main">
                   <span class="guide-meta">
@@ -1012,7 +1025,7 @@
         </div>
 
         <div class="reading-block">
-          <h2 class="section-heading">コミヨソの特徴と運営について</h2>
+          <h2 class="section-heading">コミヨソの特徴と予測の見方</h2>
           <p class="about-text">
             コミヨソは、公開されている待ち時間情報と過去の蓄積データをもとに、テーマパークや美術展の混雑傾向を整理・予想する無料のWebサービスです。
           </p>
@@ -1022,7 +1035,7 @@
             <li>過去日の実績推移グラフや館内案内図・グッズ品切れ情報も整理</li>
           </ul>
           <p class="about-text about-muted">
-            個人開発の非公式サービスであり、各施設・美術館・展覧会主催者とは関係ありません。予想には誤差が生じる場合があるため、来館前は公式サイトの最新案内もあわせてご確認ください。
+            混雑予想は過去の実測データと天候にもとづく統計的な目安です。当日の運営状況やイベント、入場制限などにより実際の待ち時間と前後する場合があるため、来館前の参考情報としてご活用ください。
           </p>
         </div>
       </div>
@@ -1177,12 +1190,21 @@
         }
 
         if (isTodayLatest && latest.open_count > 0 && latest.avg_wait !== null && latest.avg_wait !== undefined && latest.level >= 1) {
+          const avgWait = Math.round(Number(latest.avg_wait));
           const timePart = formatTimePart(latest.observed_at);
+          if (avgWait < 5) {
+            return {
+              level: Number(latest.level),
+              text: timePart
+                ? `ほぼ待ちなし（15分未満中心・${timePart}現在）`
+                : "ほぼ待ちなし（15分未満中心）"
+            };
+          }
           const label = latest.crowd_label || "";
           const suffix = timePart ? `（${timePart}現在）` : "";
           return {
             level: Number(latest.level),
-            text: `現在 ${label}・平均${Math.round(Number(latest.avg_wait))}分${suffix}`
+            text: `現在 ${label}・平均${avgWait}分${suffix}`
           };
         }
 
@@ -1217,9 +1239,10 @@
           const lv = entranceNum <= 10 ? 1 : entranceNum <= 25 ? 2 : entranceNum <= 45 ? 3 : 4;
           const timePart = formatTimePart(latest.observed_at);
           const suffix = timePart ? `（${timePart}現在）` : "";
+          const waitText = entranceNum === 0 ? "入場待ちなし" : `入場待ち ${entranceNum}分`;
           return {
             level: lv,
-            text: `現在 入場待ち ${entranceNum}分${suffix}`
+            text: `現在 ${waitText}${suffix}`
           };
         }
 
