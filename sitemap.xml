@@ -7,37 +7,37 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://komiyoso.com/about.html</loc>
+    <loc>https://komiyoso.com/about</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://komiyoso.com/privacy.html</loc>
+    <loc>https://komiyoso.com/privacy</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://komiyoso.com/contact.html</loc>
+    <loc>https://komiyoso.com/contact</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://komiyoso.com/guides/museum-crowd-tips.html</loc>
+    <loc>https://komiyoso.com/guides/museum-crowd-tips</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://komiyoso.com/guides/orsay-guide.html</loc>
+    <loc>https://komiyoso.com/guides/orsay-guide</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://komiyoso.com/guides/news-202612-map.html</loc>
+    <loc>https://komiyoso.com/guides/news-202612-map</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
