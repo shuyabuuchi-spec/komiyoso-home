@@ -11,8 +11,10 @@
   <meta property="og:title" content="【アップデート】館内案内図・作品解説の追加とポータルサイト刷新のお知らせ｜コミヨソ">
   <meta property="og:description" content="オルセー展の館内案内図・作品解説を公開し、コミヨソ総合トップページを刷新しました。2027年1月の新展覧会対応予定もご案内します。">
   <meta property="og:site_name" content="コミヨソ">
+  <meta name="theme-color" content="#1a365d">
   <link rel="icon" href="/komiyoso_icon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="/komiyoso_icon.png?v=2">
+  <link rel="stylesheet" href="/guides/guide.css">
   <meta name="google-adsense-account" content="ca-pub-1386705825630450">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1386705825630450"
        crossorigin="anonymous"></script>
@@ -36,370 +38,254 @@
     ]
   }
   </script>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      color: #27394d;
-      background: #f4f8fb;
-      line-height: 1.85;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    a { color: #2367a0; }
-
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 16px 16px 28px;
-    }
-
-    header {
-      text-align: center;
-      padding: 20px 8px 14px;
-    }
-
-    .brand-link {
-      display: inline-block;
-      font-size: 24px;
-      font-weight: bold;
-      color: #1c3147;
-      text-decoration: none;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-sub {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: #54687d;
-    }
-
-    .breadcrumb {
-      font-size: 12px;
-      color: #64748b;
-      margin: 0 0 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .breadcrumb a {
-      color: #2367a0;
-      text-decoration: none;
-    }
-
-    .breadcrumb a:hover {
-      text-decoration: underline;
-    }
-
-    .card {
-      background: #ffffff;
-      padding: 24px 20px;
-      margin-bottom: 18px;
-      border-radius: 18px;
-      box-shadow: 0 2px 10px rgba(23, 52, 84, 0.05);
-    }
-
-    .article-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      color: #64748b;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 2px 9px;
-      border-radius: 6px;
-      background: #e6f0fb;
-      color: #1f5c94;
-    }
-
-    h1 {
-      font-size: 22px;
-      line-height: 1.45;
-      margin: 0 0 14px;
-      color: #1c3147;
-    }
-
-    h2 {
-      font-size: 18px;
-      line-height: 1.45;
-      margin: 28px 0 10px;
-      padding-left: 11px;
-      border-left: 4px solid #3279b7;
-      color: #1c3147;
-    }
-
-    p {
-      margin: 0 0 14px;
-      font-size: 15px;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    .summary-box {
-      background: #f2f7fc;
-      border: 1px solid #d8e7f4;
-      border-radius: 12px;
-      padding: 15px 16px;
-      margin: 18px 0;
-    }
-
-    .summary-title {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: bold;
-      color: #1f5c94;
-    }
-
-    .summary-list {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 14px;
-    }
-
-    .summary-list li {
-      margin-bottom: 4px;
-    }
-
-    .summary-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 20px 0 4px;
-    }
-
-    .cta-btn {
-      display: block;
-      text-align: center;
-      padding: 13px 16px;
-      background: #3279b7;
-      color: #ffffff;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .cta-btn.is-secondary {
-      background: #ffffff;
-      color: #2367a0;
-      border: 1.5px solid #3279b7;
-    }
-
-    .cta-btn:hover {
-      opacity: 0.92;
-    }
-
-    .related-title {
-      font-size: 16px;
-      margin: 0 0 12px;
-      color: #1c3147;
-    }
-
-    .related-list {
-      list-style: none;
-      margin: 0 0 16px;
-      padding: 0;
-    }
-
-    .related-list li {
-      border-top: 1px solid #e7eff6;
-    }
-
-    .related-list li:first-child {
-      border-top: none;
-    }
-
-    .related-list a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 4px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-      color: #2367a0;
-    }
-
-    .related-list a:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      text-align: center;
-      padding: 18px 8px 12px;
-      font-size: 13px;
-      color: #54687d;
-    }
-
-    .footer-note {
-      margin: 0 0 10px;
-      font-size: 12px;
-      color: #64748b;
-    }
-
-    .footer-nav {
-      margin: 0 0 8px;
-    }
-
-    .footer-copy {
-      margin: 0;
-      font-size: 12px;
-      color: #64748b;
-    }
-
-    @media (min-width: 640px) {
-      .container {
-        padding: 24px 20px 36px;
-      }
-
-      .card {
-        padding: 30px 28px;
-      }
-
-      h1 {
-        font-size: 25px;
-      }
-
-      .cta-group {
-        flex-direction: row;
-      }
-
-      .cta-group .cta-btn {
-        flex: 1;
-      }
-    }
-  </style>
 </head>
 <body>
-<div class="container">
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
 
-  <header>
-    <a class="brand-link" href="/">コミヨソ</a>
-    <p class="brand-sub">混雑を予想して、快適なお出かけを。</p>
-  </header>
-
-  <nav class="breadcrumb" aria-label="パンくずリスト">
-    <a href="/">トップ</a>
-    <span aria-hidden="true">＞</span>
-    <span aria-current="page">館内案内図・作品解説の追加とポータルサイト刷新のお知らせ</span>
-  </nav>
-
-  <main>
-    <article class="card">
-      <div class="article-meta">
-        <span class="badge">お知らせ</span>
-        <time datetime="2026-12-04">2026年12月4日</time>
-      </div>
-      <h1>【アップデート】館内案内図・作品解説の追加とポータルサイト刷新のお知らせ</h1>
-
-      <p>
-        いつも混雑予想サービス「コミヨソ」をご利用いただき、ありがとうございます。2026年12月のアップデートとして、東京都美術館「オルセー美術館展」向けの館内案内図・作品解説ページを新たに公開するとともに、総合ポータルサイト（komiyoso.com）のデザインと情報構成を刷新しました。
-      </p>
-
-      <div class="summary-box">
-        <p class="summary-title">今回の主なアップデート内容</p>
-        <ul class="summary-list">
-          <li>オルセー美術館展「館内案内図・見どころ作品解説」を公開</li>
-          <li>コミヨソ総合トップページをスマホで見やすい3ブロック構成へ刷新</li>
-          <li>展覧会の混雑対策に役立つ独自ガイド記事を新規追加</li>
-          <li>2027年1月開幕予定の2展覧会（FF40周年記念展・源氏物語展）への対応準備を進行</li>
-        </ul>
-      </div>
-
-      <h2>1. オルセー美術館展「館内案内図・作品解説」を公開</h2>
-      <p>
-        これまでの待ち時間・混雑予想カレンダーに加えて、展示鑑賞そのものをサポートする新コンテンツとして<a href="https://orsay.komiyoso.com/map.html">オルセー美術館展 館内案内図・見どころ作品解説</a>を公開しました。
-      </p>
-      <p>
-        東京都美術館のLBF・1F・2Fにわたる展示順路や特設ショップの位置をスマートフォンで見やすく整理し、章ごとの見どころ作品解説やキーワード検索機能も備えています。ページ上部から現在の待ち時間目安や混雑予想カレンダーへすぐ移動できるため、来館前の予習から当日の移動中まで一貫してご活用いただけます。
-      </p>
-
-      <h2>2. 総合トップページの刷新とガイド記事の整備</h2>
-      <p>
-        対応する展覧会や機能が増えてきたことを受け、コミヨソ総合トップページ（<a href="/">https://komiyoso.com/</a>）をスマートフォンでも迷わず目的のページへたどり着けるシンプルな3ブロック構成へと見直しました。
-      </p>
-      <p>
-        画面上部には横スワイプで切り替えられる「注目サービス」バナーを配置し、その下に「稼働中」「準備中」をすっきり切り替えて確認できる展覧会一覧タブ、さらに最新のお知らせや実用ガイドをまとめた一覧を配置しています。あわせて、美術展の混雑を避ける時間帯・曜日の選び方や、オルセー美術館展の待ち時間対策をまとめたガイド記事も新たに公開しました。
-      </p>
-
-      <h2>3. 2027年1月開幕予定の展覧会対応に向けて</h2>
-      <p>
-        2027年1月には東京国立博物館で2つの注目展覧会が開幕予定です。コミヨソでは現在、以下の2展覧会について開幕に向けた準備ページを公開し、自動データ収集・予測の立ち上げを進めています。
-      </p>
-      <p>
-        1つ目は、東京国立博物館 表慶館で2027年1月8日（金）〜4月4日（日）に開催される<strong>FF40周年記念展「終わりなきファンタジーの世界」</strong>です。全日程が日付・時間帯指定制のため、入場・物販エリアの混雑傾向に加え、公式Xの告知をもとにしたグッズ完売・再入荷監視ダッシュボードや入場特典カレンダーを提供します。
-      </p>
-      <p>
-        2つ目は、東京国立博物館 平成館で2027年1月19日（火）〜3月14日（日）に開催される<strong>特別展「源氏物語 王朝のかがやき」</strong>です。開幕後はリアルタイム待ち時間、14日間混雑予想カレンダー、時間帯別推移グラフ、グッズ品切れ情報を自動更新でお届けする予定です。
-      </p>
-
-      <h2>4. 今後について</h2>
-      <p>
-        コミヨソは個人運営の非公式サービスとして、実測データにもとづく分かりやすい混雑情報の提供と予測精度の改善を続けてまいります。表示の不具合や「こういう情報が欲しい」といったご要望がありましたら、<a href="/contact">お問い合わせページ</a>よりお気軽にご連絡ください。
-      </p>
-
-      <div class="cta-group">
-        <a class="cta-btn" href="https://orsay.komiyoso.com/map.html">館内案内図・作品解説を見る</a>
-        <a class="cta-btn is-secondary" href="/">刷新されたトップページを見る</a>
-      </div>
-    </article>
-
-    <section class="card" aria-label="関連ページ">
-      <h2 class="related-title">関連ガイド・ページ</h2>
-      <ul class="related-list">
-        <li>
-          <a href="/guides/orsay-guide">
-            <span>東京都美術館「オルセー美術館展」待ち時間対策ガイド</span>
-            <span aria-hidden="true">›</span>
+  <!-- 記事ヒーローヘッダー -->
+  <div class="guide-hero">
+    <svg class="hero-pattern" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#ffffff" stroke-width="1.2">
+        <path d="M-80 260 C180 170 380 300 640 200 C880 110 1040 220 1280 120" opacity="0.4"/>
+        <path d="M-80 200 C200 110 410 240 670 140 C910 50 1060 160 1280 65" opacity="0.28"/>
+        <circle cx="980" cy="60" r="120" opacity="0.18"/>
+        <circle cx="980" cy="60" r="76" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <header class="site-header">
+        <div class="shell header-inner">
+          <a class="brand-link" href="/" aria-label="コミヨソ トップページ">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+              <path d="M7 21 L13 15 L17.5 18.5 L24.5 10.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24.5" cy="10.5" r="2.2" fill="#7dd3fc"/>
+            </svg>
+            <span class="brand-wordmark">コミヨソ</span>
           </a>
-        </li>
-        <li>
-          <a href="/guides/museum-crowd-tips">
-            <span>美術展の混雑を避ける時間帯・曜日の選び方</span>
-            <span aria-hidden="true">›</span>
+          <nav class="header-nav" aria-label="サイト案内">
+            <a href="/">トップ</a>
+            <a href="/about">予測の仕組み</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span class="breadcrumb-sep" aria-hidden="true">›</span>
+          <a href="/#guides">攻略ガイド</a>
+          <span class="breadcrumb-sep" aria-hidden="true">›</span>
+          <span class="breadcrumb-current" aria-current="page">館内案内図・作品解説の追加とポータル刷新のお知らせ</span>
+        </nav>
+        <div class="hero-meta tabular">
+          <span class="cat-badge">アップデート</span>
+          <time datetime="2026-12-04">公開：2026年12月4日</time>
+        </div>
+        <h1 class="hero-title">【アップデート】館内案内図・作品解説の追加とポータルサイト刷新のお知らせ</h1>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="guide-main">
+    <div class="shell">
+      <article class="article-card">
+        <!-- 結論サマリーボックス -->
+        <section class="summary-box" aria-label="今回の主なアップデート内容">
+          <p class="summary-heading">ここだけ見れば OK｜今回の主なアップデート内容</p>
+          <ul class="summary-list">
+            <li>オルセー美術館展「館内案内図・見どころ作品解説」を公開</li>
+            <li>コミヨソ総合トップページをスマホで見やすい構成へ刷新＆ガイド記事を新規追加</li>
+            <li>2027年1月開幕予定の2展覧会（FF40周年記念展・源氏物語展）への対応準備を進行</li>
+          </ul>
+          <div class="summary-actions">
+            <a class="cta-primary" href="https://orsay.komiyoso.com/map.html">館内案内図・作品解説を見る</a>
+            <a class="cta-secondary" href="/">刷新されたトップページを見る</a>
+          </div>
+        </section>
+
+        <!-- 開閉式コンパクト目次 -->
+        <details class="toc-box" open>
+          <summary class="toc-summary">この記事の目次</summary>
+          <ol class="toc-list">
+            <li><a href="#sec-1">1. オルセー美術館展「館内案内図・作品解説」を公開</a></li>
+            <li><a href="#sec-2">2. 総合トップページの刷新とガイド記事の整備</a></li>
+            <li><a href="#sec-3">3. 2027年1月開幕予定の展覧会対応に向けて</a></li>
+            <li><a href="#sec-4">4. 今後について</a></li>
+          </ol>
+        </details>
+
+        <div class="article-body">
+          <p>
+            いつも混雑予想サービス「コミヨソ」をご利用いただき、ありがとうございます。2026年12月のアップデートとして、東京都美術館「オルセー美術館展」向けの館内案内図・作品解説ページを新たに公開するとともに、総合ポータルサイト（komiyoso.com）のデザインと情報構成を刷新しました。
+          </p>
+
+          <!-- 独自SVG図解：アップデート3大ポイント構成図 -->
+          <figure class="diagram-card">
+            <figcaption class="diagram-title">
+              <span>2026年12月 大型アップデート 3大ポイント</span>
+              <span class="diagram-sub">鑑賞前〜当日〜今後の対応まで一体化</span>
+            </figcaption>
+            <svg class="diagram-svg" viewBox="0 0 640 190" role="img" aria-label="2026年12月アップデートの3大ポイントを示す構成図。1つ目はオルセー美術館展の館内案内図・作品解説、2つ目は総合トップページ刷新と攻略ガイド整備、3つ目は2027年1月開幕予定の東京国立博物館2展への対応準備です。">
+              <!-- カード1 -->
+              <rect x="16" y="20" width="192" height="150" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+              <rect x="16" y="20" width="192" height="32" rx="12" fill="#1976d2"/>
+              <rect x="16" y="40" width="192" height="12" fill="#1976d2"/>
+              <text x="112" y="41" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">1. 館内案内図・作品解説</text>
+              <text x="112" y="76" fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle">オルセー美術館展</text>
+              <text x="112" y="98" fill="#526071" font-size="11" text-anchor="middle">LBF・1F・2F の順路</text>
+              <text x="112" y="116" fill="#526071" font-size="11" text-anchor="middle">章別解説＆キーワード検索</text>
+              <text x="112" y="146" fill="#1976d2" font-size="11" font-weight="700" text-anchor="middle">公開中（map.html）</text>
+
+              <!-- カード2 -->
+              <rect x="224" y="20" width="192" height="150" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+              <rect x="224" y="20" width="192" height="32" rx="12" fill="#009944"/>
+              <rect x="224" y="40" width="192" height="12" fill="#009944"/>
+              <text x="320" y="41" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">2. ポータル刷新＆ガイド</text>
+              <text x="320" y="76" fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle">komiyoso.com</text>
+              <text x="320" y="98" fill="#526071" font-size="11" text-anchor="middle">スマホ即答ポータル構成</text>
+              <text x="320" y="116" fill="#526071" font-size="11" text-anchor="middle">施設別の混雑対策ガイド</text>
+              <text x="320" y="146" fill="#009944" font-size="11" font-weight="700" text-anchor="middle">順次拡充中</text>
+
+              <!-- カード3 -->
+              <rect x="432" y="20" width="192" height="150" rx="12" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+              <rect x="432" y="20" width="192" height="32" rx="12" fill="#f57c00"/>
+              <rect x="432" y="40" width="192" height="12" fill="#f57c00"/>
+              <text x="528" y="41" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">3. 2027年1月 東博2展</text>
+              <text x="528" y="76" fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle">東京国立博物館</text>
+              <text x="528" y="98" fill="#526071" font-size="11" text-anchor="middle">表慶館：FF40周年記念展</text>
+              <text x="528" y="116" fill="#526071" font-size="11" text-anchor="middle">平成館：源氏物語展</text>
+              <text x="528" y="146" fill="#9a3412" font-size="11" font-weight="700" text-anchor="middle">統合ページ準備公開中</text>
+            </svg>
+          </figure>
+
+          <h2 id="sec-1">1. オルセー美術館展「館内案内図・作品解説」を公開</h2>
+          <p>
+            これまでの待ち時間・混雑予想カレンダーに加えて、展示鑑賞そのものをサポートする新コンテンツとして<a href="https://orsay.komiyoso.com/map.html">オルセー美術館展 館内案内図・見どころ作品解説</a>を公開しました。
+          </p>
+          <p>
+            東京都美術館のLBF・1F・2Fにわたる展示順路や特設ショップの位置をスマートフォンで見やすく整理し、章ごとの見どころ作品解説やキーワード検索機能も備えています。ページ上部から現在の待ち時間目安や混雑予想カレンダーへすぐ移動できるため、来館前の予習から当日の移動中まで一貫してご活用いただけます。
+          </p>
+
+          <h2 id="sec-2">2. 総合トップページの刷新とガイド記事の整備</h2>
+          <p>
+            対応する展覧会や機能が増えてきたことを受け、コミヨソ総合トップページ（<a href="/">https://komiyoso.com/</a>）をスマートフォンでも迷わず目的のページへたどり着けるシンプルな3ブロック構成へと見直しました。
+          </p>
+          <p>
+            画面上部には横スワイプで切り替えられる「注目サービス」バナーを配置し、その下に「稼働中」「準備中」をすっきり切り替えて確認できる展覧会一覧タブ、さらに最新のお知らせや実用ガイドをまとめた一覧を配置しています。あわせて、美術展の混雑を避ける時間帯・曜日の選び方や、オルセー美術館展の待ち時間対策をまとめたガイド記事も新たに公開しました。
+          </p>
+
+          <h2 id="sec-3">3. 2027年1月開幕予定の展覧会対応に向けて</h2>
+          <p>
+            2027年1月には東京国立博物館で2つの注目展覧会が開幕予定です。コミヨソでは現在、以下の2展覧会について開幕に向けた準備ページを公開し、自動データ収集・予測の立ち上げを進めています。
+          </p>
+          <div class="tip-box is-sage">
+            <p class="tip-title">2027年1月開幕予定の2展覧会（東京国立博物館 統合ページ対応）</p>
+            <ul>
+              <li><strong>FF40周年記念展「終わりなきファンタジーの世界」（表慶館・2027年1月8日〜4月4日）：</strong>全日程が日付・時間帯指定制のため、入場・物販エリアの混雑傾向に加え、公式Xの告知をもとにしたグッズ完売・再入荷監視ダッシュボードや入場特典カレンダーを提供します。</li>
+              <li><strong>特別展「源氏物語 王朝のかがやき」（平成館・2027年1月19日〜3月14日）：</strong>開幕後はリアルタイム待ち時間、14日間混雑予想カレンダー、時間帯別推移グラフ、グッズ品切れ情報を自動更新でお届けする予定です。</li>
+            </ul>
+          </div>
+
+          <h2 id="sec-4">4. 今後について</h2>
+          <p>
+            コミヨソは個人運営の非公式サービスとして、実測データにもとづく分かりやすい混雑情報の提供と予測精度の改善を続けてまいります。表示の不具合や「こういう情報が欲しい」といったご要望がありましたら、<a href="/contact">お問い合わせページ</a>よりお気軽にご連絡ください。
+          </p>
+        </div>
+      </article>
+
+      <!-- 記事末尾アプリ誘導リッチカード -->
+      <section class="app-promo-card is-theme-orsay" aria-label="対応リアルタイムアプリ">
+        <div class="promo-top">
+          <svg class="promo-emblem" viewBox="0 0 56 56" aria-hidden="true">
+            <defs>
+              <linearGradient id="orsayPromoBg3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1a365d"/>
+                <stop offset="100%" stop-color="#0f2342"/>
+              </linearGradient>
+            </defs>
+            <rect width="56" height="56" fill="url(#orsayPromoBg3)"/>
+            <path d="M10 44 V26 A18 18 0 0 1 46 26 V44" fill="none" stroke="#e4c27a" stroke-width="2.2"/>
+            <line x1="7" y1="44" x2="49" y2="44" stroke="#e4c27a" stroke-width="2"/>
+            <circle cx="28" cy="24" r="9.5" fill="rgba(228,194,122,0.14)" stroke="#f3dc9b" stroke-width="2"/>
+            <line x1="28" y1="24" x2="28" y2="18.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="28" y1="24" x2="32.5" y2="25.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="28" cy="24" r="1.4" fill="#f3dc9b"/>
+          </svg>
+          <div>
+            <h2 class="promo-title">オルセー美術館展 館内案内図＆混雑予想</h2>
+            <p class="promo-sub">東京都美術館 LBF・1F・2F フロア順路＆見どころ解説</p>
+          </div>
+        </div>
+        <div class="promo-body">
+          <p class="promo-desc">来館前の予習から当日の待ち時間チェックまで、スマホ片手でまとめて活用できます。</p>
+          <div class="promo-actions">
+            <a class="cta-primary" href="https://orsay.komiyoso.com/map.html">館内案内図・作品解説を見る</a>
+            <a class="cta-secondary" href="https://orsay.komiyoso.com/">混雑予想カレンダーを見る →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 関連ガイド -->
+      <section class="related-section" aria-labelledby="related-heading">
+        <h2 class="related-heading" id="related-heading">関連ガイド・ページ</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/guides/orsay-guide">
+            <span class="related-cat">展覧会ガイド</span>
+            <p class="related-title">東京都美術館「オルセー美術館展」待ち時間対策ガイド</p>
+            <span class="related-more">記事を読む →</span>
           </a>
-        </li>
-        <li>
-          <a href="https://orsay.komiyoso.com/">
-            <span>オルセー美術館展 混雑予想カレンダーを見る</span>
-            <span aria-hidden="true">›</span>
+          <a class="related-card" href="/guides/museum-crowd-tips">
+            <span class="related-cat">混雑回避ノウハウ</span>
+            <p class="related-title">美術展の混雑を避ける時間帯・曜日の選び方</p>
+            <span class="related-more">記事を読む →</span>
           </a>
-        </li>
-      </ul>
-    </section>
+          <a class="related-card" href="/guides/tnm-guide">
+            <span class="related-cat">美術館ガイド</span>
+            <p class="related-title">東京国立博物館の混雑傾向・平成館と表慶館の回り方ガイド</p>
+            <span class="related-more">記事を読む →</span>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <p class="footer-note">
-      コミヨソは個人運営の非公式サービスです。展覧会主催者・美術館とは関係ありません。
-    </p>
-    <p class="footer-nav">
-      <a href="/">トップページ</a> ｜
-      <a href="/about">予測の仕組み</a> ｜
-      <a href="/privacy">プライバシーポリシー</a> ｜
-      <a href="/contact">お問い合わせ</a>
-    </p>
-    <p class="footer-copy">© KOMIYOSO</p>
-  </footer>
+  <!-- 統一フッター -->
+  <footer class="site-footer">
+    <div class="shell footer-stack">
+      <section class="support-card" aria-label="開発者応援">
+        <div class="support-copy">
+          <h2 class="support-title">コミヨソの開発・サーバー運営を応援する</h2>
+          <p class="support-desc">コミヨソは個人で開発・無料公開しています。「おでかけの参考になった！」と思っていただけたら、OFUSE から応援メッセージをいただけると励みになります。</p>
+        </div>
+        <a class="ofuse-btn" href="https://ofuse.me/komiyoso" target="_blank" rel="noopener noreferrer">OFUSEで応援する ↗</a>
+      </section>
 
-</div>
+      <section class="ad-section" aria-label="広告">
+        <div class="ad-label">スポンサーリンク</div>
+        <div class="ad-slot">
+          <ins class="adsbygoogle"
+               style="display:block; min-height:100px;"
+               data-ad-client="ca-pub-1386705825630450"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+      </section>
+
+      <div class="footer-meta">
+        <p class="footer-note">
+          コミヨソは個人運営の非公式サービスです。展覧会主催者・美術館・各施設とは関係ありません。天気予報データは気象庁の公開情報をもとにしています。
+        </p>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="/">トップページ</a>
+          <a href="/about">予測の仕組み</a>
+          <a href="/privacy">プライバシーポリシー</a>
+          <a href="/contact">お問い合わせ</a>
+        </nav>
+        <p class="footer-copy">© KOMIYOSO</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

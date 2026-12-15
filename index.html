@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>コミヨソ｜テーマパーク・美術展の混雑予想＆リアルタイム待ち時間</title>
-  <meta name="description" content="コミヨソはよみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展のリアルタイム待ち時間、14日間混雑予想カレンダー、館内案内図を整理する個人運営の無料Webサービスです。">
+  <meta name="description" content="コミヨソはよみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展・東京国立博物館のリアルタイム待ち時間、混雑予想カレンダー、館内案内図を整理する個人運営の無料Webサービスです。">
   <link rel="canonical" href="https://komiyoso.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://komiyoso.com/">
   <meta property="og:title" content="コミヨソ｜テーマパーク・美術展の混雑予想＆リアルタイム待ち時間">
-  <meta property="og:description" content="よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展のリアルタイム待ち時間と14日間混雑予想カレンダーをひとまとめに。">
+  <meta property="og:description" content="よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展・東京国立博物館のリアルタイム待ち時間と混雑予想カレンダーをひとまとめに。">
   <meta property="og:site_name" content="コミヨソ">
   <meta name="theme-color" content="#1a365d">
   <link rel="icon" href="/komiyoso_icon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="/komiyoso_icon.png?v=2">
+  <link rel="preconnect" href="https://data.komiyoso.com" crossorigin>
   <meta name="google-adsense-account" content="ca-pub-1386705825630450">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1386705825630450"
        crossorigin="anonymous"></script>
@@ -23,15 +24,16 @@
     "@type": "WebSite",
     "name": "コミヨソ",
     "url": "https://komiyoso.com/",
-    "description": "よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展などのリアルタイム待ち時間、14日間混雑予想カレンダー、館内案内図を整理する個人運営の非公式ポータルサイト。"
+    "description": "よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展・東京国立博物館などのリアルタイム待ち時間、混雑予想カレンダー、館内案内図を整理する個人運営の非公式ポータルサイト。"
   }
   </script>
   <style>
     :root {
-      /* DESIGN.md カラートークン */
+      /* DESIGN.md カラートークン（変更不可） */
       --primary: #1a365d;
       --primary-hover: #1e3a8a;
       --secondary: #2e6f5e;
+      --secondary-hover: #245a4c;
       --bg: #f4f6f9;
       --card: #ffffff;
       --surface-sub: #f1f5f9;
@@ -41,7 +43,7 @@
       --text: #1e293b;
       --muted: #526071;
 
-      /* 混雑レベル 4段階セマンティックカラー */
+      /* 混雑レベル 4段階セマンティックカラー（厳守） */
       --lv1: #1976d2;
       --lv2: #009944;
       --lv3: #f57c00;
@@ -59,14 +61,19 @@
       --radius-box: 10px;
       --radius-pill: 999px;
       --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 8px 22px rgba(15, 23, 42, 0.1);
+
+      /* View Transitions：ルート全体ではなく施設カードのみ遷移させる */
+      view-transition-name: none;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -77,6 +84,7 @@
       background: var(--bg);
       line-height: 1.6;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
     a {
@@ -111,11 +119,11 @@
       padding-inline: 16px;
     }
 
-    /* スキップリンク（キーボード操作向け） */
+    /* スキップリンク */
     .skip-link {
       position: absolute;
       left: 12px;
-      top: -60px;
+      top: -64px;
       z-index: 100;
       background: #ffffff;
       color: var(--primary);
@@ -133,10 +141,33 @@
       top: 10px;
     }
 
-    /* コンパクトヘッダー（ブランド濃紺・ファーストビュー圧迫ゼロ） */
-    .site-header {
-      background: var(--primary);
+    /* =========================================================
+       1. ヘッダー＆ヒーローエリア（y=0 からシームレス展開）
+       ========================================================= */
+    .hero-shell {
+      position: relative;
+      background: linear-gradient(135deg, #132847 0%, #1a365d 48%, #215158 82%, #2e6f5e 100%);
       color: #ffffff;
+      overflow: hidden;
+      padding-bottom: 22px;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .header-inner {
@@ -144,32 +175,32 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 58px;
-      padding-block: 6px;
+      min-height: 56px;
+      padding-block: 4px;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 4px 10px;
-      min-width: 0;
-    }
-
-    .site-title {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: 0.04em;
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
       color: #ffffff;
+      text-decoration: none;
     }
 
-    .site-subtitle {
-      margin: 0;
-      font-size: var(--text-sm);
-      color: #dce7f5;
-      line-height: 1.3;
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      color: #ffffff;
     }
 
     .header-nav {
@@ -199,41 +230,195 @@
       background: rgba(255, 255, 255, 0.14);
     }
 
-    .header-nav a:focus-visible {
+    .header-nav a:focus-visible,
+    .brand-link:focus-visible {
       outline-color: #ffffff;
     }
 
-    /* ツール領域（メインポータル） */
-    .portal-band {
-      padding: 16px 0 28px;
+    /* ヒーロー本文（コンパクト＆即答性優先） */
+    .hero-copy {
+      padding: 18px 0 16px;
+      max-width: 840px;
     }
 
-    /* ジャンル絞り込みバー */
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 4.2vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: var(--text-base);
+      color: #dce9f5;
+      line-height: 1.55;
+      max-width: 58ch;
+    }
+
+    /* 本日のライブ状況・今の狙い目サマリー帯（CLS防止のため高さ固定予約） */
+    .live-brief {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--text);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 20px rgba(10, 22, 42, 0.22);
+      padding: 12px 14px;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .brief-skeleton-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skeleton-bar {
+      height: 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #e8eef5 25%, #dbe4ee 50%, #e8eef5 75%);
+      background-size: 200% 100%;
+    }
+
+    .skeleton-bar.is-short {
+      width: 44%;
+      height: 14px;
+    }
+
+    .skeleton-bar.is-long {
+      width: 82%;
+      height: 20px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .skeleton-bar,
+      .status-skeleton,
+      .spark-skeleton {
+        animation: skeletonShimmer 1.4s ease-in-out infinite;
+      }
+    }
+
+    @keyframes skeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .brief-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .brief-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .brief-time {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .brief-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: var(--text-base);
+      line-height: 1.45;
+    }
+
+    .brief-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 4px;
+      margin: -2px -4px;
+      transition: background-color 0.16s ease-out;
+    }
+
+    .brief-highlight:hover {
+      background: var(--surface-sub);
+      text-decoration: underline;
+    }
+
+    .brief-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--lv1);
+    }
+
+    .brief-dot.is-lv1 { background: var(--lv1); }
+    .brief-dot.is-lv2 { background: var(--lv2); }
+    .brief-dot.is-lv3 { background: var(--lv3); }
+    .brief-dot.is-lv4 { background: var(--lv4); }
+    .brief-dot.is-neutral { background: var(--secondary); }
+
+    .brief-sub {
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       2. ツール領域：施設ポータルカード
+       ========================================================= */
+    .portal-band {
+      padding: 20px 0 32px;
+    }
+
     .filter-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .section-heading {
       margin: 0;
       font-size: var(--text-lg);
-      font-weight: 700;
+      font-weight: 800;
       line-height: 1.35;
       color: var(--text);
     }
 
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* カテゴリフィルタピル（接続型セグメント・44px以上） */
     .segment-group {
       display: grid;
-      grid-template-columns: 1fr 1.35fr 1fr;
+      grid-template-columns: 1fr 1fr 1.35fr;
       gap: 4px;
-      background: var(--surface-sub);
-      border: 1px solid var(--border);
+      background: #e8edf3;
+      border: 1px solid var(--border-strong);
       padding: 4px;
-      border-radius: var(--radius-box);
+      border-radius: var(--radius-pill);
       width: 100%;
     }
 
@@ -241,36 +426,37 @@
       appearance: none;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: #334155;
       font-family: inherit;
       font-size: var(--text-sm);
       font-weight: 700;
       min-height: 44px;
-      padding: 0 8px;
-      border-radius: 7px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       white-space: nowrap;
       transition: background-color 0.16s ease-out, color 0.16s ease-out;
     }
 
     .segment-btn:hover {
-      color: var(--text);
+      color: var(--primary);
     }
 
     .segment-btn[aria-pressed="true"] {
       background: var(--primary);
       color: #ffffff;
+      box-shadow: 0 2px 6px rgba(26, 54, 93, 0.25);
     }
 
-    /* 稼働中施設グリッド */
+    /* 5施設グリッド */
     .facility-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
     }
 
     .facility-card {
@@ -278,20 +464,88 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card);
-      padding: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      view-transition-class: facility-card;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease-out;
+    }
+
+    .facility-card:hover {
+      box-shadow: var(--shadow-hover);
     }
 
     .facility-card[hidden] {
       display: none;
     }
 
+    /* View Transitions グループ再配置（Modern Web Guidance準拠） */
+    ::view-transition {
+      pointer-events: none;
+    }
+
+    ::view-transition-group(.facility-card) {
+      animation-duration: 0.28s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none !important;
+      }
+    }
+
+    /* カード上部の施設別テーマカラー帯 */
+    .card-banner {
+      padding: 14px 16px 12px;
+      border-top: 4px solid var(--primary);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(120deg, #f1f5f9 0%, #f8fafc 100%);
+    }
+
+    .facility-card.is-theme-yomiuri .card-banner {
+      border-top-color: #4338ca;
+      background: linear-gradient(120deg, #eef2ff 0%, #f5f3ff 60%, #ffffff 100%);
+    }
+
+    .facility-card.is-theme-puro .card-banner {
+      border-top-color: #db2777;
+      background: linear-gradient(120deg, #fdf2f8 0%, #fff1f2 60%, #ffffff 100%);
+    }
+
+    .facility-card.is-theme-fujiq .card-banner {
+      border-top-color: #0284c7;
+      background: linear-gradient(120deg, #f0f9ff 0%, #e0f2fe 58%, #ffffff 100%);
+    }
+
+    .facility-card.is-theme-orsay .card-banner {
+      border-top-color: #1a365d;
+      background: linear-gradient(120deg, #eef3f8 0%, #f7f2e4 65%, #ffffff 100%);
+    }
+
+    .facility-card.is-theme-tnm .card-banner {
+      border-top-color: #2e6f5e;
+      background: linear-gradient(120deg, #eef4f2 0%, #f6efe2 65%, #ffffff 100%);
+    }
+
     .card-top {
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+
+    .facility-emblem {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(217, 169, 56, 0.78);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+      background: #0f172a;
+      display: block;
     }
 
     .card-top-text {
@@ -302,22 +556,11 @@
       flex: 1;
     }
 
-    .facility-emblem {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1.5px solid rgba(217, 169, 56, 0.72);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
-      background: #0f172a;
-    }
-
     .card-name {
       margin: 0;
       font-size: var(--text-lg);
-      font-weight: 700;
-      line-height: 1.35;
+      font-weight: 800;
+      line-height: 1.3;
       color: var(--text);
     }
 
@@ -325,7 +568,15 @@
       margin: 0;
       font-size: var(--text-sm);
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.4;
+    }
+
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
     }
 
     /* ライブ混雑サマリーバッジ（CLS防止のため高さ固定予約） */
@@ -336,26 +587,20 @@
     }
 
     .status-skeleton {
-      width: 72%;
-      height: 28px;
+      width: 74%;
+      height: 30px;
       border-radius: var(--radius-pill);
       background: linear-gradient(90deg, #eef2f6 25%, #e2e8f0 50%, #eef2f6 75%);
       background-size: 200% 100%;
-      animation: skeletonShimmer 1.4s ease-in-out infinite;
-    }
-
-    @keyframes skeletonShimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      min-height: 32px;
+      min-height: 34px;
       max-width: 100%;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
       font-size: var(--text-sm);
       font-weight: 700;
@@ -400,10 +645,86 @@
       display: block;
     }
 
+    /* 営業中リアルタイムの控えめなパルスドット */
+    .live-pulse {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .live-pulse::after {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        border: 1.5px solid currentColor;
+        opacity: 0;
+        animation: gentlePulse 2.4s ease-out infinite;
+      }
+    }
+
+    @keyframes gentlePulse {
+      0% { transform: scale(0.75); opacity: 0.65; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
     .status-text {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    /* 極小 SVG スパークライン枠（高さ固定でCLSゼロ） */
+    .sparkline-slot {
+      min-height: 54px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-box);
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .spark-skeleton {
+      width: 100%;
+      height: 32px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #eef2f6 25%, #e2e8f0 50%, #eef2f6 75%);
+      background-size: 200% 100%;
+    }
+
+    .spark-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .spark-svg {
+      width: 100%;
+      height: 32px;
+      display: block;
+      overflow: visible;
+    }
+
+    .spark-placeholder {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .card-summary {
@@ -413,179 +734,123 @@
       line-height: 1.55;
     }
 
-    .card-actions {
-      margin-top: auto;
-      padding-top: 4px;
+    /* 東博カード内：2027年1月開幕 2展の会期・状態リスト */
+    .tnm-exhibitions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tnm-ex-row {
       display: flex;
       flex-direction: column;
       gap: 4px;
-    }
-
-    .cta-primary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 16px;
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: var(--text-base);
-      font-weight: 700;
+      padding: 10px 12px;
       border-radius: var(--radius-box);
-      transition: background-color 0.16s ease-out;
+      background: #f8fafc;
+      border: 1px solid var(--border);
     }
 
-    .cta-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .sub-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 100%;
-      min-height: 44px;
-      padding: 6px 10px;
-      color: var(--secondary);
-      text-decoration: none;
-      font-size: var(--text-sm);
-      font-weight: 700;
-      border-radius: var(--radius-box);
-      transition: background-color 0.16s ease-out;
-    }
-
-    .sub-link:hover {
-      background: #eef6f3;
-      text-decoration: underline;
-    }
-
-    /* 今後対応予定（控えめな分離配置・detailsで縦幅圧縮） */
-    .upcoming-section {
-      margin-top: 24px;
-    }
-
-    .upcoming-header {
+    .tnm-ex-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 4px 12px;
-      margin-bottom: 10px;
+      gap: 4px 8px;
     }
 
-    .upcoming-note {
-      margin: 0;
+    .tnm-ex-name {
+      font-size: var(--text-base);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .tnm-ex-period {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .tnm-ex-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 10px;
       font-size: var(--text-sm);
       color: var(--muted);
     }
 
-    .upcoming-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+    .tnm-ex-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 4px 2px;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
     }
 
-    .upcoming-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      overflow: hidden;
+    .tnm-ex-link:hover {
+      text-decoration: underline;
     }
 
-    .upcoming-summary {
+    /* 東博カード内：展覧会詳細解説の折りたたみ */
+    .tnm-details {
+      border-top: 1px solid var(--border);
+      padding-top: 4px;
+    }
+
+    .tnm-details summary {
       list-style: none;
       cursor: pointer;
+      min-height: 44px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 52px;
-      padding: 12px 14px;
-      color: var(--text);
-      transition: background-color 0.16s ease-out;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--primary);
+      padding: 6px 2px;
     }
 
-    .upcoming-summary::-webkit-details-marker {
+    .tnm-details summary::-webkit-details-marker {
       display: none;
     }
 
-    .upcoming-summary:hover {
-      background: #f1f5f9;
-    }
-
-    .upcoming-summary::before {
+    .tnm-details summary::after {
       content: "";
-      width: 10px;
-      height: 10px;
-      flex-shrink: 0;
-      border-right: 2px solid var(--muted);
-      border-bottom: 2px solid var(--muted);
-      transform: rotate(-45deg);
-      margin-right: 2px;
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--primary);
+      border-bottom: 2px solid var(--primary);
+      transform: rotate(45deg);
+      margin-right: 4px;
       transition: transform 0.2s ease-out;
     }
 
-    .upcoming-item[open] > .upcoming-summary::before {
-      transform: rotate(45deg);
+    .tnm-details[open] summary::after {
+      transform: rotate(-135deg);
     }
 
-    .upcoming-summary-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .upcoming-title {
-      font-size: var(--text-base);
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--text);
-    }
-
-    .upcoming-meta {
+    .tnm-details-body {
+      padding: 4px 0 8px;
       font-size: var(--text-sm);
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .upcoming-body {
-      padding: 0 16px 16px 34px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-    }
-
-    .upcoming-desc {
-      margin: 12px 0;
-      font-size: var(--text-base);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
-    .upcoming-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 8px 14px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-box);
-      background: #ffffff;
-      color: var(--primary);
-      text-decoration: none;
-      font-size: var(--text-sm);
-      font-weight: 700;
-      transition: background-color 0.16s ease-out;
+    .tnm-details-body p {
+      margin: 0 0 8px;
     }
 
-    .upcoming-link:hover {
-      background: var(--surface-sub);
+    .tnm-details-body p:last-child {
+      margin-bottom: 0;
     }
 
-    /* モダン details 開閉アニメーション（対応ブラウザ向けプログレッシブ強化） */
+    /* モダン details 開閉アニメーション */
     details::details-content {
       interpolate-size: allow-keywords;
       overflow: clip;
@@ -603,143 +868,384 @@
       }
     }
 
-    /* 読む領域（お知らせ・ガイド・サービス説明・フッターを背景トーンで明確分離） */
+    .card-actions {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: var(--text-base);
+      font-weight: 700;
+      border-radius: var(--radius-box);
+      transition: background-color 0.16s ease-out, transform 0.16s ease-out;
+    }
+
+    .cta-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .sub-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 6px 10px;
+      color: var(--secondary);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      border-radius: var(--radius-box);
+      border: 1px solid #cce3dc;
+      background: #f4faf8;
+      transition: background-color 0.16s ease-out;
+    }
+
+    .sub-link:hover {
+      background: #e5f3ee;
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       3. 読む領域：攻略ガイド 7 記事（特集マガジン風）
+       ========================================================= */
     .reading-band {
       background: var(--surface-reading);
       border-top: 1px solid #d5dfe9;
-      padding: 28px 0 24px;
+      padding: 32px 0 36px;
     }
 
-    .reading-grid {
+    .reading-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 16px;
+    }
+
+    .scroll-hint {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .guide-grid {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      padding-bottom: 10px;
+      margin-inline: -16px;
+      padding-inline: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .guide-card {
+      flex: 0 0 min(80vw, 296px);
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease-out;
+    }
+
+    .guide-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .guide-thumb {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guide-thumb.is-museum {
+      background: linear-gradient(135deg, #e8eff7 0%, #f5efe0 100%);
+      color: #1a365d;
+    }
+
+    .guide-thumb.is-park {
+      background: linear-gradient(135deg, #e7f4fb 0%, #eef0ff 100%);
+      color: #1e3a8a;
+    }
+
+    .guide-thumb.is-puro {
+      background: linear-gradient(135deg, #fcebf3 0%, #eef2ff 100%);
+      color: #831843;
+    }
+
+    .guide-thumb.is-tips {
+      background: linear-gradient(135deg, #e6f4f0 0%, #edf5f9 100%);
+      color: #1f5345;
+    }
+
+    .guide-thumb.is-update {
+      background: linear-gradient(135deg, #eef2f6 0%, #e0eaf5 100%);
+      color: #1a365d;
+    }
+
+    .guide-cat-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: currentColor;
+      z-index: 1;
+    }
+
+    .guide-thumb-svg {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      opacity: 0.92;
+      z-index: 1;
+    }
+
+    .guide-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .guide-card-title {
+      margin: 0;
+      font-size: var(--text-base);
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .guide-card-desc {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .guide-card-more {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* =========================================================
+       4. コミヨソの特徴（3ポイント紹介）
+       ========================================================= */
+    .features-section {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 20px 18px;
+    }
+
+    .features-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 16px;
+    }
+
+    .features-grid {
       display: grid;
       grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #eaf1f8;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .feature-title {
+      margin: 0 0 3px;
+      font-size: var(--text-base);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .feature-desc {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .about-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.16s ease-out, color 0.16s ease-out;
+    }
+
+    .about-cta:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       5. フッター（OFUSE・AdSense下部1枠・免責・固定リンク）
+       ========================================================= */
+    .site-footer {
+      background: #dfe7f0;
+      border-top: 1px solid #cbd5e1;
+      padding: 28px 0 36px;
+    }
+
+    .footer-stack {
+      display: flex;
+      flex-direction: column;
       gap: 20px;
     }
 
-    .reading-block {
+    /* OFUSE 応援カード */
+    .support-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
       padding: 18px 16px;
-    }
-
-    .reading-block .section-heading {
-      margin-bottom: 12px;
-    }
-
-    /* お知らせ・ガイド一覧 */
-    .guide-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .guide-item {
-      border-top: 1px solid var(--border);
-    }
-
-    .guide-item:first-child {
-      border-top: none;
-    }
-
-    .guide-link {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 48px;
-      padding: 10px 4px;
-      text-decoration: none;
+      text-align: center;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .support-title {
+      margin: 0;
+      font-size: var(--text-base);
+      font-weight: 800;
       color: var(--text);
-      border-radius: 8px;
+    }
+
+    .support-desc {
+      margin: 0;
+      max-width: 58ch;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .ofuse-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--secondary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: var(--text-base);
+      font-weight: 700;
       transition: background-color 0.16s ease-out;
     }
 
-    .guide-link:hover {
-      background: var(--surface-sub);
+    .ofuse-btn:hover {
+      background: var(--secondary-hover);
     }
 
-    .guide-main {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .guide-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: var(--text-sm);
-      color: var(--muted);
-    }
-
-    .guide-kind {
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .guide-kind.is-guide {
-      color: var(--secondary);
-    }
-
-    .guide-title {
-      font-size: var(--text-base);
-      font-weight: 700;
-      line-height: 1.45;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    .guide-arrow {
-      flex-shrink: 0;
-      font-size: 1.15rem;
-      color: var(--muted);
-      line-height: 1;
-    }
-
-    /* コミヨソの特徴・運営について */
-    .about-list {
-      margin: 0 0 14px;
-      padding-left: 20px;
-      font-size: var(--text-base);
-      line-height: 1.7;
-      color: var(--text);
-    }
-
-    .about-list li {
-      margin-bottom: 4px;
-    }
-
-    .about-text {
-      margin: 0 0 10px;
-      font-size: var(--text-base);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    .about-text:last-child {
-      margin-bottom: 0;
-    }
-
-    .about-muted {
-      font-size: var(--text-sm);
-      color: var(--muted);
-    }
-
-    /* フッター */
-    .site-footer {
-      background: var(--surface-reading);
-      border-top: 1px solid #d5dfe9;
-      padding: 20px 0 28px;
+    /* 下部 AdSense 枠（1枠のみ・min-height: 100px 厳守） */
+    .ad-section {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
       text-align: center;
     }
 
-    .footer-note {
-      margin: 0 auto 12px;
-      max-width: 65ch;
+    .ad-label {
       font-size: var(--text-sm);
       color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .ad-slot {
+      min-height: 100px;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .footer-meta {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-note {
+      margin: 0;
+      max-width: 65ch;
+      font-size: var(--text-sm);
+      color: #3f4d5e;
       line-height: 1.65;
     }
 
@@ -748,7 +1254,6 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 4px 8px;
-      margin: 0 0 10px;
     }
 
     .footer-nav a {
@@ -759,10 +1264,11 @@
       min-width: 44px;
       padding: 0 12px;
       font-size: var(--text-sm);
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
       text-decoration: none;
       border-radius: 8px;
+      transition: background-color 0.16s ease-out;
     }
 
     .footer-nav a:hover {
@@ -773,7 +1279,7 @@
     .footer-copy {
       margin: 0;
       font-size: var(--text-sm);
-      color: var(--muted);
+      color: #3f4d5e;
     }
 
     /* 動きを抑える設定 */
@@ -782,33 +1288,41 @@
         scroll-behavior: auto;
       }
 
-      .status-skeleton {
-        animation: none;
-        background: #e9eef4;
+      .facility-card:hover,
+      .guide-card:hover {
+        transform: none;
       }
 
-      .upcoming-summary::before,
-      .header-nav a,
-      .segment-btn,
-      .cta-primary,
-      .sub-link,
-      .guide-link {
+      .tnm-details summary::after,
+      .facility-card,
+      .guide-card {
         transition: none;
       }
     }
 
-    /* タブレット・PC幅レイアウト */
+    /* =========================================================
+       レスポンシブ（タブレット・PC）
+       ========================================================= */
     @media (min-width: 680px) {
       .shell {
         padding-inline: 24px;
       }
 
-      .site-title {
-        font-size: 1.3rem;
+      .hero-shell {
+        padding-bottom: 28px;
+      }
+
+      .hero-copy {
+        padding: 24px 0 20px;
+      }
+
+      .live-brief {
+        padding: 14px 18px;
+        min-height: 76px;
       }
 
       .portal-band {
-        padding: 24px 0 36px;
+        padding: 26px 0 40px;
       }
 
       .segment-group {
@@ -818,25 +1332,53 @@
 
       .facility-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        gap: 18px;
       }
 
-      .upcoming-list {
+      .scroll-hint {
+        display: none;
+      }
+
+      .guide-grid {
+        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-        align-items: start;
+        gap: 16px;
+        overflow: visible;
+        margin-inline: 0;
+        padding-inline: 0;
+        padding-bottom: 0;
+      }
+
+      .guide-card {
+        flex: auto;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .support-card {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding: 20px 24px;
+      }
+
+      .support-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
       }
     }
 
-    @media (min-width: 980px) {
-      .reading-grid {
-        grid-template-columns: 1.3fr 1fr;
-        gap: 24px;
-        align-items: start;
+    @media (min-width: 960px) {
+      .guide-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
       }
 
-      .reading-block {
-        padding: 22px 24px;
+      .features-section {
+        padding: 24px 26px;
       }
     }
   </style>
@@ -844,339 +1386,516 @@
 <body>
   <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
 
-  <header class="site-header">
-    <div class="shell header-inner">
-      <div class="brand-group">
-        <h1 class="site-title">コミヨソ</h1>
-        <p class="site-subtitle">混雑予想・リアルタイム待ち時間</p>
+  <!-- 1. ヘッダー＆ヒーローエリア -->
+  <div class="hero-shell">
+    <!-- 独自SVG等高線・幾何学ライン装飾 -->
+    <svg class="hero-pattern" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#ffffff" stroke-width="1.2">
+        <path d="M-80 280 C160 190 360 330 620 220 C860 120 1020 250 1280 140" opacity="0.45"/>
+        <path d="M-80 230 C180 130 390 280 650 170 C890 70 1050 200 1280 95" opacity="0.32"/>
+        <path d="M-80 180 C210 70 430 225 690 120 C930 20 1080 145 1280 45" opacity="0.22"/>
+        <circle cx="980" cy="70" r="140" opacity="0.18"/>
+        <circle cx="980" cy="70" r="95" opacity="0.22"/>
+        <circle cx="980" cy="70" r="52" opacity="0.25"/>
+        <circle cx="150" cy="310" r="110" opacity="0.16"/>
+      </g>
+    </svg>
+
+    <div class="hero-inner">
+      <header class="site-header">
+        <div class="shell header-inner">
+          <a class="brand-link" href="/" aria-label="コミヨソ トップページ">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+              <path d="M7 21 L13 15 L17.5 18.5 L24.5 10.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24.5" cy="10.5" r="2.2" fill="#7dd3fc"/>
+            </svg>
+            <span class="brand-wordmark">コミヨソ</span>
+          </a>
+          <nav class="header-nav" aria-label="サイト案内">
+            <a href="#guides">攻略ガイド</a>
+            <a href="/about">予測の仕組み</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="shell">
+        <div class="hero-copy">
+          <h1 class="hero-title">いま空いている施設と、次の狙い目がひと目でわかる。</h1>
+          <p class="hero-lead">テーマパーク・美術展のリアルタイム待ち時間と混雑予想カレンダーを、スマホ片手で素早く確認できるおでかけ混雑ポータルです。</p>
+        </div>
+
+        <!-- 本日のライブ状況・今の狙い目サマリー帯 -->
+        <div class="live-brief" id="live-brief" aria-live="polite" aria-busy="true">
+          <div class="brief-skeleton-wrap" aria-hidden="true">
+            <div class="skeleton-bar is-short"></div>
+            <div class="skeleton-bar is-long"></div>
+          </div>
+          <span class="sr-only">本日のライブ状況を集計中</span>
+        </div>
       </div>
-      <nav class="header-nav" aria-label="サイト案内">
-        <a href="/about">予測の仕組み</a>
-      </nav>
     </div>
-  </header>
+  </div>
 
   <main id="main-content">
-    <!-- ツール領域：稼働中施設ポータル ＆ 今後対応予定 -->
+    <!-- 2. ツール領域：5施設ポータルカード -->
     <section class="portal-band" aria-labelledby="portal-heading">
       <div class="shell">
         <div class="filter-bar">
-          <h2 class="section-heading" id="portal-heading">稼働中の混雑予想</h2>
-          <div class="segment-group" role="group" aria-label="ジャンル絞り込み">
+          <div>
+            <h2 class="section-heading" id="portal-heading">対応施設・展覧会の混雑予想</h2>
+            <p class="section-sub">一般公開中のテーマパーク3施設・美術館2会場</p>
+          </div>
+          <div class="segment-group" role="group" aria-label="カテゴリ絞り込み">
             <button type="button" class="segment-btn" data-filter="all" aria-pressed="true">すべて</button>
+            <button type="button" class="segment-btn" data-filter="museum" aria-pressed="false">美術館</button>
             <button type="button" class="segment-btn" data-filter="park" aria-pressed="false">テーマパーク</button>
-            <button type="button" class="segment-btn" data-filter="museum" aria-pressed="false">美術展</button>
           </div>
         </div>
 
         <div class="facility-grid" id="facility-list">
-          <!-- テーマパーク（通年）1：よみうりランド -->
-          <article class="facility-card" id="card-yomiuriland" data-genre="park" data-facility="yomiuriland">
-            <div class="card-top">
-              <img class="facility-emblem" src="./icon/yomiuri_emblem.webp" alt="" width="56" height="56" decoding="async">
-              <div class="card-top-text">
-                <h3 class="card-name">よみうりランド</h3>
-                <p class="card-meta">テーマパーク（通年） ｜ 東京都稲城市・川崎市</p>
+          <!-- 1. よみうりランド -->
+          <article class="facility-card is-theme-yomiuri" id="card-yomiuriland" data-genre="park" data-facility="yomiuriland" style="view-transition-name: card-yomiuriland;">
+            <div class="card-banner">
+              <div class="card-top">
+                <img class="facility-emblem" src="./icon/yomiuri_emblem.webp" alt="" width="56" height="56" decoding="async">
+                <div class="card-top-text">
+                  <h3 class="card-name">よみうりランド</h3>
+                  <p class="card-meta">テーマパーク（通年）｜東京都稲城市・川崎市</p>
+                </div>
               </div>
             </div>
-            <div class="live-status-slot" data-status-slot="yomiuriland" aria-live="polite" aria-busy="true">
-              <span class="status-skeleton" aria-hidden="true"></span>
-              <span class="sr-only">混雑状況を確認中</span>
-            </div>
-            <p class="card-summary">
-              リアルタイム待ち時間・園内マップ・ジュエルミネーション混雑予想
-            </p>
-            <div class="card-actions">
-              <a class="cta-primary" href="https://yomiuriland.komiyoso.com/">混雑予想を見る</a>
+            <div class="card-body">
+              <div class="live-status-slot" data-status-slot="yomiuriland" aria-live="polite" aria-busy="true">
+                <span class="status-skeleton" aria-hidden="true"></span>
+                <span class="sr-only">よみうりランドの混雑状況を確認中</span>
+              </div>
+              <div class="sparkline-slot" data-spark-slot="yomiuriland">
+                <div class="spark-skeleton" aria-hidden="true"></div>
+              </div>
+              <p class="card-summary">リアルタイム待ち時間・園内マップ・ジュエルミネーション時間帯別予想</p>
+              <div class="card-actions">
+                <a class="cta-primary" href="https://yomiuriland.komiyoso.com/">混雑予想・待ち時間を見る</a>
+              </div>
             </div>
           </article>
 
-          <!-- テーマパーク（通年）2：サンリオピューロランド -->
-          <article class="facility-card" id="card-puroland" data-genre="park" data-facility="puroland">
-            <div class="card-top">
-              <img class="facility-emblem" src="./icon/puroland_emblem.webp" alt="" width="56" height="56" decoding="async">
-              <div class="card-top-text">
-                <h3 class="card-name">サンリオピューロランド</h3>
-                <p class="card-meta">テーマパーク（通年） ｜ 東京都多摩市・完全屋内</p>
+          <!-- 2. サンリオピューロランド -->
+          <article class="facility-card is-theme-puro" id="card-puroland" data-genre="park" data-facility="puroland" style="view-transition-name: card-puroland;">
+            <div class="card-banner">
+              <div class="card-top">
+                <img class="facility-emblem" src="./icon/puroland_emblem.webp" alt="" width="56" height="56" decoding="async">
+                <div class="card-top-text">
+                  <h3 class="card-name">サンリオピューロランド</h3>
+                  <p class="card-meta">テーマパーク（通年）｜東京都多摩市・完全屋内</p>
+                </div>
               </div>
             </div>
-            <div class="live-status-slot" data-status-slot="puroland" aria-live="polite" aria-busy="true">
-              <span class="status-skeleton" aria-hidden="true"></span>
-              <span class="sr-only">混雑状況を確認中</span>
-            </div>
-            <p class="card-summary">
-              リアルタイム待ち時間・キャラグリ・屋内雨天連動予想
-            </p>
-            <div class="card-actions">
-              <a class="cta-primary" href="https://puroland.komiyoso.com/">混雑予想を見る</a>
+            <div class="card-body">
+              <div class="live-status-slot" data-status-slot="puroland" aria-live="polite" aria-busy="true">
+                <span class="status-skeleton" aria-hidden="true"></span>
+                <span class="sr-only">サンリオピューロランドの混雑状況を確認中</span>
+              </div>
+              <div class="sparkline-slot" data-spark-slot="puroland">
+                <div class="spark-skeleton" aria-hidden="true"></div>
+              </div>
+              <p class="card-summary">リアルタイム待ち時間・キャラグリ・雨天連動の屋内混雑予想</p>
+              <div class="card-actions">
+                <a class="cta-primary" href="https://puroland.komiyoso.com/">混雑予想・待ち時間を見る</a>
+              </div>
             </div>
           </article>
 
-          <!-- テーマパーク（通年）3：富士急ハイランド -->
-          <article class="facility-card" id="card-fujiq" data-genre="park" data-facility="fujiq">
-            <div class="card-top">
-              <img class="facility-emblem" src="./icon/fujiq_emblem.webp" alt="" width="56" height="56" decoding="async">
-              <div class="card-top-text">
-                <h3 class="card-name">富士急ハイランド</h3>
-                <p class="card-meta">テーマパーク（通年） ｜ 山梨県富士吉田市</p>
+          <!-- 3. 富士急ハイランド -->
+          <article class="facility-card is-theme-fujiq" id="card-fujiq" data-genre="park" data-facility="fujiq" style="view-transition-name: card-fujiq;">
+            <div class="card-banner">
+              <div class="card-top">
+                <img class="facility-emblem" src="./icon/fujiq_emblem.webp" alt="" width="56" height="56" decoding="async">
+                <div class="card-top-text">
+                  <h3 class="card-name">富士急ハイランド</h3>
+                  <p class="card-meta">テーマパーク（通年）｜山梨県富士吉田市</p>
+                </div>
               </div>
             </div>
-            <div class="live-status-slot" data-status-slot="fujiq" aria-live="polite" aria-busy="true">
-              <span class="status-skeleton" aria-hidden="true"></span>
-              <span class="sr-only">混雑状況を確認中</span>
-            </div>
-            <p class="card-summary">
-              リアルタイム待ち時間・園内マップ・天候連動混雑予想
-            </p>
-            <div class="card-actions">
-              <a class="cta-primary" href="https://fujiq.komiyoso.com/">混雑予想を見る</a>
+            <div class="card-body">
+              <div class="live-status-slot" data-status-slot="fujiq" aria-live="polite" aria-busy="true">
+                <span class="status-skeleton" aria-hidden="true"></span>
+                <span class="sr-only">富士急ハイランドの混雑状況を確認中</span>
+              </div>
+              <div class="sparkline-slot" data-spark-slot="fujiq">
+                <div class="spark-skeleton" aria-hidden="true"></div>
+              </div>
+              <p class="card-summary">リアルタイム待ち時間・園内マップ・天候連動の混雑予想</p>
+              <div class="card-actions">
+                <a class="cta-primary" href="https://fujiq.komiyoso.com/">混雑予想・待ち時間を見る</a>
+              </div>
             </div>
           </article>
 
-          <!-- 美術展（期間限定）：オルセー美術館展 -->
-          <article class="facility-card" id="card-orsay" data-genre="museum" data-facility="orsay">
-            <div class="card-top">
-              <div class="card-top-text">
-                <h3 class="card-name">オルセー美術館展</h3>
-                <p class="card-meta tabular">美術展（期間限定） ｜ 東京都美術館 〜2027/3/28</p>
+          <!-- 4. オルセー美術館展（独自SVGエンブレム＋map.htmlサブ導線） -->
+          <article class="facility-card is-theme-orsay" id="card-orsay" data-genre="museum" data-facility="orsay" style="view-transition-name: card-orsay;">
+            <div class="card-banner">
+              <div class="card-top">
+                <svg class="facility-emblem" viewBox="0 0 56 56" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="orsayEmblemBg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#1a365d"/>
+                      <stop offset="100%" stop-color="#0f2342"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="56" height="56" fill="url(#orsayEmblemBg)"/>
+                  <path d="M10 44 V26 A18 18 0 0 1 46 26 V44" fill="none" stroke="#e4c27a" stroke-width="2.2"/>
+                  <line x1="7" y1="44" x2="49" y2="44" stroke="#e4c27a" stroke-width="2"/>
+                  <circle cx="28" cy="24" r="9.5" fill="rgba(228,194,122,0.14)" stroke="#f3dc9b" stroke-width="2"/>
+                  <line x1="28" y1="24" x2="28" y2="18.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="28" y1="24" x2="32.5" y2="25.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="28" cy="24" r="1.4" fill="#f3dc9b"/>
+                  <line x1="17" y1="36" x2="17" y2="44" stroke="#e4c27a" stroke-width="1.8"/>
+                  <line x1="28" y1="36" x2="28" y2="44" stroke="#e4c27a" stroke-width="1.8"/>
+                  <line x1="39" y1="36" x2="39" y2="44" stroke="#e4c27a" stroke-width="1.8"/>
+                </svg>
+                <div class="card-top-text">
+                  <h3 class="card-name">オルセー美術館展</h3>
+                  <p class="card-meta tabular">美術展（開催中）｜東京都美術館 〜2027/3/28</p>
+                </div>
               </div>
             </div>
-            <div class="live-status-slot" data-status-slot="orsay" aria-live="polite" aria-busy="true">
-              <span class="status-skeleton" aria-hidden="true"></span>
-              <span class="sr-only">混雑状況を確認中</span>
+            <div class="card-body">
+              <div class="live-status-slot" data-status-slot="orsay" aria-live="polite" aria-busy="true">
+                <span class="status-skeleton" aria-hidden="true"></span>
+                <span class="sr-only">オルセー美術館展の混雑状況を確認中</span>
+              </div>
+              <div class="sparkline-slot" data-spark-slot="orsay">
+                <div class="spark-skeleton" aria-hidden="true"></div>
+              </div>
+              <p class="card-summary">入場＆特設ショップ待ち時間実測・14日間混雑予想カレンダー</p>
+              <div class="card-actions">
+                <a class="cta-primary" href="https://orsay.komiyoso.com/">混雑予想・待ち時間を見る</a>
+                <a class="sub-link" href="https://orsay.komiyoso.com/map.html">館内案内図・作品解説を見る →</a>
+              </div>
             </div>
-            <p class="card-summary">
-              混雑予想カレンダー・入場＆ショップ待ち時間実測
-            </p>
-            <div class="card-actions">
-              <a class="cta-primary" href="https://orsay.komiyoso.com/">混雑予想を見る</a>
-              <a class="sub-link" href="https://orsay.komiyoso.com/map.html">館内案内図・作品解説を見る →</a>
+          </article>
+
+          <!-- 5. 東京国立博物館 特別展（独自SVGエンブレム＋1月開幕2展） -->
+          <article class="facility-card is-theme-tnm" id="card-tnm" data-genre="museum" data-facility="tnm" style="view-transition-name: card-tnm;">
+            <div class="card-banner">
+              <div class="card-top">
+                <svg class="facility-emblem" viewBox="0 0 56 56" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="tnmEmblemBg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#1b3f44"/>
+                      <stop offset="100%" stop-color="#162e49"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="56" height="56" fill="url(#tnmEmblemBg)"/>
+                  <path d="M8 23 L28 12 L48 23" fill="none" stroke="#e4c27a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 25 H44" stroke="#f3dc9b" stroke-width="1.8"/>
+                  <line x1="16" y1="25" x2="16" y2="41" stroke="#ffffff" stroke-width="2.2"/>
+                  <line x1="24" y1="25" x2="24" y2="41" stroke="#ffffff" stroke-width="2.2"/>
+                  <line x1="32" y1="25" x2="32" y2="41" stroke="#ffffff" stroke-width="2.2"/>
+                  <line x1="40" y1="25" x2="40" y2="41" stroke="#ffffff" stroke-width="2.2"/>
+                  <rect x="10" y="41" width="36" height="3.2" rx="1" fill="#e4c27a"/>
+                </svg>
+                <div class="card-top-text">
+                  <h3 class="card-name">東京国立博物館 特別展</h3>
+                  <p class="card-meta tabular">美術館（会場常設）｜上野公園・2027年1月2展開幕</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="live-status-slot" data-status-slot="tnm">
+                <span class="status-pill is-neutral tabular">
+                  <span class="status-text" id="tnm-status-text">2027年1月開幕予定｜2展統合ページ公開中</span>
+                </span>
+              </div>
+
+              <div class="tnm-exhibitions">
+                <div class="tnm-ex-row">
+                  <div class="tnm-ex-head">
+                    <span class="tnm-ex-name">FF40周年記念展「終わりなきファンタジーの世界」</span>
+                    <span class="tnm-ex-period tabular">2027/1/8〜4/4</span>
+                  </div>
+                  <div class="tnm-ex-links">
+                    <span>表慶館・日時指定制・グッズ監視対応予定</span>
+                    <a class="tnm-ex-link" href="https://tnm.komiyoso.com/?ex=ff40th">表慶館ページ →</a>
+                  </div>
+                </div>
+                <div class="tnm-ex-row">
+                  <div class="tnm-ex-head">
+                    <span class="tnm-ex-name">特別展「源氏物語 王朝のかがやき」</span>
+                    <span class="tnm-ex-period tabular">2027/1/19〜3/14</span>
+                  </div>
+                  <div class="tnm-ex-links">
+                    <span>平成館・待ち時間自動記録＆推移予想予定</span>
+                    <a class="tnm-ex-link" href="https://tnm.komiyoso.com/?ex=genji">平成館ページ →</a>
+                  </div>
+                </div>
+              </div>
+
+              <details class="tnm-details">
+                <summary>開幕予定2展の見どころと混雑傾向を確認</summary>
+                <div class="tnm-details-body">
+                  <p><strong>FF40周年記念展（表慶館）：</strong>全日程「日付・時間帯指定制」が採用され、観覧後の物販エリア混雑や人気限定グッズの品切れ・再入荷動向が注目点です。公式X告知をもとにグッズ完売・再入荷監視と特典スケジュール付きカレンダーを提供します。</p>
+                  <p><strong>源氏物語展（平成館）：</strong>開館直後の9時30分〜11時頃に入館列が伸びやすく、国宝・重要文化財の展示替え前後や会期終盤の週末に混雑が集中する傾向があります。開幕に合わせて待ち時間自動記録と時間帯別推移グラフを提供します。</p>
+                </div>
+              </details>
+
+              <div class="card-actions">
+                <a class="cta-primary" href="https://tnm.komiyoso.com/">東京国立博物館 統合ページを見る</a>
+              </div>
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <!-- 今後対応予定（静的HTML解説を保ったままdetailsで縦幅圧縮） -->
-        <section class="upcoming-section" aria-labelledby="upcoming-heading">
-          <div class="upcoming-header">
-            <div>
-              <h2 class="section-heading" id="upcoming-heading">東京国立博物館 特別展（2027年1月開幕・会場常設）</h2>
-              <p class="upcoming-note">東京国立博物館の会場統合ページ内で、表慶館・平成館の2展をタブ切替できます</p>
+    <!-- 3. 読む領域：攻略ガイド 7 記事（特集マガジン風）＆ コミヨソの特徴 -->
+    <section class="reading-band" id="guides" aria-labelledby="guides-heading">
+      <div class="shell">
+        <div class="reading-head">
+          <div>
+            <h2 class="section-heading" id="guides-heading">おでかけ攻略ガイド・特集記事</h2>
+            <p class="section-sub">データから見える混雑回避のコツと回り方（全7記事）</p>
+          </div>
+          <p class="scroll-hint" aria-hidden="true">横にスワイプして見る →</p>
+        </div>
+
+        <div class="guide-grid">
+          <!-- 1. tnm-guide -->
+          <a class="guide-card" href="/guides/tnm-guide">
+            <div class="guide-thumb is-museum">
+              <span class="guide-cat-label">美術館ガイド</span>
+              <svg class="guide-thumb-svg" viewBox="0 0 56 56" aria-hidden="true">
+                <path d="M8 24 L28 12 L48 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="15" y1="26" x2="15" y2="42" stroke="currentColor" stroke-width="2.2"/>
+                <line x1="28" y1="26" x2="28" y2="42" stroke="currentColor" stroke-width="2.2"/>
+                <line x1="41" y1="26" x2="41" y2="42" stroke="currentColor" stroke-width="2.2"/>
+                <line x1="10" y1="43" x2="46" y2="43" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
             </div>
-            <a class="upcoming-link" href="https://tnm.komiyoso.com/">東京国立博物館 統合ページを見る →</a>
+            <div class="guide-card-body">
+              <h3 class="guide-card-title">東京国立博物館の混雑傾向・平成館と表慶館の回り方ガイド</h3>
+              <p class="guide-card-desc">平成館・表慶館・本館ごとの混雑パターンの違いや、曜日・時間帯別の狙い目、休館日確認のポイントを解説。</p>
+              <span class="guide-card-more">記事を読む →</span>
+            </div>
+          </a>
+
+          <!-- 2. tobikan-guide -->
+          <a class="guide-card" href="/guides/tobikan-guide">
+            <div class="guide-thumb is-museum">
+              <span class="guide-cat-label">美術館ガイド</span>
+              <svg class="guide-thumb-svg" viewBox="0 0 56 56" aria-hidden="true">
+                <rect x="10" y="14" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <line x1="10" y1="24" x2="46" y2="24" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="10" y1="34" x2="46" y2="34" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="20" cy="19" r="2" fill="currentColor"/>
+                <circle cx="30" cy="29" r="2" fill="currentColor"/>
+                <circle cx="38" cy="39" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="guide-card-body">
+              <h3 class="guide-card-title">東京都美術館の混雑傾向・待ち時間回避ガイド</h3>
+              <p class="guide-card-desc">特別展の金曜夜間開室や雨天時の傾向、LBF〜2Fの3階層構造とスムーズな館内動線をわかりやすく整理。</p>
+              <span class="guide-card-more">記事を読む →</span>
+            </div>
+          </a>
+
+          <!-- 3. orsay-guide -->
+          <a class="guide-card" href="/guides/orsay-guide">
+            <div class="guide-thumb is-museum">
+              <span class="guide-cat-label">展覧会ガイド</span>
+              <svg class="guide-thumb-svg" viewBox="0 0 56 56" aria-hidden="true">
+                <path d="M12 44 V28 A16 16 0 0 1 44 28 V44" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <circle cx="28" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M28 22 V26 L31 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="guide-card-body">
+              <h3 class="guide-card-title">東京都美術館「オルセー美術館展」待ち時間対策ガイド</h3>
+              <p class="guide-card-desc">入場待ち・特設ショップ待ちの傾向と、混雑予想カレンダー・館内案内図を組み合わせた効率的な鑑賞法。</p>
+              <span class="guide-card-more">記事を読む →</span>
+            </div>
+          </a>
+
+          <!-- 4. yomiuriland-guide -->
+          <a class="guide-card" href="/guides/yomiuriland-guide">
+            <div class="guide-thumb is-park">
+              <span class="guide-cat-label">テーマパーク攻略</span>
+              <svg class="guide-thumb-svg" viewBox="0 0 56 56" aria-hidden="true">
+                <circle cx="28" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <circle cx="28" cy="26" r="3" fill="currentColor"/>
+                <path d="M20 44 L28 26 L36 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="14" y1="26" x2="42" y2="26" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="28" y1="12" x2="28" y2="40" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="guide-card-body">
+              <h3 class="guide-card-title">よみうりランドの混雑対策・待ち時間回避ガイド</h3>
+              <p class="guide-card-desc">15時以降のアフターパスやジュエルミネーションによる再混雑対策、雨天・強風時の注意点をまとめました。</p>
+              <span class="guide-card-more">記事を読む →</span>
+            </div>
+          </a>
+
+          <!-- 5. puroland-guide -->
+          <a class="guide-card" href="/guides/puroland-guide">
+            <div class="guide-thumb is-puro">
+              <span class="guide-cat-label">屋内パーク攻略</span>
+              <svg class="guide-thumb-svg" viewBox="0 0 56 56" aria-hidden="true">
+                <path d="M12 30 A16 14 0 0 1 44 30 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M28 30 V41 A4 4 0 0 1 20 41" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="18" y1="12" x2="16" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="28" y1="9" x2="28" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="38" y1="12" x2="40" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="guide-card-body">
+              <h3 class="guide-card-title">サンリオピューロランドの混雑対策・雨の日攻略ガイド</h3>
+              <p class="guide-card-desc">完全屋内パーク特有の雨天集中傾向や、時間帯別の狙い目・1F〜4F館内マップの活用ポイントを解説。</p>
+              <span class="guide-card-more">記事を読む →</span>
+            </div>
+          </a>
+
+          <!-- 6. museum-crowd-tips -->
+          <a class="guide-card" href="/guides/museum-crowd-tips">
+            <div class="guide-thumb is-tips">
+              <span class="guide-cat-label">混雑回避ノウハウ</span>
+              <svg class="guide-thumb-svg" viewBox="0 0 56 56" aria-hidden="true">
+                <polyline points="10,38 20,24 30,30 40,18 46,22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="10" y1="44" x2="46" y2="44" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="40" cy="18" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="guide-card-body">
+              <h3 class="guide-card-title">美術展の混雑を避ける時間帯・曜日の選び方</h3>
+              <p class="guide-card-desc">開室直後の10時台、昼過ぎ〜15時台の落ち着く時間帯、夜間開室や平日・雨天時の傾向を実測から解説。</p>
+              <span class="guide-card-more">記事を読む →</span>
+            </div>
+          </a>
+
+          <!-- 7. news-202612-map -->
+          <a class="guide-card" href="/guides/news-202612-map">
+            <div class="guide-thumb is-update">
+              <span class="guide-cat-label">アップデート</span>
+              <svg class="guide-thumb-svg" viewBox="0 0 56 56" aria-hidden="true">
+                <polygon points="10,18 22,13 34,18 46,13 46,40 34,45 22,40 10,45" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <line x1="22" y1="13" x2="22" y2="40" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="34" y1="18" x2="34" y2="45" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="guide-card-body">
+              <h3 class="guide-card-title">館内案内図・作品解説の追加とポータルサイト刷新のお知らせ</h3>
+              <p class="guide-card-desc">オルセー美術館展の館内案内図・作品解説の公開や、2027年1月開幕予定の特別展対応についてご案内。</p>
+              <span class="guide-card-more">記事を読む →</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 4. コミヨソの特徴 3ポイント紹介ブロック -->
+        <section class="features-section" aria-labelledby="features-heading">
+          <div class="features-head">
+            <div>
+              <h2 class="section-heading" id="features-heading">コミヨソの混雑予想が役立つ理由</h2>
+              <p class="section-sub">実測データの蓄積とシンプルな画面設計で、来館前の迷いを減らします</p>
+            </div>
+            <a class="about-cta" href="/about">予測の仕組みを詳しく見る →</a>
           </div>
 
-          <div class="upcoming-list">
-            <details class="upcoming-item">
-              <summary class="upcoming-summary">
-                <span class="upcoming-summary-text">
-                  <span class="upcoming-title">FF40周年記念展「終わりなきファンタジーの世界」</span>
-                  <span class="upcoming-meta">東京国立博物館 表慶館 ｜ 2027年1月8日〜4月4日</span>
-                </span>
-              </summary>
-              <div class="upcoming-body">
-                <p class="upcoming-desc">
-                  ファイナルファンタジーシリーズ40周年を記念した大規模展覧会です。全日程「日付・時間帯指定制（午前枠・午後枠）」が採用されており、展示室の入場だけでなく観覧後に利用できる物販エリアの混雑や、人気限定グッズの品切れ・再入荷動向が大きな注目ポイントになります。特に開幕直後や入場特典（第1〜3弾）の切り替わり時期、土日祝および金・土曜の夜間開館時間帯は来場者が集中する見込みです。コミヨソでは公式Xの告知をもとに、グッズ完売・再入荷監視ダッシュボード、特典スケジュール付きカレンダー、時間帯別の入場・物販エリア混雑予想機能を提供予定です（東京国立博物館 統合ページ内で切替可能）。
-                </p>
-                <a class="upcoming-link" href="https://tnm.komiyoso.com/?ex=ff40th">表慶館｜FF40周年記念展を見る →</a>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15.5 14"/>
+                </svg>
               </div>
-            </details>
+              <div>
+                <h3 class="feature-title">リアルタイム収集</h3>
+                <p class="feature-desc">公開されている待ち時間・営業状況を定期的に自動記録し、開園中・休館中を誤認なく切り替えます。</p>
+              </div>
+            </div>
 
-            <details class="upcoming-item">
-              <summary class="upcoming-summary">
-                <span class="upcoming-summary-text">
-                  <span class="upcoming-title">特別展「源氏物語 王朝のかがやき」</span>
-                  <span class="upcoming-meta">東京国立博物館 平成館 ｜ 2027年1月19日〜3月14日</span>
-                </span>
-              </summary>
-              <div class="upcoming-body">
-                <p class="upcoming-desc">
-                  平安文学の最高峰『源氏物語』にまつわる絵画・工芸・典籍が一堂に会する特別展です。東京国立博物館 平成館での人気特別展は、開館直後の9時30分〜11時頃に入館待機列が伸びやすく、さらに国宝・重要文化財の展示替え前後や会期終盤の週末には来場者が集中して待ち時間が長引く傾向があります。コミヨソでは開幕に合わせて、公式Xから発信されるリアルタイム待ち時間の自動記録をはじめ、曜日・天候・直近の実績を加味した混雑予想カレンダー、時間帯別推移グラフ、特設ショップのグッズ品切れ整理機能を提供予定です（東京国立博物館 統合ページ内で切替可能）。
-                </p>
-                <a class="upcoming-link" href="https://tnm.komiyoso.com/?ex=genji">平成館｜源氏物語展を見る →</a>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 17 9 11 13 15 21 7"/>
+                  <polyline points="16 7 21 7 21 12"/>
+                </svg>
               </div>
-            </details>
+              <div>
+                <h3 class="feature-title">独自モデル予想</h3>
+                <p class="feature-desc">直近の実測ほど重視する加重平均と気象庁の天気予報を組み合わせ、曜日・雨天の影響を数値化します。</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+                  <line x1="10" y1="18" x2="14" y2="18"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="feature-title">スマホ即答設計</h3>
+                <p class="feature-desc">現地で片手操作しやすい軽量設計。開いた瞬間に現在の混雑度と時間帯推移をストレスなく確認できます。</p>
+              </div>
+            </div>
           </div>
         </section>
       </div>
     </section>
-
-    <!-- 読む領域：お知らせ・ガイド・コミヨソの特徴と運営について -->
-    <section class="reading-band" aria-label="ガイドとサービス案内">
-      <div class="shell reading-grid">
-        <div class="reading-block">
-          <h2 class="section-heading">お知らせ・ガイド</h2>
-          <ul class="guide-list">
-            <li class="guide-item">
-              <a class="guide-link" href="#card-fujiq" data-reset-filter>
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-15">2026.12.15</time>
-                    <span class="guide-kind">お知らせ</span>
-                  </span>
-                  <span class="guide-title">富士急ハイランドのリアルタイム待ち時間・混雑予想サイトを公開しました</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-
-            <li class="guide-item">
-              <a class="guide-link" href="/guides/tnm-guide">
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-14">2026.12.14</time>
-                    <span class="guide-kind is-guide">ガイド</span>
-                  </span>
-                  <span class="guide-title">東京国立博物館の混雑傾向・平成館と表慶館の回り方ガイドを公開しました</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-
-            <li class="guide-item">
-              <a class="guide-link" href="/guides/tobikan-guide">
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-14">2026.12.14</time>
-                    <span class="guide-kind is-guide">ガイド</span>
-                  </span>
-                  <span class="guide-title">東京都美術館の混雑傾向・待ち時間回避ガイドを公開しました</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-
-            <li class="guide-item">
-              <a class="guide-link" href="/guides/puroland-guide">
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-14">2026.12.14</time>
-                    <span class="guide-kind is-guide">ガイド</span>
-                  </span>
-                  <span class="guide-title">サンリオピューロランドの混雑対策・雨の日攻略ガイドを公開しました</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-
-            <li class="guide-item">
-              <a class="guide-link" href="/guides/yomiuriland-guide">
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-14">2026.12.14</time>
-                    <span class="guide-kind is-guide">ガイド</span>
-                  </span>
-                  <span class="guide-title">よみうりランドの混雑対策・待ち時間回避ガイドを公開しました</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-
-            <li class="guide-item">
-              <a class="guide-link" href="#card-puroland" data-reset-filter>
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-07">2026.12.07</time>
-                    <span class="guide-kind">お知らせ</span>
-                  </span>
-                  <span class="guide-title">施設ページのUI刷新・サンリオピューロランド館内マップ公開とカレンダー改善を行いました</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-
-            <li class="guide-item">
-              <a class="guide-link" href="#facility-list" data-reset-filter>
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-04">2026.12.04</time>
-                    <span class="guide-kind">お知らせ</span>
-                  </span>
-                  <span class="guide-title">サンリオピューロランド・よみうりランドの混雑予想サイトを公開しました</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-
-            <li class="guide-item">
-              <a class="guide-link" href="/guides/news-202612-map">
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-04">2026.12.04</time>
-                    <span class="guide-kind">お知らせ</span>
-                  </span>
-                  <span class="guide-title">【アップデート】館内案内図・作品解説の追加とポータルサイト刷新のお知らせ</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-
-            <li class="guide-item">
-              <a class="guide-link" href="/guides/orsay-guide">
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-04">2026.12.04</time>
-                    <span class="guide-kind is-guide">ガイド</span>
-                  </span>
-                  <span class="guide-title">東京都美術館「オルセー美術館展」待ち時間対策ガイド</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-
-            <li class="guide-item">
-              <a class="guide-link" href="/guides/museum-crowd-tips">
-                <span class="guide-main">
-                  <span class="guide-meta">
-                    <time class="tabular" datetime="2026-12-04">2026.12.04</time>
-                    <span class="guide-kind is-guide">ガイド</span>
-                  </span>
-                  <span class="guide-title">美術展の混雑を避ける時間帯・曜日の選び方</span>
-                </span>
-                <span class="guide-arrow" aria-hidden="true">›</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="reading-block">
-          <h2 class="section-heading">コミヨソの特徴と予測の見方</h2>
-          <p class="about-text">
-            コミヨソは、公開されている待ち時間情報と過去の蓄積データをもとに、テーマパークや美術展の混雑傾向を整理・予想する無料のWebサービスです。
-          </p>
-          <ul class="about-list">
-            <li>実測待ち時間をもとに曜日・時間帯・夜間営業の傾向を分析</li>
-            <li>気象庁の天気予報（雨天時の屋内集中や屋外緩和）を予測に反映</li>
-            <li>過去日の実績推移グラフや館内案内図・グッズ品切れ情報も整理</li>
-          </ul>
-          <p class="about-text about-muted">
-            混雑予想は過去の実測データと天候にもとづく統計的な目安です。当日の運営状況やイベント、入場制限などにより実際の待ち時間と前後する場合があるため、来館前の参考情報としてご活用ください。
-          </p>
-        </div>
-      </div>
-    </section>
   </main>
 
+  <!-- 5. フッター（OFUSE・下部AdSense 1枠・免責・出典・固定リンク） -->
   <footer class="site-footer">
-    <div class="shell">
-      <p class="footer-note">
-        コミヨソは個人運営の非公式混雑予想サービスです。展覧会主催者・美術館・各施設とは関係ありません。最新の開館・営業状況やチケット情報は各公式サイトをご確認ください。
-      </p>
-      <nav class="footer-nav" aria-label="フッターナビゲーション">
-        <a href="/about">予測の仕組み</a>
-        <a href="/privacy">プライバシーポリシー</a>
-        <a href="/contact">お問い合わせ</a>
-      </nav>
-      <p class="footer-copy">© KOMIYOSO</p>
+    <div class="shell footer-stack">
+      <!-- OFUSE 応援カード -->
+      <section class="support-card" aria-label="開発者応援">
+        <div class="support-copy">
+          <h2 class="support-title">コミヨソの開発・サーバー運営を応援する</h2>
+          <p class="support-desc">コミヨソは個人で開発・無料公開しています。「おでかけの参考になった！」と思っていただけたら、OFUSE から応援メッセージをいただけると励みになります。</p>
+        </div>
+        <a class="ofuse-btn" href="https://ofuse.me/komiyoso" target="_blank" rel="noopener noreferrer">OFUSEで応援する ↗</a>
+      </section>
+
+      <!-- 下部 AdSense 広告枠（1枠のみ・min-height: 100px 維持） -->
+      <section class="ad-section" aria-label="広告">
+        <div class="ad-label">スポンサーリンク</div>
+        <div class="ad-slot">
+          <ins class="adsbygoogle"
+               style="display:block; min-height:100px;"
+               data-ad-client="ca-pub-1386705825630450"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+      </section>
+
+      <div class="footer-meta">
+        <p class="footer-note">
+          コミヨソは個人運営の非公式混雑予想サービスです。展覧会主催者・美術館・各テーマパーク運営会社とは関係ありません。最新の開館・営業状況やチケット情報は各公式サイトをご確認ください。天気予報データは気象庁の公開情報をもとにしています。
+        </p>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="/about">予測の仕組み</a>
+          <a href="/privacy">プライバシーポリシー</a>
+          <a href="/contact">お問い合わせ</a>
+        </nav>
+        <p class="footer-copy">© KOMIYOSO</p>
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      // 1. ジャンル絞り込み（すべて / テーマパーク / 美術展）
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const LEVEL_COLORS = { 1: "#1976d2", 2: "#009944", 3: "#f57c00", 4: "#c80000" };
+      const CROWD_LABELS = { 1: "空いている", 2: "やや混雑", 3: "混雑", 4: "大混雑" };
+
+      // 1. カテゴリフィルタ（すべて / 美術館 / テーマパーク）＋ View Transitions API
       const filterButtons = Array.from(document.querySelectorAll(".segment-btn[data-filter]"));
       const facilityCards = Array.from(document.querySelectorAll(".facility-card[data-genre]"));
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function applyFilter(genre) {
+      function updateFilterDom(genre) {
         filterButtons.forEach((btn) => {
           btn.setAttribute("aria-pressed", btn.dataset.filter === genre ? "true" : "false");
         });
@@ -1186,28 +1905,19 @@
         });
       }
 
+      function applyFilter(genre) {
+        if (!prefersReducedMotion && typeof document.startViewTransition === "function") {
+          document.startViewTransition(() => updateFilterDom(genre));
+        } else {
+          updateFilterDom(genre);
+        }
+      }
+
       filterButtons.forEach((btn) => {
         btn.addEventListener("click", () => applyFilter(btn.dataset.filter || "all"));
       });
 
-      document.querySelectorAll("[data-reset-filter]").forEach((link) => {
-        link.addEventListener("click", () => applyFilter("all"));
-      });
-
-      // 2. ライブ混雑サマリー取得（DESIGN.md 4段階SVGアイコン・安全フォールバック・CLSゼロ）
-      const R2_ENDPOINTS = [
-        { key: "yomiuriland", type: "park", url: "https://data.komiyoso.com/yomiuriland/forecast.json", fallback: "リアルタイム待ち時間・14日間予想" },
-        { key: "puroland", type: "park", url: "https://data.komiyoso.com/puroland/forecast.json", fallback: "リアルタイム待ち時間・雨天連動予想" },
-        {
-          key: "fujiq",
-          type: "parks",
-          url: "https://data.komiyoso.com/fujiq/forecast.json",
-          latestUrl: "https://data.komiyoso.com/fujiq/latest.json",
-          fallback: "リアルタイム待ち時間・園内マップ・14日間予想"
-        },
-        { key: "orsay", type: "orsay", url: "https://data.komiyoso.com/forecast.json", fallback: "入場＆ショップ待ち時間・14日間予想" }
-      ];
-
+      // 2. JST 時刻ユーティリティ
       function getJstNow() {
         const now = new Date();
         const jst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
@@ -1216,30 +1926,50 @@
         const dd = String(jst.getDate()).padStart(2, "0");
         return {
           dateStr: `${yyyy}-${mm}-${dd}`,
+          hours: jst.getHours(),
           minutes: jst.getHours() * 60 + jst.getMinutes(),
-          dayOfWeek: jst.getDay()
+          decimalHour: jst.getHours() + jst.getMinutes() / 60,
+          dayOfWeek: jst.getDay(),
+          hmStr: `${String(jst.getHours()).padStart(2, "0")}:${String(jst.getMinutes()).padStart(2, "0")}`
         };
       }
 
-      // DESIGN.md 2.1 準拠の4段階混雑SVGアイコン（1:青2人 / 2:緑2人 / 3:橙3人 / 4:赤六角形3人）
+      function formatTimePart(observedAt) {
+        if (!observedAt || typeof observedAt !== "string") return "";
+        const m = observedAt.match(/(\d{2}:\d{2})/);
+        return m ? m[1] : "";
+      }
+
+      function parseHmToMin(hm) {
+        if (typeof hm !== "string") return null;
+        const m = hm.match(/^(\d{1,2}):(\d{2})$/);
+        if (!m) return null;
+        return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      }
+
+      function parseHourNumber(hourVal) {
+        if (typeof hourVal === "number" && Number.isFinite(hourVal)) return hourVal;
+        if (typeof hourVal !== "string") return null;
+        const m = hourVal.match(/^(\d{1,2})/);
+        return m ? parseInt(m[1], 10) : null;
+      }
+
+      // DESIGN.md 2.1 準拠の4段階混雑SVGアイコン
       function createCrowdIconSvg(level) {
-        const ns = "http://www.w3.org/2000/svg";
-        const svg = document.createElementNS(ns, "svg");
+        const bgColor = LEVEL_COLORS[level];
+        if (!bgColor) return null;
+        const svg = document.createElementNS(SVG_NS, "svg");
         svg.setAttribute("viewBox", "0 0 24 24");
         svg.setAttribute("class", "crowd-icon");
         svg.setAttribute("aria-hidden", "true");
 
-        const colors = { 1: "#1976d2", 2: "#009944", 3: "#f57c00", 4: "#c80000" };
-        const bgColor = colors[level];
-        if (!bgColor) return null;
-
         if (level === 4) {
-          const hex = document.createElementNS(ns, "polygon");
+          const hex = document.createElementNS(SVG_NS, "polygon");
           hex.setAttribute("points", "12,1.5 21,6.5 21,17.5 12,22.5 3,17.5 3,6.5");
           hex.setAttribute("fill", bgColor);
           svg.appendChild(hex);
         } else {
-          const rect = document.createElementNS(ns, "rect");
+          const rect = document.createElementNS(SVG_NS, "rect");
           rect.setAttribute("x", "2");
           rect.setAttribute("y", "2");
           rect.setAttribute("width", "20");
@@ -1250,14 +1980,14 @@
         }
 
         const addPerson = (cx, cy, r, bodyPath) => {
-          const head = document.createElementNS(ns, "circle");
+          const head = document.createElementNS(SVG_NS, "circle");
           head.setAttribute("cx", String(cx));
           head.setAttribute("cy", String(cy));
           head.setAttribute("r", String(r));
           head.setAttribute("fill", "#ffffff");
           svg.appendChild(head);
 
-          const body = document.createElementNS(ns, "path");
+          const body = document.createElementNS(SVG_NS, "path");
           body.setAttribute("d", bodyPath);
           body.setAttribute("fill", "#ffffff");
           svg.appendChild(body);
@@ -1274,7 +2004,7 @@
         return svg;
       }
 
-      function renderStatus(slotEl, level, text) {
+      function renderStatus(slotEl, level, text, isLive) {
         if (!slotEl) return;
         const safeLevel = level >= 1 && level <= 4 ? level : 0;
         const pill = document.createElement("span");
@@ -1283,6 +2013,13 @@
         if (safeLevel) {
           const icon = createCrowdIconSvg(safeLevel);
           if (icon) pill.appendChild(icon);
+        }
+
+        if (isLive) {
+          const pulse = document.createElement("span");
+          pulse.className = "live-pulse";
+          pulse.setAttribute("aria-hidden", "true");
+          pill.appendChild(pulse);
         }
 
         const label = document.createElement("span");
@@ -1294,68 +2031,238 @@
         slotEl.setAttribute("aria-busy", "false");
       }
 
-      function formatTimePart(observedAt) {
-        if (!observedAt || typeof observedAt !== "string") return "";
-        const m = observedAt.match(/(\d{2}:\d{2})/);
-        return m ? m[1] : "";
+      // 3. 極小 SVG スパークライン描画（高さ32px・現在時刻マーカー付き）
+      function renderSparklinePlaceholder(slotEl, message) {
+        if (!slotEl) return;
+        const p = document.createElement("p");
+        p.className = "spark-placeholder tabular";
+        p.textContent = message;
+        slotEl.replaceChildren(p);
+      }
+
+      function renderSparkline(slotEl, points, level, jst, subtitle) {
+        if (!slotEl) return;
+        if (!Array.isArray(points) || points.length < 2) {
+          renderSparklinePlaceholder(slotEl, subtitle || "時間帯推移データは詳細ページで確認できます");
+          return;
+        }
+
+        const valid = points
+          .filter((p) => p && Number.isFinite(p.hour) && Number.isFinite(p.wait))
+          .sort((a, b) => a.hour - b.hour);
+
+        if (valid.length < 2) {
+          renderSparklinePlaceholder(slotEl, subtitle || "時間帯推移データは詳細ページで確認できます");
+          return;
+        }
+
+        const minH = valid[0].hour;
+        const maxH = valid[valid.length - 1].hour;
+        const maxW = Math.max(20, ...valid.map((p) => p.wait));
+        const peakVal = Math.round(Math.max(...valid.map((p) => p.wait)));
+        const strokeColor = LEVEL_COLORS[level] || "#1a365d";
+
+        const header = document.createElement("div");
+        header.className = "spark-header tabular";
+        const leftSpan = document.createElement("span");
+        leftSpan.textContent = `${subtitle || "本日の時間帯推移"}（${minH}:00〜${maxH}:00）`;
+        const rightSpan = document.createElement("span");
+        rightSpan.textContent = `ピーク目安 ${peakVal}分`;
+        header.append(leftSpan, rightSpan);
+
+        const W = 240;
+        const H = 32;
+        const padX = 4;
+        const padTop = 4;
+        const padBottom = 3;
+        const spanH = Math.max(1, maxH - minH);
+
+        const mapX = (h) => padX + ((h - minH) / spanH) * (W - padX * 2);
+        const mapY = (w) => H - padBottom - (Math.max(0, w) / maxW) * (H - padTop - padBottom);
+
+        const svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.setAttribute("preserveAspectRatio", "none");
+        svg.setAttribute("class", "spark-svg");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", `${minH}時から${maxH}時までの待ち時間推移。ピーク目安${peakVal}分`);
+
+        // ベースライン
+        const baseLine = document.createElementNS(SVG_NS, "line");
+        baseLine.setAttribute("x1", String(padX));
+        baseLine.setAttribute("y1", String(H - padBottom));
+        baseLine.setAttribute("x2", String(W - padX));
+        baseLine.setAttribute("y2", String(H - padBottom));
+        baseLine.setAttribute("stroke", "#dce4ee");
+        baseLine.setAttribute("stroke-width", "1");
+        svg.appendChild(baseLine);
+
+        // エリア塗り
+        const coords = valid.map((p) => `${mapX(p.hour).toFixed(1)},${mapY(p.wait).toFixed(1)}`);
+        const areaPath = document.createElementNS(SVG_NS, "path");
+        const firstX = mapX(valid[0].hour).toFixed(1);
+        const lastX = mapX(valid[valid.length - 1].hour).toFixed(1);
+        areaPath.setAttribute(
+          "d",
+          `M ${firstX},${H - padBottom} L ${coords.join(" L ")} L ${lastX},${H - padBottom} Z`
+        );
+        areaPath.setAttribute("fill", strokeColor);
+        areaPath.setAttribute("fill-opacity", "0.14");
+        svg.appendChild(areaPath);
+
+        // 折れ線
+        const polyline = document.createElementNS(SVG_NS, "polyline");
+        polyline.setAttribute("points", coords.join(" "));
+        polyline.setAttribute("fill", "none");
+        polyline.setAttribute("stroke", strokeColor);
+        polyline.setAttribute("stroke-width", "2");
+        polyline.setAttribute("stroke-linecap", "round");
+        polyline.setAttribute("stroke-linejoin", "round");
+        polyline.setAttribute("vector-effect", "non-scaling-stroke");
+        svg.appendChild(polyline);
+
+        // 現在時刻マーカー（営業時間帯内のみ描画）
+        if (jst && jst.decimalHour >= minH && jst.decimalHour <= maxH) {
+          const nowX = mapX(jst.decimalHour);
+          const nowLine = document.createElementNS(SVG_NS, "line");
+          nowLine.setAttribute("x1", nowX.toFixed(1));
+          nowLine.setAttribute("y1", "1");
+          nowLine.setAttribute("x2", nowX.toFixed(1));
+          nowLine.setAttribute("y2", String(H - 1));
+          nowLine.setAttribute("stroke", "#c80000");
+          nowLine.setAttribute("stroke-width", "1.4");
+          nowLine.setAttribute("stroke-dasharray", "2,2");
+          nowLine.setAttribute("vector-effect", "non-scaling-stroke");
+          svg.appendChild(nowLine);
+
+          // 現在時刻に最も近い点のY位置を線形補間
+          let interpWait = valid[0].wait;
+          for (let i = 0; i < valid.length - 1; i++) {
+            if (jst.decimalHour >= valid[i].hour && jst.decimalHour <= valid[i + 1].hour) {
+              const ratio = (jst.decimalHour - valid[i].hour) / Math.max(0.01, valid[i + 1].hour - valid[i].hour);
+              interpWait = valid[i].wait + (valid[i + 1].wait - valid[i].wait) * ratio;
+              break;
+            }
+          }
+          const dot = document.createElementNS(SVG_NS, "circle");
+          dot.setAttribute("cx", nowX.toFixed(1));
+          dot.setAttribute("cy", mapY(interpWait).toFixed(1));
+          dot.setAttribute("r", "3");
+          dot.setAttribute("fill", "#c80000");
+          dot.setAttribute("stroke", "#ffffff");
+          dot.setAttribute("stroke-width", "1.2");
+          svg.appendChild(dot);
+        }
+
+        slotEl.replaceChildren(header, svg);
+      }
+
+      // 4. 各施設データ解析（ライブ状態＋スパークライン抽出）
+      function extractHourlyPointsFromArray(hourlyArr, valueKey) {
+        if (!Array.isArray(hourlyArr)) return [];
+        const pts = [];
+        hourlyArr.forEach((slot) => {
+          if (!slot) return;
+          const h = parseHourNumber(slot.hour);
+          const v = slot[valueKey];
+          if (h !== null && typeof v === "number" && Number.isFinite(v)) {
+            pts.push({ hour: h, wait: v });
+          }
+        });
+        return pts;
+      }
+
+      function extractHourlyPointsFromMap(hourlyMap) {
+        if (!hourlyMap || typeof hourlyMap !== "object") return [];
+        const pts = [];
+        Object.keys(hourlyMap).forEach((k) => {
+          const h = parseHourNumber(k);
+          const v = Number(hourlyMap[k]);
+          if (h !== null && Number.isFinite(v)) {
+            pts.push({ hour: h, wait: v });
+          }
+        });
+        return pts;
       }
 
       function buildParkSummary(data, jst) {
         const latest = data.latest || {};
         const forecasts = Array.isArray(data.forecasts) ? data.forecasts : [];
         const todayForecast = forecasts.find((f) => f && f.date === jst.dateStr);
+        const nextOpen = forecasts.find((f) => f && f.date > jst.dateStr && !f.is_closed);
         const isTodayLatest = typeof latest.observed_at === "string" && latest.observed_at.startsWith(jst.dateStr);
+        const todayPoints = todayForecast ? extractHourlyPointsFromArray(todayForecast.hourly, "wait") : [];
 
         if ((todayForecast && todayForecast.is_closed) || latest.is_park_closed) {
-          return { level: 0, text: "本日休園" };
+          return {
+            level: 0,
+            isLive: false,
+            text: "本日休園",
+            sparkPoints: [],
+            sparkNote: nextOpen ? `次回営業日（${nextOpen.date.slice(5).replace("-", "/")}）の予想を確認できます` : "本日は休園日です",
+            nextOpen
+          };
         }
 
         if (isTodayLatest && latest.open_count > 0 && latest.avg_wait !== null && latest.avg_wait !== undefined && latest.level >= 1) {
           const avgWait = Math.round(Number(latest.avg_wait));
           const timePart = formatTimePart(latest.observed_at);
-          if (avgWait < 5) {
-            return {
-              level: Number(latest.level),
-              text: timePart
-                ? `ほぼ待ちなし（15分未満中心・${timePart}現在）`
-                : "ほぼ待ちなし（15分未満中心）"
-            };
-          }
-          const label = latest.crowd_label || "";
-          const suffix = timePart ? `（${timePart}現在）` : "";
+          const lv = Number(latest.level);
+          const text = avgWait < 5
+            ? (timePart ? `ほぼ待ちなし（15分未満中心・${timePart}現在）` : "ほぼ待ちなし（15分未満中心）")
+            : `現在 ${latest.crowd_label || CROWD_LABELS[lv] || ""}・平均${avgWait}分${timePart ? `（${timePart}現在）` : ""}`;
           return {
-            level: Number(latest.level),
-            text: `現在 ${label}・平均${avgWait}分${suffix}`
+            level: lv,
+            isLive: true,
+            avgWait,
+            timePart,
+            text,
+            sparkPoints: todayPoints,
+            sparkLabel: "本日の時間帯推移",
+            nextOpen
           };
         }
 
         const statusText = String(latest.park_status_text || "");
         const prefix = statusText.includes("開園") || jst.minutes < 600 ? "開園前" : "営業時間外";
         if (todayForecast && !todayForecast.is_closed && todayForecast.level >= 1) {
+          const lv = Number(todayForecast.level);
           const avgPart = todayForecast.avg_wait != null ? `・平均${Math.round(Number(todayForecast.avg_wait))}分` : "";
           return {
-            level: Number(todayForecast.level),
-            text: `${prefix}｜本日予想 ${todayForecast.crowd_label || ""}${avgPart}`
+            level: lv,
+            isLive: false,
+            text: `${prefix}｜本日予想 ${todayForecast.crowd_label || CROWD_LABELS[lv] || ""}${avgPart}`,
+            sparkPoints: todayPoints,
+            sparkLabel: prefix === "開園前" ? "本日の予想推移" : "本日の推移",
+            nextOpen
           };
         }
-        return { level: 0, text: prefix };
+        return {
+          level: 0,
+          isLive: false,
+          text: prefix,
+          sparkPoints: todayPoints,
+          sparkNote: "詳細ページで14日間の混雑予想を確認できます",
+          nextOpen
+        };
       }
 
-      function parseHmToMin(hm) {
-        if (typeof hm !== "string") return null;
-        const m = hm.match(/^(\d{1,2}):(\d{2})$/);
-        if (!m) return null;
-        return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-      }
-
-      // parks-v1.1 形式（富士急ハイランド：forecast.json の days[] ＋ latest.json の items[]）向け判定
+      // parks-v1.1 形式（富士急ハイランド：forecast.json の days[] ＋ latest.json の items[]）
       function buildParksSummary(forecastData, latestData, jst) {
-        const CROWD_LABELS = { 1: "空いている", 2: "やや混雑", 3: "混雑", 4: "大混雑" };
         const days = forecastData && Array.isArray(forecastData.days) ? forecastData.days : [];
         const todayDay = days.find((d) => d && d.date === jst.dateStr) || null;
+        const nextOpen = days.find((d) => d && d.date > jst.dateStr && !d.is_closed) || null;
+        const todayPoints = todayDay ? extractHourlyPointsFromMap(todayDay.hourly_park) : [];
 
         if (todayDay && todayDay.is_closed) {
-          return { level: 0, text: "本日は休園日" };
+          return {
+            level: 0,
+            isLive: false,
+            text: "本日は休園日",
+            sparkPoints: [],
+            sparkNote: nextOpen ? `次回営業日（${nextOpen.date.slice(5).replace("-", "/")}）の予想を確認できます` : "本日は休園日です",
+            nextOpen
+          };
         }
 
         const openMin = parseHmToMin(todayDay && (todayDay.open_time || todayDay.open_jst)) ?? (9 * 60);
@@ -1383,7 +2290,6 @@
           const roundedAvg = Math.round(avgWait);
           const timePart = formatTimePart(observedAt);
 
-          // level_thresholds（上位5施設平均基準）で4段階混雑レベルを算出
           const sortedDesc = openWaits.slice().sort((a, b) => b - a);
           const topSlice = sortedDesc.slice(0, Math.min(5, sortedDesc.length));
           const topAvg = topSlice.reduce((sum, v) => sum + v, 0) / topSlice.length;
@@ -1394,58 +2300,80 @@
           const liveLevel =
             topAvg < thresholds[0] ? 1 : topAvg < thresholds[1] ? 2 : topAvg < thresholds[2] ? 3 : 4;
 
-          if (avgWait < 5) {
-            return {
-              level: liveLevel,
-              text: timePart
-                ? `ほぼ待ちなし（15分未満中心・${timePart}現在）`
-                : "ほぼ待ちなし（15分未満中心）"
-            };
-          }
+          const text = avgWait < 5
+            ? (timePart ? `ほぼ待ちなし（15分未満中心・${timePart}現在）` : "ほぼ待ちなし（15分未満中心）")
+            : `現在 ${CROWD_LABELS[liveLevel] || ""}・平均${roundedAvg}分${timePart ? `（${timePart}現在）` : ""}`;
 
-          const label = CROWD_LABELS[liveLevel] || "";
-          const suffix = timePart ? `（${timePart}現在）` : "";
           return {
             level: liveLevel,
-            text: `現在 ${label}・平均${roundedAvg}分${suffix}`
+            isLive: true,
+            avgWait: roundedAvg,
+            timePart,
+            text,
+            sparkPoints: todayPoints,
+            sparkLabel: "本日の時間帯推移",
+            nextOpen
           };
         }
 
         if (isBeforeOpen) {
           if (todayDay && todayDay.level >= 1) {
             const lv = Math.min(4, Math.max(1, Number(todayDay.level)));
-            const label = CROWD_LABELS[lv] || "";
             const avgPart =
               todayDay.park_mean_wait != null ? `・平均${Math.round(Number(todayDay.park_mean_wait))}分` : "";
             return {
               level: lv,
-              text: `開園前｜本日予想 ${label}${avgPart}`
+              isLive: false,
+              text: `開園前｜本日予想 ${CROWD_LABELS[lv] || ""}${avgPart}`,
+              sparkPoints: todayPoints,
+              sparkLabel: "本日の予想推移",
+              nextOpen
             };
           }
-          return { level: 0, text: "開園前" };
+          return { level: 0, isLive: false, text: "開園前", sparkPoints: todayPoints, nextOpen };
         }
 
         if (!isAfterClose && todayDay && todayDay.level >= 1) {
           const lv = Math.min(4, Math.max(1, Number(todayDay.level)));
-          const label = CROWD_LABELS[lv] || "";
           const avgPart =
             todayDay.park_mean_wait != null ? `・平均${Math.round(Number(todayDay.park_mean_wait))}分` : "";
           return {
             level: lv,
-            text: `本日予想 ${label}${avgPart}`
+            isLive: false,
+            text: `本日予想 ${CROWD_LABELS[lv] || ""}${avgPart}`,
+            sparkPoints: todayPoints,
+            sparkLabel: "本日の予想推移",
+            nextOpen
           };
         }
 
-        return { level: 0, text: "営業時間外" };
+        return {
+          level: 0,
+          isLive: false,
+          text: "営業時間外",
+          sparkPoints: todayPoints,
+          sparkLabel: "本日の推移",
+          sparkNote: "営業時間外です。翌営業日の予想は詳細ページで確認できます",
+          nextOpen
+        };
       }
 
       function buildOrsaySummary(data, jst) {
         const latest = data.latest || {};
         const forecasts = Array.isArray(data.forecasts) ? data.forecasts : [];
         const todayForecast = forecasts.find((f) => f && f.date === jst.dateStr);
+        const nextOpen = forecasts.find((f) => f && f.date > jst.dateStr && !f.is_closed);
+        const todayPoints = todayForecast ? extractHourlyPointsFromArray(todayForecast.hourly, "entrance") : [];
 
         if (todayForecast && todayForecast.is_closed) {
-          return { level: 0, text: "本日休室日" };
+          return {
+            level: 0,
+            isLive: false,
+            text: "本日休室日",
+            sparkPoints: [],
+            sparkNote: nextOpen ? `次回開室日（${nextOpen.date.slice(5).replace("-", "/")}）の予想を確認できます` : "本日は休室日です",
+            nextOpen
+          };
         }
 
         const isFriday = jst.dayOfWeek === 5;
@@ -1461,7 +2389,13 @@
           const waitText = entranceNum === 0 ? "入場待ちなし" : `入場待ち ${entranceNum}分`;
           return {
             level: lv,
-            text: `現在 ${waitText}${suffix}`
+            isLive: true,
+            avgWait: entranceNum,
+            timePart,
+            text: `現在 ${waitText}${suffix}`,
+            sparkPoints: todayPoints,
+            sparkLabel: "本日の入場待ち推移",
+            nextOpen
           };
         }
 
@@ -1469,30 +2403,147 @@
           ? "開室前｜"
           : (jst.minutes > closeMin ? "閉室中｜" : "");
         if (todayForecast && !todayForecast.is_closed && todayForecast.level >= 1) {
+          const lv = Number(todayForecast.level);
           const maxPart = todayForecast.max_wait ? `・最大${todayForecast.max_wait}分目安` : "";
           return {
-            level: Number(todayForecast.level),
-            text: `${prefix}本日予想 ${todayForecast.crowd_label || ""}${maxPart}`
+            level: lv,
+            isLive: false,
+            text: `${prefix}本日予想 ${todayForecast.crowd_label || CROWD_LABELS[lv] || ""}${maxPart}`,
+            sparkPoints: todayPoints,
+            sparkLabel: "本日の予想推移",
+            nextOpen
           };
         }
-        return { level: 0, text: jst.minutes < openMin ? "開室前" : (jst.minutes > closeMin ? "閉室中" : "開室中") };
+        return {
+          level: 0,
+          isLive: false,
+          text: jst.minutes < openMin ? "開室前" : (jst.minutes > closeMin ? "閉室中" : "開室中"),
+          sparkPoints: todayPoints,
+          sparkNote: "東京都美術館にて2027/3/28まで開催中",
+          nextOpen
+        };
       }
 
-      // 公開オリジン（*.komiyoso.com）以外では不要なCORSコンソールエラーを防ぎ即座に安全フォールバック
-      const isKomiyosoOrigin = /(^|\.)komiyoso\.com$/i.test(window.location.hostname);
-      const jstNow = getJstNow();
+      // 5. ヒーロー下部「本日のライブ状況・今の狙い目サマリー帯」描画
+      function renderLiveBrief(results, jst) {
+        const briefEl = document.getElementById("live-brief");
+        if (!briefEl) return;
 
-      R2_ENDPOINTS.forEach((entry) => {
-        const slot = document.querySelector(`[data-status-slot="${entry.key}"]`);
-        if (!slot) return;
+        const liveEntries = results.filter((r) => r && r.isLive);
+        const quietEntries = liveEntries
+          .filter((r) => r.level === 1 || r.level === 2)
+          .sort((a, b) => (a.level - b.level) || ((a.avgWait ?? 999) - (b.avgWait ?? 999)));
 
-        if (!isKomiyosoOrigin) {
-          renderStatus(slot, 0, entry.fallback);
-          return;
+        const top = document.createElement("div");
+        top.className = "brief-top tabular";
+
+        const label = document.createElement("span");
+        label.className = "brief-label";
+        label.textContent = liveEntries.length > 0
+          ? "本日のライブ状況・今の狙い目"
+          : "本日の注目ポイント・開催中展覧会";
+
+        const time = document.createElement("span");
+        time.className = "brief-time";
+        time.textContent = `${jst.dateStr.replace(/-/g, "/")} ${jst.hmStr} JST`;
+        top.append(label, time);
+
+        const items = document.createElement("div");
+        items.className = "brief-items";
+
+        const addHighlight = (href, dotClass, mainText, subText) => {
+          const a = document.createElement("a");
+          a.className = "brief-highlight tabular";
+          a.href = href;
+          const dot = document.createElement("span");
+          dot.className = `brief-dot ${dotClass}`;
+          dot.setAttribute("aria-hidden", "true");
+          const spanMain = document.createElement("span");
+          spanMain.textContent = mainText;
+          a.append(dot, spanMain);
+          if (subText) {
+            const spanSub = document.createElement("span");
+            spanSub.className = "brief-sub";
+            spanSub.textContent = subText;
+            a.appendChild(spanSub);
+          }
+          a.addEventListener("click", () => applyFilter("all"));
+          items.appendChild(a);
+        };
+
+        if (quietEntries.length > 0) {
+          const best = quietEntries[0];
+          const waitLabel = best.avgWait != null && best.avgWait < 5
+            ? "ほぼ待ちなし"
+            : (best.avgWait != null ? `平均${best.avgWait}分` : (CROWD_LABELS[best.level] || ""));
+          addHighlight(
+            `#card-${best.key}`,
+            `is-lv${best.level}`,
+            `今ねらい目：${best.name}（${waitLabel}）`,
+            quietEntries.length > 1 ? `ほか${quietEntries.length - 1}施設も空き傾向` : ""
+          );
+          addHighlight("#card-orsay", "is-neutral", "開催中：オルセー美術館展", "東京都美術館 〜2027/3/28");
+        } else if (liveEntries.length > 0) {
+          const sorted = liveEntries.slice().sort((a, b) => a.level - b.level);
+          const first = sorted[0];
+          addHighlight(
+            `#card-${first.key}`,
+            `is-lv${first.level}`,
+            `${first.name}：${CROWD_LABELS[first.level] || "営業中"}`,
+            `全${liveEntries.length}施設のライブ待ち時間を更新中`
+          );
+          addHighlight("#card-orsay", "is-neutral", "開催中：オルセー美術館展", "館内案内図あり");
+        } else {
+          // 休館・閉園時間帯やオフライン時の自然なフォールバック
+          addHighlight("#card-orsay", "is-neutral", "開催中：オルセー美術館展", "東京都美術館 〜2027/3/28");
+          addHighlight("#card-tnm", "is-neutral", "2027年1月開幕：東京国立博物館 2展", "FF40周年展・源氏物語展");
         }
 
+        briefEl.replaceChildren(top, items);
+        briefEl.setAttribute("aria-busy", "false");
+      }
+
+      // 6. R2 ライブサマリー＆スパークライン取得（1施設の失敗で他を落とさない障害分離）
+      const R2_ENDPOINTS = [
+        {
+          key: "yomiuriland",
+          name: "よみうりランド",
+          type: "park",
+          url: "https://data.komiyoso.com/yomiuriland/forecast.json",
+          fallback: "リアルタイム待ち時間・14日間予想"
+        },
+        {
+          key: "puroland",
+          name: "サンリオピューロランド",
+          type: "park",
+          url: "https://data.komiyoso.com/puroland/forecast.json",
+          fallback: "リアルタイム待ち時間・雨天連動予想"
+        },
+        {
+          key: "fujiq",
+          name: "富士急ハイランド",
+          type: "parks",
+          url: "https://data.komiyoso.com/fujiq/forecast.json",
+          latestUrl: "https://data.komiyoso.com/fujiq/latest.json",
+          fallback: "リアルタイム待ち時間・園内マップ・14日間予想"
+        },
+        {
+          key: "orsay",
+          name: "オルセー美術館展",
+          type: "orsay",
+          url: "https://data.komiyoso.com/forecast.json",
+          fallback: "入場＆ショップ待ち時間・14日間予想"
+        }
+      ];
+
+      const jstNow = getJstNow();
+
+      const tasks = R2_ENDPOINTS.map((entry) => {
+        const statusSlot = document.querySelector(`[data-status-slot="${entry.key}"]`);
+        const sparkSlot = document.querySelector(`[data-spark-slot="${entry.key}"]`);
+
         const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-        const timerId = controller ? window.setTimeout(() => controller.abort(), 4000) : null;
+        const timerId = controller ? window.setTimeout(() => controller.abort(), 4500) : null;
 
         const fetchJson = (targetUrl) =>
           fetch(targetUrl, {
@@ -1500,42 +2551,47 @@
             mode: "cors",
             signal: controller ? controller.signal : undefined
           }).then((res) => {
-            if (!res.ok) throw new Error("status");
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             return res.json();
           });
 
-        if (entry.type === "parks" && entry.latestUrl) {
-          Promise.all([
-            fetchJson(entry.url).catch(() => null),
-            fetchJson(entry.latestUrl).catch(() => null)
-          ])
-            .then(([forecastData, latestData]) => {
-              if (!forecastData && !latestData) throw new Error("both_failed");
-              const summary = buildParksSummary(forecastData, latestData, jstNow);
-              renderStatus(slot, summary.level, summary.text);
-            })
-            .catch(() => {
-              renderStatus(slot, 0, entry.fallback);
-            })
-            .finally(() => {
-              if (timerId !== null) window.clearTimeout(timerId);
-            });
-          return;
-        }
+        const promise =
+          entry.type === "parks" && entry.latestUrl
+            ? Promise.all([
+                fetchJson(entry.url).catch(() => null),
+                fetchJson(entry.latestUrl).catch(() => null)
+              ]).then(([forecastData, latestData]) => {
+                if (!forecastData && !latestData) throw new Error("both_failed");
+                return buildParksSummary(forecastData, latestData, jstNow);
+              })
+            : fetchJson(entry.url).then((data) =>
+                entry.type === "orsay"
+                  ? buildOrsaySummary(data, jstNow)
+                  : buildParkSummary(data, jstNow)
+              );
 
-        fetchJson(entry.url)
-          .then((data) => {
-            const summary = entry.type === "orsay"
-              ? buildOrsaySummary(data, jstNow)
-              : buildParkSummary(data, jstNow);
-            renderStatus(slot, summary.level, summary.text);
+        return promise
+          .then((summary) => {
+            renderStatus(statusSlot, summary.level, summary.text, summary.isLive);
+            if (summary.sparkPoints && summary.sparkPoints.length >= 2) {
+              renderSparkline(sparkSlot, summary.sparkPoints, summary.level, jstNow, summary.sparkLabel);
+            } else {
+              renderSparklinePlaceholder(sparkSlot, summary.sparkNote || "時間帯推移は詳細ページで確認できます");
+            }
+            return { key: entry.key, name: entry.name, ...summary };
           })
           .catch(() => {
-            renderStatus(slot, 0, entry.fallback);
+            renderStatus(statusSlot, 0, entry.fallback, false);
+            renderSparklinePlaceholder(sparkSlot, "時間帯別の混雑予想は詳細ページで確認できます");
+            return { key: entry.key, name: entry.name, level: 0, isLive: false };
           })
           .finally(() => {
             if (timerId !== null) window.clearTimeout(timerId);
           });
+      });
+
+      Promise.all(tasks).then((results) => {
+        renderLiveBrief(results, jstNow);
       });
     })();
   </script>

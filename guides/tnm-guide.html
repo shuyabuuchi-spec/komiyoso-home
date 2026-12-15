@@ -14,6 +14,7 @@
   <meta name="theme-color" content="#1a365d">
   <link rel="icon" href="/komiyoso_icon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="/komiyoso_icon.png?v=2">
+  <link rel="stylesheet" href="/guides/guide.css">
   <meta name="google-adsense-account" content="ca-pub-1386705825630450">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1386705825630450"
        crossorigin="anonymous"></script>
@@ -112,555 +113,138 @@
     ]
   }
   </script>
-  <style>
-    :root {
-      --primary: #1a365d;
-      --primary-hover: #1e3a8a;
-      --accent: #2367a0;
-      --secondary: #2e6f5e;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --surface-sub: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #1e293b;
-      --muted: #526071;
-      --radius-card: 16px;
-      --radius-box: 10px;
-      --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.06);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.85;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    a {
-      color: var(--accent);
-    }
-
-    :focus-visible {
-      outline: 3px solid #1d4ed8;
-      outline-offset: 2px;
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 16px 16px 28px;
-    }
-
-    header {
-      text-align: center;
-      padding: 16px 8px 12px;
-    }
-
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 4px 12px;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--primary);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      border-radius: 8px;
-    }
-
-    .brand-link:hover {
-      background: rgba(26, 54, 93, 0.06);
-    }
-
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .breadcrumb {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0 0 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 6px;
-    }
-
-    .breadcrumb a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 6px;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .breadcrumb a:hover {
-      text-decoration: underline;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 24px 18px;
-      margin-bottom: 18px;
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-    }
-
-    .article-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 6px;
-      background: #e6f5ee;
-      color: #14532d;
-    }
-
-    h1 {
-      font-size: 22px;
-      line-height: 1.45;
-      margin: 0 0 14px;
-      color: var(--primary);
-    }
-
-    h2 {
-      font-size: 18px;
-      line-height: 1.45;
-      margin: 30px 0 12px;
-      padding-left: 11px;
-      border-left: 4px solid var(--primary);
-      color: var(--primary);
-    }
-
-    h3 {
-      font-size: 16px;
-      line-height: 1.5;
-      margin: 20px 0 8px;
-      color: var(--text);
-    }
-
-    p {
-      margin: 0 0 14px;
-      font-size: 15px;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    .tip-box {
-      background: #f2f7fc;
-      border: 1px solid #d4e4f4;
-      border-radius: 12px;
-      padding: 15px 16px;
-      margin: 18px 0;
-    }
-
-    .tip-title {
-      margin: 0 0 8px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .tip-list {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 14px;
-      line-height: 1.75;
-    }
-
-    .tip-list li {
-      margin-bottom: 6px;
-    }
-
-    .tip-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 16px 0 18px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #ffffff;
-    }
-
-    .guide-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      line-height: 1.6;
-      text-align: left;
-    }
-
-    .guide-table th,
-    .guide-table td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .guide-table tr:last-child th,
-    .guide-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .guide-table thead th {
-      background: var(--surface-sub);
-      color: var(--primary);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .guide-table tbody th {
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      background: #fafcff;
-    }
-
-    .level-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .level-tag.is-lv1 {
-      background: #eff6ff;
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
-    }
-
-    .level-tag.is-lv2 {
-      background: #ecfdf5;
-      color: #14532d;
-      border: 1px solid #a7f3d0;
-    }
-
-    .level-tag.is-lv3 {
-      background: #fff7ed;
-      color: #9a3412;
-      border: 1px solid #fed7aa;
-    }
-
-    .level-tag.is-lv4 {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-
-    .feature-list {
-      margin: 12px 0 16px;
-      padding-left: 20px;
-      font-size: 15px;
-    }
-
-    .feature-list li {
-      margin-bottom: 8px;
-    }
-
-    .feature-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 14px 0 8px;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #f8fafc;
-      overflow: hidden;
-    }
-
-    .faq-summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 48px;
-      padding: 12px 15px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.5;
-    }
-
-    .faq-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-summary:hover {
-      background: #f1f5f9;
-    }
-
-    .faq-summary::after {
-      content: "＋";
-      flex-shrink: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .faq-item[open] > .faq-summary::after {
-      content: "－";
-    }
-
-    .faq-body {
-      padding: 12px 15px 15px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .faq-body p {
-      font-size: 14px;
-      margin: 0;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 22px 0 4px;
-    }
-
-    .cta-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      text-align: center;
-      padding: 12px 16px;
-      background: var(--primary);
-      color: #ffffff;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      transition: background-color 0.16s ease-out;
-    }
-
-    .cta-btn:hover {
-      background: var(--primary-hover);
-    }
-
-    .cta-btn.is-secondary {
-      background: #ffffff;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-    }
-
-    .cta-btn.is-secondary:hover {
-      background: var(--surface-sub);
-    }
-
-    .related-title {
-      font-size: 17px;
-      margin: 0 0 10px;
-      padding-left: 0;
-      border-left: none;
-      color: var(--primary);
-    }
-
-    .related-list {
-      list-style: none;
-      margin: 0 0 16px;
-      padding: 0;
-    }
-
-    .related-list li {
-      border-top: 1px solid var(--border);
-    }
-
-    .related-list li:first-child {
-      border-top: none;
-    }
-
-    .related-list a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 10px 6px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-      border-radius: 8px;
-    }
-
-    .related-list a:hover {
-      background: var(--surface-sub);
-      text-decoration: underline;
-    }
-
-    footer {
-      text-align: center;
-      padding: 18px 8px 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .footer-note {
-      margin: 0 auto 12px;
-      max-width: 65ch;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .footer-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px 8px;
-      margin: 0 0 10px;
-    }
-
-    .footer-nav a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      min-width: 44px;
-      padding: 0 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--primary);
-      text-decoration: none;
-      border-radius: 8px;
-    }
-
-    .footer-nav a:hover {
-      background: rgba(26, 54, 93, 0.08);
-      text-decoration: underline;
-    }
-
-    .footer-copy {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    @media (min-width: 640px) {
-      .container {
-        padding: 24px 20px 36px;
-      }
-
-      .card {
-        padding: 30px 28px;
-      }
-
-      h1 {
-        font-size: 25px;
-      }
-
-      .cta-group {
-        flex-direction: row;
-      }
-
-      .cta-group .cta-btn {
-        flex: 1;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .guide-table th,
-      .guide-table td {
-        padding: 9px 10px;
-        font-size: 13px;
-      }
-
-      .guide-table tbody th {
-        white-space: normal;
-        min-width: 84px;
-      }
-    }
-  </style>
 </head>
 <body>
-<div class="container">
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
 
-  <header>
-    <a class="brand-link" href="/">コミヨソ</a>
-    <p class="brand-sub">混雑を予想して、快適なお出かけを。</p>
-  </header>
+  <!-- 記事ヒーローヘッダー -->
+  <div class="guide-hero">
+    <svg class="hero-pattern" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#ffffff" stroke-width="1.2">
+        <path d="M-80 260 C180 170 380 300 640 200 C880 110 1040 220 1280 120" opacity="0.4"/>
+        <path d="M-80 200 C200 110 410 240 670 140 C910 50 1060 160 1280 65" opacity="0.28"/>
+        <circle cx="980" cy="60" r="120" opacity="0.18"/>
+        <circle cx="980" cy="60" r="76" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <header class="site-header">
+        <div class="shell header-inner">
+          <a class="brand-link" href="/" aria-label="コミヨソ トップページ">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+              <path d="M7 21 L13 15 L17.5 18.5 L24.5 10.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24.5" cy="10.5" r="2.2" fill="#7dd3fc"/>
+            </svg>
+            <span class="brand-wordmark">コミヨソ</span>
+          </a>
+          <nav class="header-nav" aria-label="サイト案内">
+            <a href="/">トップ</a>
+            <a href="/about">予測の仕組み</a>
+          </nav>
+        </div>
+      </header>
 
-  <nav class="breadcrumb" aria-label="パンくずリスト">
-    <a href="/">ホーム</a>
-    <span aria-hidden="true">›</span>
-    <span>ガイド</span>
-    <span aria-hidden="true">›</span>
-    <span aria-current="page">東京国立博物館混雑対策ガイド</span>
-  </nav>
-
-  <main>
-    <article class="card">
-      <div class="article-meta">
-        <span class="badge">ガイド</span>
-        <time class="tabular" datetime="2026-12-14">公開・更新：2026年12月14日</time>
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span class="breadcrumb-sep" aria-hidden="true">›</span>
+          <a href="/#guides">攻略ガイド</a>
+          <span class="breadcrumb-sep" aria-hidden="true">›</span>
+          <span class="breadcrumb-current" aria-current="page">東京国立博物館混雑対策ガイド</span>
+        </nav>
+        <div class="hero-meta tabular">
+          <span class="cat-badge">美術館ガイド</span>
+          <time datetime="2026-12-14">公開・更新：2026年12月14日</time>
+        </div>
+        <h1 class="hero-title">東京国立博物館の混雑傾向・平成館と表慶館の回り方ガイド</h1>
       </div>
-      <h1>東京国立博物館の混雑傾向・平成館と表慶館の回り方ガイド</h1>
+    </div>
+  </div>
 
-      <p>
+  <main id="main-content" class="guide-main">
+    <div class="shell">
+      <article class="article-card">
+        <!-- 結論サマリーボックス -->
+        <section class="summary-box" aria-label="この記事の要点">
+          <p class="summary-heading">ここだけ見れば OK｜東京国立博物館（東博）攻略の 4 ポイント</p>
+          <ul class="summary-list">
+            <li>平成館は「大型特別展の入館待ち時間・展示替え」、表慶館は「日時指定枠・物販グッズ完売」が要チェック</li>
+          <li>開館直後（9:30〜11:00）は混みやすく、昼食時間帯や平日14〜15時台が比較的落ち着きやすい</li>
+          <li>休館日（原則月曜・祝日の場合は翌平日）と正門からの動線は展覧会ごとに事前確認が必要</li>
+          <li>コミヨソ東京国立博物館版では1ページ内で展示館タブを切り替えて確認できる</li>
+          </ul>
+          <div class="summary-actions">
+            <a class="cta-primary" href="https://tnm.komiyoso.com/">東京国立博物館 統合ページ（表慶館・平成館）を見る</a>
+            <a class="cta-secondary" href="/">全施設のライブ状況を見る</a>
+          </div>
+        </section>
+
+        <!-- 開閉式コンパクト目次 -->
+        <details class="toc-box" open>
+          <summary class="toc-summary">この記事の目次</summary>
+          <ol class="toc-list">
+            <li><a href="#sec-1">1. 平成館と表慶館（および本館）の混雑パターンの違い</a></li>
+            <li><a href="#sec-2">2. 曜日・時間帯・季節別の狙い目</a></li>
+            <li><a href="#sec-3">3. 来館前に確認したいポイント</a></li>
+            <li><a href="#sec-4">4. コミヨソ（東京国立博物館版）の活用方法</a></li>
+            <li><a href="#sec-5">5. よくある質問（FAQ）</a></li>
+            <li><a href="#sec-6">まとめ</a></li>
+          </ol>
+        </details>
+
+        <div class="article-body">
+          <p>
         上野恩賜公園の北側に広がる「東京国立博物館（東博）」は、日本最古の歴史を持つ国立博物館です。広大な敷地内に平成館・表慶館・本館・東洋館・法隆寺宝物館といった複数の展示館が集まっており、同時期に性質の異なる大型特別展や話題の企画展が並行開催されることも少なくありません。
       </p>
       <p>
         そのため東博では、<strong>「どの展示館の展覧会に行くか」</strong>によって押さえるべき混雑対策が大きく変わります。本ガイドでは平成館と表慶館の混雑パターンの違い、曜日・時間帯・季節ごとの狙い目、来館前チェック、そして<a href="https://tnm.komiyoso.com/">コミヨソ（東京国立博物館 会場常設サイト）</a>の活用法をまとめました。
       </p>
 
-      <div class="tip-box">
-        <p class="tip-title">この記事のポイント</p>
-        <ul class="tip-list">
-          <li>平成館は「大型特別展の入館待ち時間・展示替え」、表慶館は「日時指定枠・物販グッズ完売」が要チェック</li>
-          <li>開館直後（9:30〜11:00）は混みやすく、昼食時間帯や平日14〜15時台が比較的落ち着きやすい</li>
-          <li>休館日（原則月曜・祝日の場合は翌平日）と正門からの動線は展覧会ごとに事前確認が必要</li>
-          <li>コミヨソ東京国立博物館版では1ページ内で展示館タブを切り替えて確認できる</li>
-        </ul>
-      </div>
+          <!-- 独自SVG図解：東京国立博物館 平成館 vs 表慶館 混雑パターン比較図 -->
+          <figure class="diagram-card">
+            <figcaption class="diagram-title">
+              <span>東京国立博物館：平成館 vs 表慶館 混雑パターン比較図</span>
+              <span class="diagram-sub">展示館ごとの特徴を押さえて対策を分ける</span>
+            </figcaption>
+            <svg class="diagram-svg" viewBox="0 0 640 205" role="img" aria-label="東京国立博物館の平成館と表慶館、本館の混雑パターンの違いを示す比較図。平成館は開館直後の入館待ちと展示替え前後・終盤が混雑しやすい待ち時間型、表慶館は日時指定枠と観覧後の物販・グッズ完売監視が重要な企画展型、本館は常設展で比較的落ち着きやすい特徴を対比しています。">
+              <!-- 平成館 -->
+              <rect x="16" y="18" width="194" height="170" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+              <rect x="16" y="18" width="194" height="34" rx="12" fill="#c80000"/>
+              <rect x="16" y="40" width="194" height="12" fill="#c80000"/>
+              <text x="113" y="40" fill="#ffffff" font-size="12.5" font-weight="800" text-anchor="middle">平成館（大型特別展）</text>
+              <text x="113" y="74" fill="#991b1b" font-size="11.5" font-weight="800" text-anchor="middle">待ち時間・展示替え型</text>
+              <text x="113" y="98" fill="#334155" font-size="11" text-anchor="middle">・9:30〜11:00 入館列ピーク</text>
+              <text x="113" y="118" fill="#334155" font-size="11" text-anchor="middle">・国宝の展示替え前後が混雑</text>
+              <text x="113" y="138" fill="#334155" font-size="11" text-anchor="middle">・12時〜15時台が狙い目</text>
+              <text x="113" y="168" fill="#991b1b" font-size="11" font-weight="700" text-anchor="middle">例：源氏物語展（1/19〜）</text>
 
-      <h2>1. 平成館と表慶館（および本館）の混雑パターンの違い</h2>
+              <!-- 表慶館 -->
+              <rect x="223" y="18" width="194" height="170" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+              <rect x="223" y="18" width="194" height="34" rx="12" fill="#f57c00"/>
+              <rect x="223" y="40" width="194" height="12" fill="#f57c00"/>
+              <text x="320" y="40" fill="#ffffff" font-size="12.5" font-weight="800" text-anchor="middle">表慶館（企画・記念展）</text>
+              <text x="320" y="74" fill="#9a3412" font-size="11.5" font-weight="800" text-anchor="middle">日時指定枠・グッズ監視型</text>
+              <text x="320" y="98" fill="#334155" font-size="11" text-anchor="middle">・午前／午後枠の事前予約</text>
+              <text x="320" y="118" fill="#334155" font-size="11" text-anchor="middle">・物販エリア混雑＆品切れ</text>
+              <text x="320" y="138" fill="#334155" font-size="11" text-anchor="middle">・特典切替日の集中に注意</text>
+              <text x="320" y="168" fill="#9a3412" font-size="11" font-weight="700" text-anchor="middle">例：FF40周年展（1/8〜）</text>
+
+              <!-- 本館 -->
+              <rect x="430" y="18" width="194" height="170" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+              <rect x="430" y="18" width="194" height="34" rx="12" fill="#1976d2"/>
+              <rect x="430" y="40" width="194" height="12" fill="#1976d2"/>
+              <text x="527" y="40" fill="#ffffff" font-size="12.5" font-weight="800" text-anchor="middle">本館（総合文化展）</text>
+              <text x="527" y="74" fill="#1e40af" font-size="11.5" font-weight="800" text-anchor="middle">常設・ゆったり鑑賞型</text>
+              <text x="527" y="98" fill="#334155" font-size="11" text-anchor="middle">・長い入館列はできにくい</text>
+              <text x="527" y="118" fill="#334155" font-size="11" text-anchor="middle">・桜・GW・秋は窓口が賑わう</text>
+              <text x="527" y="138" fill="#334155" font-size="11" text-anchor="middle">・特別展ハシゴの合間に最適</text>
+              <text x="527" y="168" fill="#1e40af" font-size="11" font-weight="700" text-anchor="middle">通年開催（月曜休館）</text>
+            </svg>
+            <p class="diagram-caption">※正門から左手に表慶館、正面奥に本館、その左奥に平成館があります。同日ハシゴは1館90分〜2時間を目安に計画しましょう。</p>
+          </figure>
+
+          <h2 id="sec-1">1. 平成館と表慶館（および本館）の混雑パターンの違い</h2>
       <p>
         東京国立博物館の敷地内にある主要展示館は、それぞれ開催される展覧会の規模や入場方式が異なります。代表的な3つの展示館の特徴を比較表で整理しました。
       </p>
@@ -698,7 +282,7 @@
         このように、平成館の特別展では「何時に並べば待ち時間が短いか」、表慶館の企画展では「どの枠で入場し、お目当てのグッズや特典が揃っているか」という視点で準備すると、当日の満足度が大きく高まります。
       </p>
 
-      <h2>2. 曜日・時間帯・季節別の狙い目</h2>
+      <h2 id="sec-2">2. 曜日・時間帯・季節別の狙い目</h2>
       <p>
         東京国立博物館は上野公園の観光・行楽客の動きと連動しているため、曜日や時間帯に加えて季節ごとの来館傾向も意識しておくと安心です。
       </p>
@@ -718,14 +302,14 @@
         上野恩賜公園は3月下旬〜4月上旬のお花見シーズン、ゴールデンウィーク、そして秋の行楽シーズンに公園全体が大変賑わいます。これらの時期は最寄り駅（JR上野駅公園口・鶯谷駅南口など）から正門までの移動や構内の飲食スペースも混み合うため、通常期よりゆとりを持った移動計画がおすすめです。
       </p>
 
-      <h2>3. 来館前に確認したいポイント</h2>
+      <h2 id="sec-3">3. 来館前に確認したいポイント</h2>
       <ul class="feature-list">
         <li><strong>休館日と特別開館日の確認：</strong>東博の休館日は原則毎週月曜日ですが、月曜が祝日・休日の場合は開館し翌平日（火曜）が振替休館となるのが基本です。また、人気特別展の会期中は月曜特別開館日や変則休館日が設けられることもあるため、出発前に<a href="https://www.tnm.jp/" target="_blank" rel="noopener noreferrer">東京国立博物館公式サイト</a>の開館カレンダーを確認しましょう。</li>
         <li><strong>展覧会ごとのチケット・日時指定予約：</strong>平成館と表慶館で同時期に別の特別展が開催されている場合、チケットは展覧会ごとに別売となり、予約方式（事前購入必須か当日窓口販売ありか）も異なります。</li>
         <li><strong>正門からの動線とハシゴ鑑賞の計画：</strong>正門から入ると左手に表慶館、正面奥に本館、その左奥に平成館が位置しています。徒歩数分で移動できますが、大型展は1館あたり90分〜2時間ほどかかることが多いため、同日に2展を巡る場合は入場枠や休憩時間を十分に確保しておくと無理なく楽しめます。</li>
       </ul>
 
-      <h2>4. コミヨソ（東京国立博物館版）の活用方法</h2>
+      <h2 id="sec-4">4. コミヨソ（東京国立博物館版）の活用方法</h2>
       <p>
         <a href="https://tnm.komiyoso.com/">コミヨソ（東京国立博物館 会場常設サイト）</a>では、東博構内で開催される複数の特別展を1つのページにまとめ、上部の展示館タブから1タップで切り替えられるようにしています。
       </p>
@@ -734,7 +318,7 @@
         <li><strong>平成館タブ（<a href="https://tnm.komiyoso.com/?ex=genji">特別展「源氏物語 王朝のかがやき」</a>）：</strong>入場待ち時間・ショップ待ち時間のリアルタイム実測状況、日曜始まりの混雑予想カレンダー、時間帯別推移グラフ（推移グラフ／予想幅）、グッズ品切れポップアップをまとめてチェックできます。</li>
       </ul>
 
-      <h2>5. よくある質問（FAQ）</h2>
+      <h2 id="sec-5">5. よくある質問（FAQ）</h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary class="faq-summary">Q. 平成館と表慶館は同じ敷地内にありますか？同日にハシゴ鑑賞できますか？</summary>
@@ -765,63 +349,107 @@
         </details>
       </div>
 
-      <h2>まとめ</h2>
+      <h2 id="sec-6">まとめ</h2>
       <p>
         東京国立博物館を快適に巡るポイントは、<strong>「平成館（待ち時間型）と表慶館（グッズ・枠型）の違いを押さえる」「休館日・特別開館日・予約ルールを事前確認する」「会場常設サイトのタブ切替で最新状況をまとめて把握する」</strong>の3点です。上野公園の散策とあわせて、充実した博物館鑑賞をお楽しみください。
       </p>
+        </div>
+      </article>
 
-      <div class="cta-group">
-        <a class="cta-btn" href="https://tnm.komiyoso.com/">東京国立博物館 混雑予想・グッズ完売ウォッチを見る</a>
-        <a class="cta-btn is-secondary" href="/">コミヨソ トップページへ戻る</a>
-      </div>
-    </article>
+      <!-- 記事末尾アプリ誘導リッチカード -->
+      <section class="app-promo-card is-theme-tnm" aria-label="対応リアルタイムアプリ">
+        <div class="promo-top">
+          <svg class="promo-emblem" viewBox="0 0 56 56" aria-hidden="true">
+            <defs>
+              <linearGradient id="tnmPromoBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1b3f44"/>
+                <stop offset="100%" stop-color="#162e49"/>
+              </linearGradient>
+            </defs>
+            <rect width="56" height="56" fill="url(#tnmPromoBg)"/>
+            <path d="M8 23 L28 12 L48 23" fill="none" stroke="#e4c27a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 25 H44" stroke="#f3dc9b" stroke-width="1.8"/>
+            <line x1="16" y1="25" x2="16" y2="41" stroke="#ffffff" stroke-width="2.2"/>
+            <line x1="24" y1="25" x2="24" y2="41" stroke="#ffffff" stroke-width="2.2"/>
+            <line x1="32" y1="25" x2="32" y2="41" stroke="#ffffff" stroke-width="2.2"/>
+            <line x1="40" y1="25" x2="40" y2="41" stroke="#ffffff" stroke-width="2.2"/>
+            <rect x="10" y="41" width="36" height="3.2" rx="1" fill="#e4c27a"/>
+          </svg>
+          <div>
+            <h2 class="promo-title">東京国立博物館（東博）会場常設 統合ページ</h2>
+            <p class="promo-sub">表慶館（FF40周年展）・平成館（源氏物語展）を1タップ切替</p>
+          </div>
+        </div>
+        <div class="promo-body">
+          <p class="promo-desc">2027年1月開幕の2展覧会に対応。表慶館のグッズ完売・再入荷ウォッチと、平成館のリアルタイム待ち時間＆予想カレンダーを1ページで切り替えられます。</p>
+          <div class="promo-actions">
+            <a class="cta-primary" href="https://tnm.komiyoso.com/">東京国立博物館 統合ページを見る</a><a class="cta-secondary" href="https://tnm.komiyoso.com/?ex=ff40th">表慶館（FF40周年展）へ →</a>
+          </div>
+        </div>
+      </section>
 
-    <section class="card" aria-label="関連ページ">
-      <h2 class="related-title">あわせて読みたいページ</h2>
-      <ul class="related-list">
-        <li>
-          <a href="/guides/tobikan-guide">
-            <span>東京都美術館の混雑傾向・待ち時間回避ガイド</span>
-            <span aria-hidden="true">›</span>
+      <!-- 関連ガイド -->
+      <section class="related-section" aria-labelledby="related-heading">
+        <h2 class="related-heading" id="related-heading">あわせて読みたい攻略ガイド</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/guides/tobikan-guide">
+            <span class="related-cat">美術館ガイド</span>
+            <p class="related-title">東京都美術館の混雑傾向・待ち時間回避ガイド</p>
+            <span class="related-more">記事を読む →</span>
           </a>
-        </li>
-        <li>
-          <a href="/guides/museum-crowd-tips">
-            <span>美術展の混雑を避ける時間帯・曜日の選び方</span>
-            <span aria-hidden="true">›</span>
+          <a class="related-card" href="/guides/museum-crowd-tips">
+            <span class="related-cat">混雑回避ノウハウ</span>
+            <p class="related-title">美術展の混雑を避ける時間帯・曜日の選び方</p>
+            <span class="related-more">記事を読む →</span>
           </a>
-        </li>
-        <li>
-          <a href="/guides/orsay-guide">
-            <span>東京都美術館「オルセー美術館展」待ち時間対策ガイド</span>
-            <span aria-hidden="true">›</span>
+          <a class="related-card" href="/guides/orsay-guide">
+            <span class="related-cat">展覧会ガイド</span>
+            <p class="related-title">東京都美術館「オルセー美術館展」待ち時間対策ガイド</p>
+            <span class="related-more">記事を読む →</span>
           </a>
-        </li>
-        <li>
-          <a href="/about">
-            <span>コミヨソの予測の仕組みを知る</span>
-            <span aria-hidden="true">›</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <p class="footer-note">
-      コミヨソは個人運営の非公式サービスです。開館時間・休館日・チケット・展覧会の最新情報は
-      <a href="https://www.tnm.jp/" target="_blank" rel="noopener noreferrer">東京国立博物館公式サイト</a>
-      をご確認ください。
-    </p>
-    <nav class="footer-nav" aria-label="フッターナビゲーション">
-      <a href="/">トップページ</a>
-      <a href="/about">予測の仕組み</a>
-      <a href="/privacy">プライバシーポリシー</a>
-      <a href="/contact">お問い合わせ</a>
-    </nav>
-    <p class="footer-copy">© KOMIYOSO</p>
-  </footer>
+  <!-- 統一フッター -->
+  <footer class="site-footer">
+    <div class="shell footer-stack">
+      <section class="support-card" aria-label="開発者応援">
+        <div class="support-copy">
+          <h2 class="support-title">コミヨソの開発・サーバー運営を応援する</h2>
+          <p class="support-desc">コミヨソは個人で開発・無料公開しています。「おでかけの参考になった！」と思っていただけたら、OFUSE から応援メッセージをいただけると励みになります。</p>
+        </div>
+        <a class="ofuse-btn" href="https://ofuse.me/komiyoso" target="_blank" rel="noopener noreferrer">OFUSEで応援する ↗</a>
+      </section>
 
-</div>
+      <section class="ad-section" aria-label="広告">
+        <div class="ad-label">スポンサーリンク</div>
+        <div class="ad-slot">
+          <ins class="adsbygoogle"
+               style="display:block; min-height:100px;"
+               data-ad-client="ca-pub-1386705825630450"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+      </section>
+
+      <div class="footer-meta">
+        <p class="footer-note">
+          コミヨソは個人運営の非公式サービスです。開館時間・休館日・チケット・展覧会の最新情報は
+      <a href="https://www.tnm.jp/" target="_blank" rel="noopener noreferrer">東京国立博物館公式サイト</a>
+      をご確認ください。 天気予報データは気象庁の公開情報をもとにしています。
+        </p>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="/">トップページ</a>
+          <a href="/about">予測の仕組み</a>
+          <a href="/privacy">プライバシーポリシー</a>
+          <a href="/contact">お問い合わせ</a>
+        </nav>
+        <p class="footer-copy">© KOMIYOSO</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
