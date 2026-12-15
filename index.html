@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>コミヨソ｜テーマパーク・美術展の混雑予想＆リアルタイム待ち時間</title>
-  <meta name="description" content="コミヨソはよみうりランド・サンリオピューロランド・オルセー美術館展のリアルタイム待ち時間、14日間混雑予想カレンダー、館内案内図を整理する個人運営の無料Webサービスです。">
+  <meta name="description" content="コミヨソはよみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展のリアルタイム待ち時間、14日間混雑予想カレンダー、館内案内図を整理する個人運営の無料Webサービスです。">
   <link rel="canonical" href="https://komiyoso.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://komiyoso.com/">
   <meta property="og:title" content="コミヨソ｜テーマパーク・美術展の混雑予想＆リアルタイム待ち時間">
-  <meta property="og:description" content="よみうりランド・サンリオピューロランド・オルセー美術館展のリアルタイム待ち時間と14日間混雑予想カレンダーをひとまとめに。">
+  <meta property="og:description" content="よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展のリアルタイム待ち時間と14日間混雑予想カレンダーをひとまとめに。">
   <meta property="og:site_name" content="コミヨソ">
   <meta name="theme-color" content="#1a365d">
   <link rel="icon" href="/komiyoso_icon.png?v=2" type="image/png">
@@ -23,7 +23,7 @@
     "@type": "WebSite",
     "name": "コミヨソ",
     "url": "https://komiyoso.com/",
-    "description": "よみうりランド・サンリオピューロランド・オルセー美術館展などのリアルタイム待ち時間、14日間混雑予想カレンダー、館内案内図を整理する個人運営の非公式ポータルサイト。"
+    "description": "よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展などのリアルタイム待ち時間、14日間混雑予想カレンダー、館内案内図を整理する個人運営の非公式ポータルサイト。"
   }
   </script>
   <style>
@@ -290,8 +290,27 @@
 
     .card-top {
       display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-top-text {
+      display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .facility-emblem {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(217, 169, 56, 0.72);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+      background: #0f172a;
     }
 
     .card-name {
@@ -810,10 +829,6 @@
     }
 
     @media (min-width: 980px) {
-      .facility-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
       .reading-grid {
         grid-template-columns: 1.3fr 1fr;
         gap: 24px;
@@ -858,8 +873,11 @@
           <!-- テーマパーク（通年）1：よみうりランド -->
           <article class="facility-card" id="card-yomiuriland" data-genre="park" data-facility="yomiuriland">
             <div class="card-top">
-              <h3 class="card-name">よみうりランド</h3>
-              <p class="card-meta">テーマパーク（通年） ｜ 東京都稲城市・川崎市</p>
+              <img class="facility-emblem" src="./icon/yomiuri_emblem.webp" alt="" width="56" height="56" decoding="async">
+              <div class="card-top-text">
+                <h3 class="card-name">よみうりランド</h3>
+                <p class="card-meta">テーマパーク（通年） ｜ 東京都稲城市・川崎市</p>
+              </div>
             </div>
             <div class="live-status-slot" data-status-slot="yomiuriland" aria-live="polite" aria-busy="true">
               <span class="status-skeleton" aria-hidden="true"></span>
@@ -876,8 +894,11 @@
           <!-- テーマパーク（通年）2：サンリオピューロランド -->
           <article class="facility-card" id="card-puroland" data-genre="park" data-facility="puroland">
             <div class="card-top">
-              <h3 class="card-name">サンリオピューロランド</h3>
-              <p class="card-meta">テーマパーク（通年） ｜ 東京都多摩市・完全屋内</p>
+              <img class="facility-emblem" src="./icon/puroland_emblem.webp" alt="" width="56" height="56" decoding="async">
+              <div class="card-top-text">
+                <h3 class="card-name">サンリオピューロランド</h3>
+                <p class="card-meta">テーマパーク（通年） ｜ 東京都多摩市・完全屋内</p>
+              </div>
             </div>
             <div class="live-status-slot" data-status-slot="puroland" aria-live="polite" aria-busy="true">
               <span class="status-skeleton" aria-hidden="true"></span>
@@ -891,11 +912,34 @@
             </div>
           </article>
 
+          <!-- テーマパーク（通年）3：富士急ハイランド -->
+          <article class="facility-card" id="card-fujiq" data-genre="park" data-facility="fujiq">
+            <div class="card-top">
+              <img class="facility-emblem" src="./icon/fujiq_emblem.webp" alt="" width="56" height="56" decoding="async">
+              <div class="card-top-text">
+                <h3 class="card-name">富士急ハイランド</h3>
+                <p class="card-meta">テーマパーク（通年） ｜ 山梨県富士吉田市</p>
+              </div>
+            </div>
+            <div class="live-status-slot" data-status-slot="fujiq" aria-live="polite" aria-busy="true">
+              <span class="status-skeleton" aria-hidden="true"></span>
+              <span class="sr-only">混雑状況を確認中</span>
+            </div>
+            <p class="card-summary">
+              リアルタイム待ち時間・園内マップ・天候連動混雑予想
+            </p>
+            <div class="card-actions">
+              <a class="cta-primary" href="https://fujiq.komiyoso.com/">混雑予想を見る</a>
+            </div>
+          </article>
+
           <!-- 美術展（期間限定）：オルセー美術館展 -->
           <article class="facility-card" id="card-orsay" data-genre="museum" data-facility="orsay">
             <div class="card-top">
-              <h3 class="card-name">オルセー美術館展</h3>
-              <p class="card-meta tabular">美術展（期間限定） ｜ 東京都美術館 〜2027/3/28</p>
+              <div class="card-top-text">
+                <h3 class="card-name">オルセー美術館展</h3>
+                <p class="card-meta tabular">美術展（期間限定） ｜ 東京都美術館 〜2027/3/28</p>
+              </div>
             </div>
             <div class="live-status-slot" data-status-slot="orsay" aria-live="polite" aria-busy="true">
               <span class="status-skeleton" aria-hidden="true"></span>
@@ -962,6 +1006,19 @@
         <div class="reading-block">
           <h2 class="section-heading">お知らせ・ガイド</h2>
           <ul class="guide-list">
+            <li class="guide-item">
+              <a class="guide-link" href="#card-fujiq" data-reset-filter>
+                <span class="guide-main">
+                  <span class="guide-meta">
+                    <time class="tabular" datetime="2026-12-15">2026.12.15</time>
+                    <span class="guide-kind">お知らせ</span>
+                  </span>
+                  <span class="guide-title">富士急ハイランドのリアルタイム待ち時間・混雑予想サイトを公開しました</span>
+                </span>
+                <span class="guide-arrow" aria-hidden="true">›</span>
+              </a>
+            </li>
+
             <li class="guide-item">
               <a class="guide-link" href="/guides/tnm-guide">
                 <span class="guide-main">
@@ -1141,6 +1198,7 @@
       const R2_ENDPOINTS = [
         { key: "yomiuriland", type: "park", url: "https://data.komiyoso.com/yomiuriland/forecast.json", fallback: "リアルタイム待ち時間・14日間予想" },
         { key: "puroland", type: "park", url: "https://data.komiyoso.com/puroland/forecast.json", fallback: "リアルタイム待ち時間・雨天連動予想" },
+        { key: "fujiq", type: "park", url: "https://data.komiyoso.com/fujiq/forecast.json", fallback: "リアルタイム待ち時間・園内マップ・14日間予想" },
         { key: "orsay", type: "orsay", url: "https://data.komiyoso.com/forecast.json", fallback: "入場＆ショップ待ち時間・14日間予想" }
       ];
 
