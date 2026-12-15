@@ -1198,7 +1198,13 @@
       const R2_ENDPOINTS = [
         { key: "yomiuriland", type: "park", url: "https://data.komiyoso.com/yomiuriland/forecast.json", fallback: "リアルタイム待ち時間・14日間予想" },
         { key: "puroland", type: "park", url: "https://data.komiyoso.com/puroland/forecast.json", fallback: "リアルタイム待ち時間・雨天連動予想" },
-        { key: "fujiq", type: "park", url: "https://data.komiyoso.com/fujiq/forecast.json", fallback: "リアルタイム待ち時間・園内マップ・14日間予想" },
+        {
+          key: "fujiq",
+          type: "parks",
+          url: "https://data.komiyoso.com/fujiq/forecast.json",
+          latestUrl: "https://data.komiyoso.com/fujiq/latest.json",
+          fallback: "リアルタイム待ち時間・園内マップ・14日間予想"
+        },
         { key: "orsay", type: "orsay", url: "https://data.komiyoso.com/forecast.json", fallback: "入場＆ショップ待ち時間・14日間予想" }
       ];
 
@@ -1335,6 +1341,104 @@
         return { level: 0, text: prefix };
       }
 
+      function parseHmToMin(hm) {
+        if (typeof hm !== "string") return null;
+        const m = hm.match(/^(\d{1,2}):(\d{2})$/);
+        if (!m) return null;
+        return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      }
+
+      // parks-v1.1 形式（富士急ハイランド：forecast.json の days[] ＋ latest.json の items[]）向け判定
+      function buildParksSummary(forecastData, latestData, jst) {
+        const CROWD_LABELS = { 1: "空いている", 2: "やや混雑", 3: "混雑", 4: "大混雑" };
+        const days = forecastData && Array.isArray(forecastData.days) ? forecastData.days : [];
+        const todayDay = days.find((d) => d && d.date === jst.dateStr) || null;
+
+        if (todayDay && todayDay.is_closed) {
+          return { level: 0, text: "本日は休園日" };
+        }
+
+        const openMin = parseHmToMin(todayDay && (todayDay.open_time || todayDay.open_jst)) ?? (9 * 60);
+        const closeMin = parseHmToMin(todayDay && (todayDay.close_time || todayDay.close_jst)) ?? (17 * 60);
+        const isBeforeOpen = jst.minutes < openMin;
+        const isAfterClose = jst.minutes >= closeMin;
+
+        const observedAt = String(
+          (latestData && (latestData.observed_at_jst || latestData.fetched_at_jst)) || ""
+        );
+        const isTodayLatest = observedAt.startsWith(jst.dateStr);
+        const items = latestData && Array.isArray(latestData.items) ? latestData.items : [];
+        const openWaits = items
+          .filter((it) => {
+            if (!it || typeof it.wait_min !== "number" || !Number.isFinite(it.wait_min) || it.wait_min < 0) {
+              return false;
+            }
+            if (it.status === "open") return true;
+            return it.raw_status === "OPERATING" && it.status !== "suspended" && it.status !== "out_of_hours";
+          })
+          .map((it) => it.wait_min);
+
+        if (!isAfterClose && isTodayLatest && openWaits.length > 0) {
+          const avgWait = openWaits.reduce((sum, v) => sum + v, 0) / openWaits.length;
+          const roundedAvg = Math.round(avgWait);
+          const timePart = formatTimePart(observedAt);
+
+          // level_thresholds（上位5施設平均基準）で4段階混雑レベルを算出
+          const sortedDesc = openWaits.slice().sort((a, b) => b - a);
+          const topSlice = sortedDesc.slice(0, Math.min(5, sortedDesc.length));
+          const topAvg = topSlice.reduce((sum, v) => sum + v, 0) / topSlice.length;
+          const thresholds =
+            forecastData && Array.isArray(forecastData.level_thresholds) && forecastData.level_thresholds.length === 3
+              ? forecastData.level_thresholds
+              : [25, 50, 80];
+          const liveLevel =
+            topAvg < thresholds[0] ? 1 : topAvg < thresholds[1] ? 2 : topAvg < thresholds[2] ? 3 : 4;
+
+          if (avgWait < 5) {
+            return {
+              level: liveLevel,
+              text: timePart
+                ? `ほぼ待ちなし（15分未満中心・${timePart}現在）`
+                : "ほぼ待ちなし（15分未満中心）"
+            };
+          }
+
+          const label = CROWD_LABELS[liveLevel] || "";
+          const suffix = timePart ? `（${timePart}現在）` : "";
+          return {
+            level: liveLevel,
+            text: `現在 ${label}・平均${roundedAvg}分${suffix}`
+          };
+        }
+
+        if (isBeforeOpen) {
+          if (todayDay && todayDay.level >= 1) {
+            const lv = Math.min(4, Math.max(1, Number(todayDay.level)));
+            const label = CROWD_LABELS[lv] || "";
+            const avgPart =
+              todayDay.park_mean_wait != null ? `・平均${Math.round(Number(todayDay.park_mean_wait))}分` : "";
+            return {
+              level: lv,
+              text: `開園前｜本日予想 ${label}${avgPart}`
+            };
+          }
+          return { level: 0, text: "開園前" };
+        }
+
+        if (!isAfterClose && todayDay && todayDay.level >= 1) {
+          const lv = Math.min(4, Math.max(1, Number(todayDay.level)));
+          const label = CROWD_LABELS[lv] || "";
+          const avgPart =
+            todayDay.park_mean_wait != null ? `・平均${Math.round(Number(todayDay.park_mean_wait))}分` : "";
+          return {
+            level: lv,
+            text: `本日予想 ${label}${avgPart}`
+          };
+        }
+
+        return { level: 0, text: "営業時間外" };
+      }
+
       function buildOrsaySummary(data, jst) {
         const latest = data.latest || {};
         const forecasts = Array.isArray(data.forecasts) ? data.forecasts : [];
@@ -1390,15 +1494,36 @@
         const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
         const timerId = controller ? window.setTimeout(() => controller.abort(), 4000) : null;
 
-        fetch(entry.url, {
-          cache: "no-cache",
-          mode: "cors",
-          signal: controller ? controller.signal : undefined
-        })
-          .then((res) => {
+        const fetchJson = (targetUrl) =>
+          fetch(targetUrl, {
+            cache: "no-cache",
+            mode: "cors",
+            signal: controller ? controller.signal : undefined
+          }).then((res) => {
             if (!res.ok) throw new Error("status");
             return res.json();
-          })
+          });
+
+        if (entry.type === "parks" && entry.latestUrl) {
+          Promise.all([
+            fetchJson(entry.url).catch(() => null),
+            fetchJson(entry.latestUrl).catch(() => null)
+          ])
+            .then(([forecastData, latestData]) => {
+              if (!forecastData && !latestData) throw new Error("both_failed");
+              const summary = buildParksSummary(forecastData, latestData, jstNow);
+              renderStatus(slot, summary.level, summary.text);
+            })
+            .catch(() => {
+              renderStatus(slot, 0, entry.fallback);
+            })
+            .finally(() => {
+              if (timerId !== null) window.clearTimeout(timerId);
+            });
+          return;
+        }
+
+        fetchJson(entry.url)
           .then((data) => {
             const summary = entry.type === "orsay"
               ? buildOrsaySummary(data, jstNow)
