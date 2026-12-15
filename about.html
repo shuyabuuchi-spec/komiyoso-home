@@ -1,195 +1,295 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>予測の仕組み｜コミヨソ</title>
-  <meta name="description"
-        content="コミヨソの混雑予想の仕組み、利用データ、予測の特徴と注意点を紹介します。">
+  <meta name="description" content="コミヨソの混雑予想の仕組み、利用データ、予測の特徴と注意点を紹介します。">
   <link rel="canonical" href="https://komiyoso.com/about">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://komiyoso.com/about">
+  <meta property="og:title" content="予測の仕組み｜コミヨソ">
+  <meta property="og:description" content="コミヨソの混雑予想の仕組み、利用データ、予測の特徴と注意点を紹介します。">
+  <meta property="og:site_name" content="コミヨソ">
+  <meta name="theme-color" content="#1a365d">
   <link rel="icon" href="/komiyoso_icon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="/komiyoso_icon.png?v=2">
+  <link rel="stylesheet" href="/guides/guide.css">
   <meta name="google-adsense-account" content="ca-pub-1386705825630450">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1386705825630450"
        crossorigin="anonymous"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #f4f8fb;
-      color: #27394d;
-      font-family: system-ui, sans-serif;
-      line-height: 1.8;
-    }
-    .container {
-      max-width: 800px;
-      margin: auto;
-      padding: 20px 16px;
-    }
-    header {
-      text-align: center;
-      padding: 28px 12px;
-    }
-    h1 { font-size: 27px; }
-    h2 { font-size: 21px; }
-    .card {
-      background: white;
-      padding: 24px;
-      margin-bottom: 20px;
-      border-radius: 18px;
-      box-shadow: 0 2px 10px #1734540c;
-    }
-    a { color: #2367a0; }
-    footer {
-      text-align: center;
-      padding: 24px 8px;
-      font-size: 13px;
-    }
-  </style>
 </head>
 <body>
-<div class="container">
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
 
-  <header>
-    <h1>コミヨソの予測の仕組み</h1>
-    <p>混雑予想はどのように作られる？</p>
-  </header>
+  <!-- 統一ヒーローヘッダー -->
+  <div class="guide-hero">
+    <svg class="hero-pattern" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#ffffff" stroke-width="1.2">
+        <path d="M-80 260 C180 170 380 300 640 200 C880 110 1040 220 1280 120" opacity="0.4"/>
+        <path d="M-80 200 C200 110 410 240 670 140 C910 50 1060 160 1280 65" opacity="0.28"/>
+        <circle cx="980" cy="60" r="120" opacity="0.18"/>
+        <circle cx="980" cy="60" r="76" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <header class="site-header">
+        <div class="shell header-inner">
+          <a class="brand-link" href="/" aria-label="コミヨソ トップページ">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+              <path d="M7 21 L13 15 L17.5 18.5 L24.5 10.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24.5" cy="10.5" r="2.2" fill="#7dd3fc"/>
+            </svg>
+            <span class="brand-wordmark">コミヨソ</span>
+          </a>
+          <nav class="header-nav" aria-label="サイト案内">
+            <a href="/">トップ</a>
+            <a href="/#guides">攻略ガイド</a>
+          </nav>
+        </div>
+      </header>
 
-  <main>
-    <section class="card">
-      <h2>コミヨソとは</h2>
-      <p>
-        コミヨソは、美術展やイベントなどの
-        混雑状況をデータから分析し、
-        来場する日や時間帯を選ぶための
-        参考情報を提供するサービスです。
-      </p>
-      <p>
-        現在は東京都美術館の「オルセー美術館展」をはじめ、
-        東京国立博物館で開催される「FF40周年記念展 終わりなきファンタジーの世界」
-        および特別展「源氏物語 王朝のかがやき」の混雑予想・
-        グッズ完売／再入荷情報を提供しています。
-      </p>
-    </section>
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span class="breadcrumb-sep" aria-hidden="true">›</span>
+          <span class="breadcrumb-current" aria-current="page">予測の仕組み</span>
+        </nav>
+        <div class="hero-meta">
+          <span class="cat-badge">サービス案内</span>
+          <span>混雑予想はどのように作られる？</span>
+        </div>
+        <h1 class="hero-title">コミヨソの予測の仕組み</h1>
+      </div>
+    </div>
+  </div>
 
-    <section class="card">
-      <h2>1. 実測データの収集</h2>
-      <p>
-        展覧会の公式Xアカウントが
-        公開している待ち時間情報を参考に、
-        日付・時刻・待ち時間を記録しています。
-      </p>
-      <p>
-        投稿された時間ではなく、
-        投稿本文に記載された観測時刻を
-        優先して利用します。
-      </p>
-    </section>
+  <main id="main-content" class="guide-main">
+    <div class="shell">
+      <article class="article-card">
+        <!-- 独自SVG図解：データ収集 → 独自モデル予測 → スマホ即答（ミニコアラ付き） -->
+        <figure class="diagram-card" style="margin-top: 0;">
+          <figcaption class="diagram-title">
+            <span>コミヨソの予測フロー（データ収集 → 独自モデル → スマホ即答）</span>
+            <span class="diagram-sub">実測と天候から自動更新</span>
+          </figcaption>
+          <svg class="diagram-svg" viewBox="0 0 640 195" role="img" aria-label="コミヨソの混雑予想フロー図。1.公式データの定期収集、2.直近重視の加重平均と気象庁天気予報による独自モデル予測、3.スマホ片手で即答できる混雑カレンダーと待ち時間表示の3ステップを示しています。">
+            <!-- Step 1 -->
+            <rect x="16" y="24" width="182" height="148" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+            <rect x="16" y="24" width="182" height="32" rx="12" fill="#1976d2"/>
+            <rect x="16" y="44" width="182" height="12" fill="#1976d2"/>
+            <text x="107" y="45" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">1. 実測データ収集</text>
+            <text x="107" y="80" fill="#1e293b" font-size="11.5" font-weight="700" text-anchor="middle">公式待ち時間＆告知</text>
+            <text x="107" y="102" fill="#526071" font-size="11" text-anchor="middle">観測時刻を優先記録</text>
+            <text x="107" y="120" fill="#526071" font-size="11" text-anchor="middle">休館・受付終了を分離</text>
+            <text x="107" y="150" fill="#1e40af" font-size="11" font-weight="700" text-anchor="middle">定期自動バッチ</text>
 
-    <section class="card">
-      <h2>2. 過去の混雑傾向を分析</h2>
-      <p>
-        曜日や時間帯ごとに、
-        過去の待ち時間を分析します。
-      </p>
-      <p>
-        最近の実測情報ほど重視する
-        重み付け計算を使用し、
-        混雑傾向の変化に対応します。
-      </p>
-    </section>
+            <!-- 矢印1 -->
+            <path d="M 203 98 H 222 M 216 92 L 223 98 L 216 104" fill="none" stroke="#1a365d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <section class="card">
-      <h2>3. 天候や季節を考慮</h2>
-      <p>
-        気象庁の天気予報を参考に、
-        雨や雪などの天候による影響を
-        予測に反映します。
-      </p>
-      <p>
-        さらに、休日や会期の進行状況なども
-        考慮して混雑を予想します。
-      </p>
-    </section>
+            <!-- Step 2 -->
+            <rect x="229" y="24" width="182" height="148" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+            <rect x="229" y="24" width="182" height="32" rx="12" fill="#2e6f5e"/>
+            <rect x="229" y="44" width="182" height="12" fill="#2e6f5e"/>
+            <text x="320" y="45" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">2. 独自モデル予測</text>
+            <text x="320" y="80" fill="#1e293b" font-size="11.5" font-weight="700" text-anchor="middle">直近重視の重み付け</text>
+            <text x="320" y="102" fill="#526071" font-size="11" text-anchor="middle">曜日・時間帯・会期傾向</text>
+            <text x="320" y="120" fill="#526071" font-size="11" text-anchor="middle">気象庁の天気予報を反映</text>
+            <text x="320" y="150" fill="#14532d" font-size="11" font-weight="700" text-anchor="middle">当日実測で自動補正</text>
 
-    <section class="card">
-      <h2>4. 実測データによる予測の修正</h2>
-      <p>
-        実際の待ち時間と予測結果を比較し、
-        その差を次回以降の予測に
-        反映しています。
-      </p>
-      <p>
-        当日の最新情報によっても、
-        予測値を補正する仕組みがあります。
-      </p>
-    </section>
+            <!-- 矢印2 -->
+            <path d="M 416 98 H 435 M 429 92 L 436 98 L 429 104" fill="none" stroke="#1a365d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <section class="card">
-      <h2>5. グッズ完売・再入荷情報の整理</h2>
-      <p>
-        各展覧会の公式Xアカウントで発信される
-        グッズの完売・一時品切れ・再入荷・事後通販などの
-        告知ポストを自動分類し、商品ごとに最新の状況を整理しています。
-      </p>
-      <p>
-        公式告知に基づく参考情報であり、
-        店頭の全商品のリアルタイム在庫を保証するものではありません。
-      </p>
-    </section>
+            <!-- Step 3（ミニコアラワンポイント付き） -->
+            <rect x="442" y="24" width="182" height="148" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="442" y="24" width="182" height="32" rx="12" fill="#1a365d"/>
+            <rect x="442" y="44" width="182" height="12" fill="#1a365d"/>
+            <text x="533" y="45" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">3. スマホ即答表示</text>
+            <!-- ミニコアラ -->
+            <g transform="translate(509, 64)">
+              <circle cx="10" cy="14" r="5" fill="#c3ccd6" stroke="#1a365d" stroke-width="1.6"/>
+              <circle cx="38" cy="14" r="5" fill="#c3ccd6" stroke="#1a365d" stroke-width="1.6"/>
+              <ellipse cx="24" cy="17" rx="10" ry="8.5" fill="#c3ccd6" stroke="#1a365d" stroke-width="1.6"/>
+              <path d="M16 10 C15 7 18 5 21 6.5 C23 3.5 28 3.5 29 6.5 C32 5 34 8 32 10 Z" fill="#ffffff" stroke="#1a365d" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="20.5" cy="16.5" r="1.2" fill="#1a365d"/>
+              <circle cx="27.5" cy="16.5" r="1.2" fill="#1a365d"/>
+              <ellipse cx="24" cy="18" rx="2.2" ry="2.8" fill="#1a365d"/>
+            </g>
+            <text x="533" y="114" fill="#1e293b" font-size="11.5" font-weight="700" text-anchor="middle">4段階カラーでひと目</text>
+            <text x="533" y="134" fill="#526071" font-size="11" text-anchor="middle">カレンダー・時間帯グラフ</text>
+            <g transform="translate(495, 146)">
+              <circle cx="10" cy="6" r="5" fill="#1976d2"/>
+              <circle cx="28" cy="6" r="5" fill="#009944"/>
+              <circle cx="46" cy="6" r="5" fill="#f57c00"/>
+              <circle cx="64" cy="6" r="5" fill="#c80000"/>
+            </g>
+          </svg>
+        </figure>
 
-    <section class="card">
-      <h2>6. 予測の精度と限界</h2>
-      <p>
-        コミヨソの予測は統計的な推定であり、
-        実際の待ち時間を保証するものでは
-        ありません。
-      </p>
-      <p>
-        天候、来場者数、展示運営の変更、
-        突発的なイベントなどによって
-        大きな誤差が生じる場合があります。
-      </p>
-      <p>
-        データの蓄積状況によっても
-        予測精度は変化します。
-        来場前には公式情報もご確認ください。
-      </p>
-    </section>
+        <!-- 目次 -->
+        <details class="toc-box">
+          <summary class="toc-summary">このページの目次</summary>
+          <ol class="toc-list">
+            <li><a href="#about-intro">コミヨソとは</a></li>
+            <li><a href="#sec-1">1. 実測データの収集</a></li>
+            <li><a href="#sec-2">2. 過去の混雑傾向を分析</a></li>
+            <li><a href="#sec-3">3. 天候や季節を考慮</a></li>
+            <li><a href="#sec-4">4. 実測データによる予測の修正</a></li>
+            <li><a href="#sec-5">5. グッズ完売・再入荷情報の整理</a></li>
+            <li><a href="#sec-6">6. 予測の精度と限界</a></li>
+            <li><a href="#sec-source">データの出典</a></li>
+          </ol>
+        </details>
 
-    <section class="card">
-      <h2>データの出典</h2>
-      <p>
-        待ち時間・グッズ告知情報（各展覧会公式Xアカウント）：<br>
-        ・オルセー美術館展：
-        <a href="https://x.com/orsay_annai" target="_blank" rel="noopener noreferrer">@orsay_annai</a> ／
-        <a href="https://x.com/orsay2026_27" target="_blank" rel="noopener noreferrer">@orsay2026_27</a><br>
-        ・FF40周年記念展：
-        <a href="https://x.com/FF40th_EXHIB" target="_blank" rel="noopener noreferrer">@FF40th_EXHIB</a><br>
-        ・特別展「源氏物語 王朝のかがやき」：
-        <a href="https://x.com/genji_kagayaki" target="_blank" rel="noopener noreferrer">@genji_kagayaki</a>
-      </p>
-      <p>
-        気象情報：
-        <a href="https://www.jma.go.jp/" target="_blank" rel="noopener noreferrer">
-          気象庁
-        </a>
-      </p>
-      <p>
-        予測値はコミヨソが独自に計算した
-        ものであり、展覧会主催者や美術館が
-        発表する公式予測ではありません。
-      </p>
-    </section>
+        <div class="article-body">
+          <h2 id="about-intro">コミヨソとは</h2>
+          <p>
+            コミヨソは、美術展やイベントなどの
+            混雑状況をデータから分析し、
+            来場する日や時間帯を選ぶための
+            参考情報を提供するサービスです。
+          </p>
+          <p>
+            現在は東京都美術館の「オルセー美術館展」をはじめ、
+            東京国立博物館で開催される「FF40周年記念展 終わりなきファンタジーの世界」
+            および特別展「源氏物語 王朝のかがやき」の混雑予想・
+            グッズ完売／再入荷情報を提供しています。
+          </p>
+
+          <h2 id="sec-1">1. 実測データの収集</h2>
+          <p>
+            展覧会の公式Xアカウントが
+            公開している待ち時間情報を参考に、
+            日付・時刻・待ち時間を記録しています。
+          </p>
+          <p>
+            投稿された時間ではなく、
+            投稿本文に記載された観測時刻を
+            優先して利用します。
+          </p>
+
+          <h2 id="sec-2">2. 過去の混雑傾向を分析</h2>
+          <p>
+            曜日や時間帯ごとに、
+            過去の待ち時間を分析します。
+          </p>
+          <p>
+            最近の実測情報ほど重視する
+            重み付け計算を使用し、
+            混雑傾向の変化に対応します。
+          </p>
+
+          <h2 id="sec-3">3. 天候や季節を考慮</h2>
+          <p>
+            気象庁の天気予報を参考に、
+            雨や雪などの天候による影響を
+            予測に反映します。
+          </p>
+          <p>
+            さらに、休日や会期の進行状況なども
+            考慮して混雑を予想します。
+          </p>
+
+          <h2 id="sec-4">4. 実測データによる予測の修正</h2>
+          <p>
+            実際の待ち時間と予測結果を比較し、
+            その差を次回以降の予測に
+            反映しています。
+          </p>
+          <p>
+            当日の最新情報によっても、
+            予測値を補正する仕組みがあります。
+          </p>
+
+          <h2 id="sec-5">5. グッズ完売・再入荷情報の整理</h2>
+          <p>
+            各展覧会の公式Xアカウントで発信される
+            グッズの完売・一時品切れ・再入荷・事後通販などの
+            告知ポストを自動分類し、商品ごとに最新の状況を整理しています。
+          </p>
+          <p>
+            公式告知に基づく参考情報であり、
+            店頭の全商品のリアルタイム在庫を保証するものではありません。
+          </p>
+
+          <h2 id="sec-6">6. 予測の精度と限界</h2>
+          <div class="tip-box is-warn">
+            <p class="tip-title">ご利用にあたっての目安</p>
+            <p>
+              コミヨソの予測は統計的な推定であり、
+              実際の待ち時間を保証するものではありません。
+              天候、来場者数、展示運営の変更、突発的なイベントなどによって大きな誤差が生じる場合があります。
+              データの蓄積状況によっても予測精度は変化します。来場前には公式情報もご確認ください。
+            </p>
+          </div>
+
+          <h2 id="sec-source">データの出典</h2>
+          <p>
+            待ち時間・グッズ告知情報（各展覧会公式Xアカウント）：<br>
+            ・オルセー美術館展：
+            <a href="https://x.com/orsay_annai" target="_blank" rel="noopener noreferrer">@orsay_annai</a> ／
+            <a href="https://x.com/orsay2026_27" target="_blank" rel="noopener noreferrer">@orsay2026_27</a><br>
+            ・FF40周年記念展：
+            <a href="https://x.com/FF40th_EXHIB" target="_blank" rel="noopener noreferrer">@FF40th_EXHIB</a><br>
+            ・特別展「源氏物語 王朝のかがやき」：
+            <a href="https://x.com/genji_kagayaki" target="_blank" rel="noopener noreferrer">@genji_kagayaki</a>
+          </p>
+          <p>
+            気象情報：
+            <a href="https://www.jma.go.jp/" target="_blank" rel="noopener noreferrer">気象庁</a>
+          </p>
+          <p>
+            予測値はコミヨソが独自に計算した
+            ものであり、展覧会主催者や美術館が
+            発表する公式予測ではありません。
+          </p>
+        </div>
+
+        <div class="summary-actions" style="margin-top: 24px;">
+          <a class="cta-primary" href="/">コミヨソ トップページへ戻る</a>
+          <a class="cta-secondary" href="/contact">お問い合わせページへ</a>
+        </div>
+      </article>
+    </div>
   </main>
 
-  <footer>
-    <a href="/">トップページへ戻る</a>
-    <p>© KOMIYOSO</p>
-  </footer>
+  <!-- 統一フッター -->
+  <footer class="site-footer">
+    <div class="shell footer-stack">
+      <section class="support-card" aria-label="開発者応援">
+        <div class="support-copy">
+          <h2 class="support-title">コミヨソの開発・サーバー運営を応援する</h2>
+          <p class="support-desc">コミヨソは個人で開発・無料公開しています。「おでかけの参考になった！」と思っていただけたら、OFUSE から応援メッセージをいただけると励みになります。</p>
+        </div>
+        <a class="ofuse-btn" href="https://ofuse.me/komiyoso" target="_blank" rel="noopener noreferrer">OFUSEで応援する ↗</a>
+      </section>
 
-</div>
+      <section class="ad-section" aria-label="広告">
+        <div class="ad-label">スポンサーリンク</div>
+        <div class="ad-slot">
+          <ins class="adsbygoogle"
+               style="display:block; min-height:100px;"
+               data-ad-client="ca-pub-1386705825630450"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+      </section>
+
+      <div class="footer-meta">
+        <p class="footer-note">
+          コミヨソは個人運営の非公式混雑予想サービスです。最新の開館・営業状況やチケット情報は各公式サイトをご確認ください。天気予報データは気象庁の公開情報をもとにしています。
+        </p>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="/">トップページ</a>
+          <a href="/about">予測の仕組み</a>
+          <a href="/privacy">プライバシーポリシー</a>
+          <a href="/contact">お問い合わせ</a>
+        </nav>
+        <p class="footer-copy">© KOMIYOSO</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
