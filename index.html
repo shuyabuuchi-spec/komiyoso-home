@@ -771,6 +771,11 @@
       background: linear-gradient(120deg, #eef4f2 0%, #f6efe2 65%, #ffffff 100%);
     }
 
+    .facility-card.is-theme-vangogh .card-banner {
+      border-top-color: #1e4268;
+      background: linear-gradient(120deg, #edf3fa 0%, #fbf3dc 65%, #ffffff 100%);
+    }
+
     .card-top {
       display: flex;
       align-items: center;
@@ -2036,7 +2041,7 @@
             </svg>
             <div class="koala-caption">
               <p class="koala-caption-title">美術展の入館待ち・ショップ混雑を先読み</p>
-              <p class="koala-caption-sub">オルセー美術館展（開催中）・東京国立博物館 2展（1月開幕）を表示中</p>
+              <p class="koala-caption-sub">オルセー美術館展（開催中）・東京国立博物館 2展（1月開幕）・大ゴッホ展 第2期（2月開幕）を表示中</p>
             </div>
           </div>
         </div>
@@ -2230,6 +2235,85 @@
 
               <div class="card-actions">
                 <a class="cta-primary" href="https://tnm.komiyoso.com/">東京国立博物館 統合ページを見る</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. 大ゴッホ展 第2期「アルルの跳ね橋」（独自SVGエンブレム＋3会場巡回） -->
+          <article class="facility-card is-theme-vangogh" id="card-vangogh" data-genre="museum" data-facility="vangogh" style="view-transition-name: card-vangogh;">
+            <div class="card-banner">
+              <div class="card-top">
+                <svg class="facility-emblem" viewBox="0 0 56 56" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="vgHomeEmblemBg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#173862"/>
+                      <stop offset="100%" stop-color="#1f4e78"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="56" height="56" fill="url(#vgHomeEmblemBg)"/>
+                  <circle cx="41" cy="15" r="6" fill="#f3c969" opacity="0.92"/>
+                  <path d="M6 39 H50" stroke="#93c5fd" stroke-width="2"/>
+                  <path d="M10 44 Q28 41 46 44" fill="none" stroke="#bfdbfe" stroke-width="1.4" opacity="0.8"/>
+                  <path d="M16 39 V21 H40 V39" fill="none" stroke="#f8fafc" stroke-width="2.2"/>
+                  <path d="M16 21 L28 13 L40 21" fill="none" stroke="#f3c969" stroke-width="2.2" stroke-linejoin="round"/>
+                  <line x1="12" y1="32" x2="44" y2="32" stroke="#ffffff" stroke-width="2"/>
+                </svg>
+                <div class="card-top-text">
+                  <h3 class="card-name">大ゴッホ展 第2期「アルルの跳ね橋」</h3>
+                  <p class="card-meta tabular">美術展（全国3会場巡回）｜神戸・福島・東京</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="live-status-slot" data-status-slot="vangogh">
+                <span class="status-pill is-neutral tabular">
+                  <span class="status-text" id="vangogh-status-text">2027/2/6 神戸開幕｜日別予約判定カレンダー公開中</span>
+                </span>
+              </div>
+
+              <div class="tnm-exhibitions">
+                <div class="tnm-ex-row">
+                  <div class="tnm-ex-head">
+                    <span class="tnm-ex-name">神戸会場（神戸市立博物館）</span>
+                    <span class="tnm-ex-period tabular">2027/2/6〜5/30</span>
+                  </div>
+                  <div class="tnm-ex-links">
+                    <span>日別の予約要否判定・夜間開館・グッズ監視対応</span>
+                    <a class="tnm-ex-link" href="https://vangogh.komiyoso.com/?venue=kobe">神戸会場 →</a>
+                  </div>
+                </div>
+                <div class="tnm-ex-row">
+                  <div class="tnm-ex-head">
+                    <span class="tnm-ex-name">福島会場（福島県立美術館）</span>
+                    <span class="tnm-ex-period tabular">2027/6/19〜9/26</span>
+                  </div>
+                  <div class="tnm-ex-links">
+                    <span>巡回予告・作品見どころ＆アクセス案内</span>
+                    <a class="tnm-ex-link" href="https://vangogh.komiyoso.com/?venue=fukushima">福島会場 →</a>
+                  </div>
+                </div>
+                <div class="tnm-ex-row">
+                  <div class="tnm-ex-head">
+                    <span class="tnm-ex-name">東京会場（上野の森美術館）</span>
+                    <span class="tnm-ex-period tabular">2027/10/9〜2028/1/30</span>
+                  </div>
+                  <div class="tnm-ex-links">
+                    <span>巡回予告・作品見どころ＆アクセス案内</span>
+                    <a class="tnm-ex-link" href="https://vangogh.komiyoso.com/?venue=tokyo">東京会場 →</a>
+                  </div>
+                </div>
+              </div>
+
+              <details class="tnm-details">
+                <summary>神戸会場の予約ルール切替・見どころを確認</summary>
+                <div class="tnm-details-body">
+                  <p><strong>予約ルール自動判定：</strong>神戸会場は2/6〜4/28が「平日予約不要・土日祝予約優先」、GW初日の4/29〜5/30は全日「完全日時指定予約制」へ切り替わります。カレンダー上で日別の予約要否と金・土・GWの夜間開館（〜20:00）をひと目で確認できます。</p>
+                  <p><strong>作品見どころ＆グッズ監視：</strong>約70年ぶりの日本公開となる《アルルの跳ね橋》や《夜のプロヴァンスの田舎道》の解説（撮影OK案内含む）、ミッフィーコラボぬいぐるみ等の完売監視枠を搭載しています。</p>
+                </div>
+              </details>
+
+              <div class="card-actions">
+                <a class="cta-primary" href="https://vangogh.komiyoso.com/">大ゴッホ展 混雑予想・予約ガイドを見る</a>
               </div>
             </div>
           </article>
