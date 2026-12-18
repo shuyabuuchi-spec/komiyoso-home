@@ -2353,7 +2353,7 @@
             </div>
             <div class="guide-card-body">
               <h3 class="guide-card-title">東京都美術館「オルセー美術館展」待ち時間対策ガイド</h3>
-              <p class="guide-card-desc">入場待ち・特設ショップ待ちの傾向と、混雑予想カレンダー・館内案内図を組み合わせた効率的な鑑賞法。</p>
+              <p class="guide-card-desc">1/4からの9:00開室・2月以降の水曜夜間開室や日時指定予約制の注意点、入場・ショップ待ちの狙い目を整理。</p>
               <span class="guide-card-more">記事を読む →</span>
             </div>
           </a>
@@ -3075,9 +3075,17 @@
           };
         }
 
-        const isFriday = jst.dayOfWeek === 5;
-        const openMin = 9 * 60 + 30;
-        const closeMin = (isFriday ? 20 : 17) * 60 + 30;
+        const parseHm = (str, fallback) => {
+          if (typeof str !== "string") return fallback;
+          const m = str.match(/^(\d{1,2}):(\d{2})$/);
+          return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : fallback;
+        };
+        const isExtendedOpen = jst.dateStr >= "2027-01-04";
+        const isNightOpen = typeof todayForecast?.is_night_open === "boolean"
+          ? todayForecast.is_night_open
+          : (jst.dayOfWeek === 5 || (jst.dateStr >= "2027-02-01" && jst.dayOfWeek === 3));
+        const openMin = parseHm(todayForecast?.open_time, isExtendedOpen ? 9 * 60 : 9 * 60 + 30);
+        const closeMin = parseHm(todayForecast?.close_time, isNightOpen ? 20 * 60 : 17 * 60 + 30);
         const isTodayLatest = typeof latest.observed_at === "string" && latest.observed_at.startsWith(jst.dateStr);
         const entranceNum = parseInt(String(latest.entrance_wait || ""), 10);
 
