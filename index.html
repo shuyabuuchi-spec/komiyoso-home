@@ -4,13 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>コミヨソ｜テーマパーク・美術展の混雑予想＆リアルタイム待ち時間</title>
-  <meta name="description" content="コミヨソはよみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展・東京国立博物館のリアルタイム待ち時間、混雑予想カレンダー、館内案内図を整理する個人運営の無料Webサービスです。">
+  <meta name="description" content="コミヨソはよみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展・東京国立博物館・大ゴッホ展 第2期のリアルタイム待ち時間、混雑予想カレンダー、館内案内図を整理する個人運営の無料Webサービスです。">
   <link rel="canonical" href="https://komiyoso.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://komiyoso.com/">
   <meta property="og:title" content="コミヨソ｜テーマパーク・美術展の混雑予想＆リアルタイム待ち時間">
-  <meta property="og:description" content="よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展・東京国立博物館のリアルタイム待ち時間と混雑予想カレンダーをひとまとめに。">
+  <meta property="og:description" content="よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展・東京国立博物館・大ゴッホ展 第2期のリアルタイム待ち時間と混雑予想カレンダーをひとまとめに。">
   <meta property="og:site_name" content="コミヨソ">
+  <meta property="og:image" content="https://komiyoso.com/komiyoso_icon.png">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#1a365d">
   <link rel="icon" href="/komiyoso_icon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="/komiyoso_icon.png?v=2">
@@ -24,7 +26,7 @@
     "@type": "WebSite",
     "name": "コミヨソ",
     "url": "https://komiyoso.com/",
-    "description": "よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展・東京国立博物館などのリアルタイム待ち時間、混雑予想カレンダー、館内案内図を整理する個人運営の非公式ポータルサイト。"
+    "description": "よみうりランド・サンリオピューロランド・富士急ハイランド・オルセー美術館展・東京国立博物館・大ゴッホ展 第2期などのリアルタイム待ち時間、混雑予想カレンダー、館内案内図を整理する個人運営の非公式ポータルサイト。"
   }
   </script>
   <style>
@@ -201,6 +203,25 @@
       letter-spacing: 0.05em;
       line-height: 1.2;
       color: #ffffff;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 400px) {
+      .header-inner {
+        gap: 8px;
+      }
+
+      .brand-link {
+        gap: 8px;
+      }
+
+      .brand-wordmark {
+        font-size: var(--text-lg);
+      }
+
+      .header-nav a {
+        padding: 0 8px;
+      }
     }
 
     .header-nav {
@@ -2503,7 +2524,7 @@
     </section>
   </main>
 
-  <!-- 5. フッター（OFUSE・下部AdSense 1枠・免責・出典・固定リンク） -->
+  <!-- 5. フッター（OFUSE・免責・出典・固定リンク） -->
   <footer class="site-footer">
     <div class="shell footer-stack">
       <!-- OFUSE 応援カード -->
@@ -2515,22 +2536,9 @@
         <a class="ofuse-btn" href="https://ofuse.me/komiyoso" target="_blank" rel="noopener noreferrer">OFUSEで応援する ↗</a>
       </section>
 
-      <!-- 下部 AdSense 広告枠（1枠のみ・min-height: 100px 維持） -->
-      <section class="ad-section" aria-label="広告">
-        <div class="ad-label">スポンサーリンク</div>
-        <div class="ad-slot">
-          <ins class="adsbygoogle"
-               style="display:block; min-height:100px;"
-               data-ad-client="ca-pub-1386705825630450"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        </div>
-      </section>
-
       <div class="footer-meta">
         <p class="footer-note">
-          コミヨソは個人運営の非公式混雑予想サービスです。展覧会主催者・美術館・各テーマパーク運営会社とは関係ありません。最新の開館・営業状況やチケット情報は各公式サイトをご確認ください。天気予報データは気象庁の公開情報をもとにしています。
+          コミヨソは個人運営の非公式混雑予想サービスです。展覧会主催者・美術館・各テーマパーク運営会社とは関係ありません。最新の開館・営業状況やチケット情報は各公式サイトをご確認ください。天気予報データは気象庁の公開情報をもとにしています。Powered by <a href="https://themeparks.wiki/" target="_blank" rel="noopener noreferrer">ThemeParks.wiki</a>
         </p>
         <nav class="footer-nav" aria-label="フッターナビゲーション">
           <a href="/about">予測の仕組み</a>
@@ -2903,7 +2911,7 @@
           };
         }
 
-        if (isTodayLatest && latest.open_count > 0 && latest.avg_wait !== null && latest.avg_wait !== undefined && latest.level >= 1) {
+        if (isTodayLatest && latest.open_count > 0 && latest.avg_wait !== null && latest.avg_wait !== undefined && latest.avg_wait !== "" && Number.isFinite(Number(latest.avg_wait)) && latest.level >= 1) {
           const avgWait = Math.round(Number(latest.avg_wait));
           const timePart = formatTimePart(latest.observed_at);
           const lv = Number(latest.level);
@@ -2923,10 +2931,12 @@
         }
 
         const statusText = String(latest.park_status_text || "");
-        const prefix = statusText.includes("開園") || jst.minutes < 600 ? "開園前" : "営業時間外";
+        const isClosedStatus = statusText.includes("閉園") || statusText.includes("終了");
+        const prefix = !isClosedStatus && (statusText.includes("開園前") || jst.minutes < 600) ? "開園前" : "営業時間外";
         if (todayForecast && !todayForecast.is_closed && todayForecast.level >= 1) {
           const lv = Number(todayForecast.level);
-          const avgPart = todayForecast.avg_wait != null ? `・平均${Math.round(Number(todayForecast.avg_wait))}分` : "";
+          const hasForecastAvg = todayForecast.avg_wait !== null && todayForecast.avg_wait !== undefined && todayForecast.avg_wait !== "" && Number.isFinite(Number(todayForecast.avg_wait));
+          const avgPart = hasForecastAvg ? `・平均${Math.round(Number(todayForecast.avg_wait))}分` : "";
           return {
             level: lv,
             isLive: false,
@@ -3015,6 +3025,20 @@
           };
         }
 
+        if (!isBeforeOpen && !isAfterClose && isTodayLatest && items.length > 0 && openWaits.length === 0) {
+          const timePart = formatTimePart(observedAt);
+          const suffix = timePart ? `（${timePart}現在）` : "";
+          return {
+            level: 0,
+            isLive: false,
+            text: `運休・見合わせ中${suffix}`,
+            sparkPoints: todayPoints,
+            sparkLabel: "本日の予想推移",
+            sparkNote: "天候・安全点検等により現在稼働中のアトラクションがありません",
+            nextOpen
+          };
+        }
+
         if (isBeforeOpen) {
           if (todayDay && todayDay.level >= 1) {
             const lv = Math.min(4, Math.max(1, Number(todayDay.level)));
@@ -3087,9 +3111,11 @@
         const openMin = parseHm(todayForecast?.open_time, isExtendedOpen ? 9 * 60 : 9 * 60 + 30);
         const closeMin = parseHm(todayForecast?.close_time, isNightOpen ? 20 * 60 : 17 * 60 + 30);
         const isTodayLatest = typeof latest.observed_at === "string" && latest.observed_at.startsWith(jst.dateStr);
-        const entranceNum = parseInt(String(latest.entrance_wait || ""), 10);
+        const entranceRaw = String(latest.entrance_wait ?? "").trim();
+        const entranceParsed = entranceRaw !== "" ? Number(entranceRaw) : NaN;
+        const entranceNum = Number.isFinite(entranceParsed) && entranceParsed >= 0 ? Math.round(entranceParsed) : NaN;
 
-        if (isTodayLatest && !Number.isNaN(entranceNum) && jst.minutes >= openMin && jst.minutes <= closeMin) {
+        if (isTodayLatest && Number.isFinite(entranceNum) && jst.minutes >= openMin && jst.minutes <= closeMin) {
           const lv = entranceNum <= 10 ? 1 : entranceNum <= 25 ? 2 : entranceNum <= 45 ? 3 : 4;
           const timePart = formatTimePart(latest.observed_at);
           const suffix = timePart ? `（${timePart}現在）` : "";
