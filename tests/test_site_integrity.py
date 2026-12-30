@@ -69,7 +69,11 @@ def _parse_html(path: pathlib.Path) -> tuple[str, _TagCollector]:
 
 
 def _all_html_files() -> list[pathlib.Path]:
-    return sorted(list(ROOT.glob("*.html")) + list((ROOT / "guides").glob("*.html")))
+    # 404.html は AdSense・OFUSE 非配置の軽量エラーページのため通常ページ検査対象から除外
+    return sorted(
+        [p for p in ROOT.glob("*.html") if p.name != "404.html"]
+        + list((ROOT / "guides").glob("*.html"))
+    )
 
 
 def _guide_html_files() -> list[pathlib.Path]:
@@ -97,6 +101,22 @@ class TestSiteIntegrity(unittest.TestCase):
         # ads.txt
         ads_txt = (ROOT / "ads.txt").read_text(encoding="utf-8")
         self.assertIn("pub-1386705825630450", ads_txt)
+
+        # 404.html（noindex, nofollow とトップ戻り導線）
+        not_found = ROOT / "404.html"
+        self.assertTrue(not_found.exists(), "404.html missing")
+        _, nf_parsed = _parse_html(not_found)
+        robots_meta = [
+            m.get("content", "").lower()
+            for m in nf_parsed.meta_tags
+            if m.get("name", "").lower() == "robots"
+        ]
+        self.assertTrue(
+            any("noindex" in c and "nofollow" in c for c in robots_meta),
+            "404.html: robots noindex, nofollow missing",
+        )
+        nf_hrefs = {a.get("href", "") for a in nf_parsed.anchor_tags}
+        self.assertIn("https://komiyoso.com/", nf_hrefs)
 
         # sitemap.xml
         sitemap_path = ROOT / "sitemap.xml"
