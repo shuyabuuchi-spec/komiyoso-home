@@ -276,12 +276,21 @@ class TestSiteIntegrity(unittest.TestCase):
             self.assertEqual(items[2].get("item"), url)
 
     def test_tobikan_map_url_and_fujiq_table(self) -> None:
-        tobikan_text = (ROOT / "guides" / "tobikan-guide.html").read_text(encoding="utf-8")
-        self.assertIn("https://orsay.komiyoso.com/map.html", tobikan_text)
-        self.assertIsNone(
-            re.search(r'https://orsay\.komiyoso\.com/map(?!\.html)', tobikan_text),
-            "tobikan-guide.html: map link without .html remains",
-        )
+        # Cloudflare Pages Pretty URLs により /map.html は /map へ 308 転送されるため拡張子なしで統一
+        for rel in (
+            "index.html",
+            "guides/museum-crowd-tips.html",
+            "guides/news-202612-map.html",
+            "guides/orsay-guide.html",
+            "guides/tobikan-guide.html",
+        ):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("https://orsay.komiyoso.com/map", text, f"{rel}: /map link missing")
+            self.assertNotIn(
+                "https://orsay.komiyoso.com/map.html",
+                text,
+                f"{rel}: /map.html link remains",
+            )
 
         fujiq_text = (ROOT / "guides" / "fujiq-guide.html").read_text(encoding="utf-8")
         self.assertIn('<table class="guide-table">', fujiq_text)
